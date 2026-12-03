@@ -1,0 +1,135 @@
+/* Compact editing controls reused inside the inline journey. */
+.journey-current .allocation-form-focused { display:flex; flex-direction:column; gap:8px; padding:14px; margin:0; font-size:13px }
+.allocation-form-focused>.allocation-panel-title { display:none }
+.allocation-form-focused>.allocation-notice { font-size:12px; color:var(--muted); margin:0 }
+.allocation-form-focused>.allocation-source-details { order:3 }
+.allocation-form-focused>.allocation-extra-details { order:4 }
+.allocation-form-focused>.allocation-source-details>summary,.allocation-form-focused>.allocation-extra-details>summary { cursor:pointer; padding:6px 0; font-size:12px }
+.allocation-form-focused>.allocation-source-details[open] { padding:10px; border:1px solid var(--stroke); border-radius:6px }
+.allocation-form-focused .allocation-stale { display:flex; align-items:center; gap:12px; background:#fff8e4; border:1px solid #e9d693; border-radius:6px; padding:8px 10px }
+.allocation-form-focused .allocation-stale p { margin:0; flex:1; font-size:12px; line-height:1.35 }
+.allocation-form-focused .allocation-stale button { flex:0 1 260px; min-height:44px; font-size:12px; padding:5px 9px }
+.allocation-form-focused .workflow-lines { gap:10px }
+.allocation-form-focused .workflow-line { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px 12px; padding:10px; border-radius:6px }
+.allocation-form-focused .allocation-case-picker { padding-right:76px }
+.allocation-form-focused .allocation-case-label { font-size:12px; margin:0 0 4px }
+.allocation-form-focused .allocation-case-trigger { flex-direction:row; align-items:center; gap:8px; padding:7px 10px; min-height:40px; height:40px; font-size:13px }
+.allocation-form-focused .allocation-case-trigger>span:first-child { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.allocation-form-focused .allocation-case-trigger-hint { font-size:0 }
+.allocation-form-focused .allocation-case-trigger-hint::after { content:'▾'; font-size:12px }
+.allocation-form-focused .allocation-case-options { position:relative; margin-right:-76px; z-index:2 }
+.allocation-form-focused .allocation-remove { position:absolute; top:27px; right:10px; min-height:40px; font-size:12px; padding:5px 8px }
+.allocation-form-focused form label { margin:0; gap:4px; font-size:12px }
+.allocation-form-focused form :is(input,select) { height:40px; min-height:40px; padding:6px 9px }
+.allocation-form-focused form textarea { min-height:54px; height:54px; resize:vertical; padding:7px 9px; line-height:1.4 }
+.allocation-form-focused .matched-attribution { margin:0; color:var(--muted); font-size:12px }
+.allocation-form-focused .allocation-required-reason { margin-top:8px }
+.allocation-form-focused .workflow-line:has(.allocation-required-reason.in-line) .attribution { grid-column:auto }
+.allocation-form-focused .allocation-required-reason.in-line { margin:0 }
+.allocation-form-focused .allocation-group-note { margin-top:8px; font-size:12px }
+.allocation-form-focused .allocation-group-note>summary { cursor:pointer; min-height:30px!important }
+.allocation-form-focused .allocation-tools { margin:0; border:0; padding:0 }
+.allocation-completed-proposal>summary { font-size:12px; padding:6px 0; min-height:32px!important; cursor:pointer }
+.allocation-multi-form { display:grid; grid-template-columns:210px minmax(0,1fr); gap:12px; align-items:start }
+.allocation-line-nav { min-width:0 }
+.allocation-line-list-heading { display:flex; justify-content:space-between; align-items:center; gap:6px; margin:0 0 8px; font-size:12px }
+.allocation-line-list-heading span { color:var(--muted); font-size:12px }
+.allocation-line-list { position:relative; max-height:240px; overflow-y:auto; overscroll-behavior:contain; border:1px solid var(--stroke); border-radius:6px }
+.allocation-line-list>button { display:block; width:100%; min-height:56px; padding:9px; border:0; border-bottom:1px solid var(--stroke-soft); background:white; text-align:left; color:var(--text); cursor:pointer; font:inherit }
+.allocation-line-list>button:last-child { border-bottom:0 }
+.allocation-line-list>button[aria-current=true] { background:var(--surface-2); box-shadow:inset 3px 0 var(--brand); font-weight:650 }
+.allocation-line-list>button>span { display:flex; gap:6px; justify-content:space-between; font-size:12px }
+.allocation-line-list b { white-space:nowrap; font-variant-numeric:tabular-nums }
+.allocation-line-list small { font-size:12px; margin-top:3px }
+.allocation-line-list>button:focus-visible { outline:3px solid #1769aa; outline-offset:-3px }
+.allocation-line-switcher { display:none }
+.allocation-form-focused .allocation-line-error { grid-column:1/-1; margin:0; font-size:12px; line-height:1.3; color:#a52323 }
+.allocation-form-focused .allocation-case-options.is-compact { position:fixed; z-index:920; inset:100px 24px 90px auto; width:min(872px,calc(100vw - 112px)); max-height:500px; margin:0; display:flex; flex-direction:column; box-shadow:0 8px 28px #0003 }
+.allocation-case-options.is-compact .allocation-case-controls,.allocation-case-options.is-compact .allocation-case-count,.allocation-case-options.is-compact>.button { flex-shrink:0 }
+.allocation-case-options.is-compact .allocation-case-results { flex:1; min-height:0; max-height:none }
+.allocation-case-options.is-compact>.button { min-height:44px }
+@media(max-width:800px) {
+  .allocation-multi-form { grid-template-columns:minmax(0,1fr); gap:8px }
+  .allocation-line-list-heading,.allocation-line-list { display:none }
+  .allocation-line-switcher { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; gap:6px; align-items:center }
+  .allocation-line-switcher>.button { min-height:44px; padding:4px; font-size:22px }
+  .allocation-form-focused .allocation-line-switcher>select { height:44px; width:100%; font-size:16px; padding:6px }
+  .allocation-form-focused .allocation-case-options.is-compact { inset:72px 10px 72px; width:auto; max-height:none; padding:10px }
+  .allocation-case-options.is-compact .allocation-case-controls { grid-template-columns:1fr 1fr; gap:8px }
+  .allocation-case-options.is-compact .allocation-case-option { padding:9px }
+  .allocation-case-options.is-compact .allocation-case-option>span { font-size:12px }
+}
+@media(max-width:800px) and (max-height:700px) {
+  .allocation-form-focused:has(.allocation-multi-form)>.allocation-notice { display:none }
+}
+.journey-current .investigation-form-focused { padding:14px; margin:0; font-size:13px }
+.investigation-form-focused>.reconciliation-header { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.investigation-form-focused fieldset { margin:0; padding:0 }
+.investigation-form-focused .reconciliation-investigation-fields { gap:10px; max-width:none }
+.investigation-form-focused .field { display:grid; gap:4px; margin:0; font-size:12px }
+.investigation-status-field select { display:block; width:100%; margin-top:5px }
+.investigation-form-focused :is(select,input) { height:40px; min-height:40px; padding:6px 10px }
+.investigation-form-focused .investigation-status-field select { margin-top:4px }
+.investigation-form-focused .investigation-review-hint { font-size:12px; color:var(--muted) }
+.investigation-form-focused .investigation-extras>summary,.investigation-form-focused .investigation-history-details>summary { min-height:30px!important; padding:4px 0; font-size:12px }
+.investigation-form-focused .investigation-history-details { margin-top:8px; border-top:1px solid var(--stroke-soft); padding-top:6px }
+.investigation-form-focused .rich-note-field { margin:0 }
+.investigation-form-focused .resolution-review { display:grid; gap:8px; padding:0; margin:0; border:0 }
+.investigation-form-focused .resolution-review h3 { margin:0; font-size:14px }
+.investigation-form-focused .review-proposal-context { max-height:120px; overflow:auto; overscroll-behavior:contain; margin:0; padding:8px 10px; font-size:12px; line-height:1.4 }
+.investigation-form-focused .review-proposal-context p { margin:4px 0 }
+.investigation-form-focused .review-proposal-context:focus-visible { outline:2px solid #1769aa }
+.rich-note-label-row { display:flex; justify-content:space-between; align-items:center; gap:8px }
+.rich-note-field.is-compact { position:relative }
+.rich-note-field.is-compact .rich-note-label { font-size:12px; margin:0 0 5px }
+.rich-note-formatting { position:relative; font-size:12px }
+.rich-note-formatting>summary { cursor:pointer; display:flex; align-items:center; min-height:24px!important; padding:0 2px!important; font-size:12px!important; font-weight:400!important }
+.rich-note-formatting .rich-note-toolbar { position:absolute; top:100%; right:0; z-index:20; width:260px; padding:8px; border:1px solid var(--stroke); border-radius:8px; box-shadow:0 4px 16px #0002 }
+.rich-note-field.is-compact .tiptap { min-height:78px; max-height:130px; padding:8px 10px; line-height:1.4 }
+.rich-note-field.is-compact .rich-note-placeholder { top:8px; left:10px; right:10px; font-size:13px; line-height:1.4 }
+.rich-note-field.is-compact .rich-note-hint { font-size:12px; margin-top:2px; line-height:1.3 }
+.journey-current .payroll-form-focused { display:flex; flex-direction:column; gap:12px; padding:18px; margin:0 }
+.payroll-form-focused>h2 { display:none }
+.payroll-form-focused .payroll-info-details { order:3; border-top:1px solid var(--stroke); padding-top:8px; font-size:12px }
+.payroll-form-focused .payroll-info-details>summary { cursor:pointer; min-height:32px }
+.payroll-form-focused .payroll-selection-context { margin:0 0 14px; font-size:13px; color:var(--muted) }
+.payroll-form-focused form fieldset { border:0; margin:0; padding:0; display:grid; gap:14px }
+.payroll-form-focused form label { display:grid; gap:6px; margin:0; font-size:13px }
+.payroll-form-focused form textarea { min-height:100px; height:100px }
+.payroll-choice-summary { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0; padding:10px 12px; border-radius:6px; background:var(--surface-2) }
+.payroll-choice-summary dt { font-size:12px; color:var(--muted) }
+.payroll-choice-summary dd { margin:2px 0 0; font-size:12px }
+@media(max-width:640px) {
+  .payment-form-context dl { padding:7px 10px; gap:8px }
+  .payment-form-context dd { font-size:15px }
+  .journey-current .allocation-form-focused { padding:10px; gap:6px }
+  .allocation-form-focused .workflow-line { padding:8px; gap:6px 8px }
+  .allocation-form-focused .allocation-case-trigger { font-size:14px }
+  .allocation-form-focused .allocation-remove { top:25px; right:8px }
+  .allocation-form-focused .allocation-stale { gap:6px; padding:6px 8px }
+  .allocation-form-focused .allocation-stale p { font-size:12px }
+  .allocation-form-focused .allocation-stale button { flex-basis:50%; font-size:12px; line-height:1.2; padding:5px 6px }
+  .allocation-form-focused form :is(input,select,textarea),.investigation-form-focused :is(input,select),.investigation-form-focused .tiptap { font-size:16px }
+  .allocation-form-focused form label { font-size:12px }
+  .allocation-form-focused form textarea { min-height:48px; height:48px }
+  .journey-current .investigation-form-focused { padding:10px }
+  .investigation-form-focused .reconciliation-investigation-fields { gap:8px }
+  .journey-current .payroll-form-focused { padding:12px }
+  .payroll-form-focused .payroll-selection-context { margin-bottom:12px }
+  .payroll-form-focused form textarea { min-height:90px; height:90px }
+}
+@media(max-height:650px) and (max-width:640px) {
+  .payment-form-context dl { padding-block:4px }
+  .payment-form-context dd { font-size:14px }
+  .journey-current .allocation-form-focused { padding:6px; gap:4px }
+  .allocation-form-focused>.allocation-notice { display:none }
+  .allocation-form-focused .workflow-line { padding:6px; gap:4px 8px }
+  .allocation-form-focused form textarea { min-height:40px; height:40px }
+  .allocation-form-focused .allocation-required-reason { margin-top:4px }
+  .rich-note-field.is-compact .tiptap { min-height:62px; max-height:90px }
+  .investigation-form-focused .reconciliation-investigation-fields { gap:6px }
+  .investigation-form-focused .review-proposal-context { max-height:90px }
+}
+.journey-current .allocation-case-options.is-compact { position:fixed; inset:12vh 8vw 14vh; width:auto; max-height:none; z-index:920 }
+.journey-current .allocation-multi-form { grid-template-columns:160px minmax(0,1fr) }
+@media(max-width:1099px) { .journey-current .allocation-multi-form { grid-template-columns:1fr }.journey-current .allocation-line-list,.journey-current .allocation-line-list-heading { display:none }.journey-current .allocation-line-switcher { display:grid; grid-template-columns:40px minmax(0,1fr) 40px; gap:6px } }

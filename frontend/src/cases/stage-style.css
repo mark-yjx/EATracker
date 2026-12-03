@@ -1,0 +1,7 @@
+/* Values come from stageStyle.ts so consumers share one label/colour contract. */
+.stage-tone { --stage-ink:var(--text); --stage-surface:var(--surface-2) }
+.stage-progress.stage-tone.is-full .sp-current>strong, .stage-tone .sp-text>strong,
+.stage-filter.stage-tone .stage-index { color:var(--stage-ink); background:var(--stage-surface); border-radius:5px; padding:3px 6px; width:fit-content; max-width:100%; overflow-wrap:anywhere }
+.stage-progress.stage-tone .sp-seg.is-current, .stage-progress.stage-tone .sp-step.is-current .sp-node { background:var(--stage-surface); color:var(--stage-ink); box-shadow:inset 0 0 0 1px var(--stage-ink) }
+.live-ui .button.stage-action.stage-tone:not(:disabled) { color:var(--stage-ink); background:var(--stage-surface); border-color:var(--stage-ink) }
+.live-ui .button.stage-action.stage-tone:hover:not(:disabled) { color:var(--stage-ink); background:var(--stage-surface); text-decoration:underline }

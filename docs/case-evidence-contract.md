@@ -1,0 +1,13 @@
+# Private Case evidence
+
+Evidence is uploaded within an authenticated Operations team's Case. A file has a UUID, immutable version `1`, original display filename, verified media type, byte count, SHA-256 hash, uploader and UTC upload time. The original bytes are stored in the application's database, so the existing database backup includes attachments. No public file URL or host filesystem volume is created.
+
+The API accepts a raw binary body at `POST /api/cases/{case_id}/evidence?filename=...`. The session and CSRF proof are required. PDF, PNG and JPEG are accepted up to 10 MiB per file; decoded image dimensions are limited to 20 million pixels and PDF documents to 200 pages. File extension, declared media type and parsed type must agree. Invalid, truncated, encrypted or executable/embedded PDF content is rejected. SVG, HTML and other file types are not accepted.
+
+`GET /api/cases/{case_id}/evidence` returns metadata, without binary content. `/evidence/{id}/preview?page=1` returns an inline image and `X-Preview-Pages`. PDFs are rendered one page at a time to raster previews. Their active content and original bytes are never sent to the browser. PNG/JPEG evidence uses its validated image bytes. The legacy `/content` path resolves to the same preview. The Case UI has no original-download control; an authorised viewer can still save the displayed pixels. All reads recheck the Case/team scope and use private, non-cacheable responses. Equal content uploaded to the same Case returns the existing record; replacement bytes create a new immutable UUID.
+
+Resolution requests accept up to ten distinct `evidence_ids` belonging to that Case. A resolution needs a note and either attached files or a traceable evidence reference. A supervisor decision copies the original request's attachment IDs and reference; the reviewer cannot substitute files. Changes require a new resolution request. The immutable attachment record supplies version and hash for later verification.
+
+Migration `0020_case_evidence` adds the attachment table and empty attachment lists to older resolution records. It invents neither files nor approvals. Database triggers reject update, deletion and PostgreSQL truncation. Production runtime grants and preflight require SELECT/INSERT access only. Downgrade is deliberately refused to preserve retained files and review history.
+
+Upload audit events contain metadata and hashes, never file bytes. Uploads retain the Case version so an open resolution draft remains valid; Case history orders equal-version events by time and ID. Failed validation and deduplicated retries do not append another upload event.

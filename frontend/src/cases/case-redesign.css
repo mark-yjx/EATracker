@@ -1,0 +1,81 @@
+/* Case page (8 Nov 2026 redesign): short header, one Next step, only open steps, At a glance. */
+.case-page .back-link { color:var(--muted); font-size:13px }
+.case-page .case-title-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px }
+.case-page .case-title-row h1 { margin:0 }
+.case-page .case-title-row .copy-button { display:inline-flex; align-items:center; gap:4px; min-height:24px; padding:0; border:0; background:none; color:var(--faint); font:400 12px var(--font-mono); cursor:copy }
+.case-page .case-title-row .copy-button:hover { color:var(--text) }
+.case-page .case-title-row .copy-button:focus-visible { outline:2px solid var(--text); outline-offset:2px }
+.case-owner { margin-left:auto; display:inline-flex; align-items:center; gap:8px; font-size:14px }
+.case-page .case-description { margin:0; font-size:13px; color:var(--muted); display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden }
+
+/* Stepper: one line, labels beside the dots. */
+.task-progress .stage-progress.is-full { gap:0 }
+.task-progress .stage-progress.is-full .sp-head, .task-progress .stage-progress.is-full .sp-next { display:none }
+.task-progress .sp-steps { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+.task-progress .sp-step { display:inline-flex; align-items:center; gap:6px; white-space:nowrap }
+.task-progress .sp-node { width:16px; height:16px; font-size:0; border-width:1.5px }
+.task-progress .sp-step.is-current .sp-node { border-width:2px; box-shadow:0 0 0 4px rgb(23 33 43 / .08) }
+.task-progress .sp-node svg { width:11px; height:11px }
+.task-progress .sp-name { grid-column:auto; padding:0; font-size:13px; text-wrap:nowrap }
+.task-progress .sp-rail { order:3; width:16px; height:1.5px; margin:0 0 0 2px }
+.task-progress .sp-step { flex-wrap:nowrap }
+/* Summary bars below 1100px. */
+.task-progress .stage-progress.is-compact { display:grid; gap:6px }
+
+/* To move to Paid: only the open steps; finished ones fold into one row. */
+.case-steps .steps-done { margin:8px -22px -20px; border-top:1px solid var(--stroke-soft); background:var(--surface-2); border-radius:0 0 var(--radius-lg) var(--radius-lg) }
+.case-steps .steps-done>summary { display:flex; align-items:center; gap:10px; padding:12px 22px; cursor:pointer; list-style:none }
+.case-steps .steps-done>summary::-webkit-details-marker { display:none }
+.case-steps .steps-done>summary>.icon:last-child { margin-left:auto; color:var(--text-2); transition:transform .16s var(--ease) }
+.case-steps .steps-done[open]>summary>.icon:last-child { transform:rotate(90deg) }
+.steps-done-mark { display:inline-grid; place-items:center; color:var(--ok) }
+.steps-done-list { color:var(--muted); font-size:13px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.case-steps .steps-done .steps { padding:0 22px 12px }
+.case-steps .steps-done>summary:focus-visible { outline:2px solid var(--text); outline-offset:-2px }
+
+/* At a glance: a problem row first, then plain facts. */
+.case-facts-card h2 { font-size:15px }
+.case-page .case-facts .case-fact-alert { background:var(--warn-soft); margin:0 -18px; padding:10px 18px; border-top:0 }
+.case-page .case-facts .case-fact-alert dt { display:none }
+.case-page .case-facts .case-fact-alert dd { display:flex; align-items:center; gap:8px; color:var(--warn); font-weight:600; text-align:left; justify-content:flex-start }
+.case-page .case-facts .case-fact-alert .link { margin-left:auto; font-weight:600; color:var(--text) }
+.case-page .case-facts .case-fact-alert + div { border-top:0 }
+.case-page .case-facts dt { color:var(--text-2) }
+
+/* Below 1100px the side panel becomes a strip and the stepper becomes bars. */
+@container app (max-width:1099px) {
+  .case-owner { margin-left:0 }
+}
+@container app (max-width:699px) {
+  .case-owner { display:none }
+  .case-page .case-facts.is-narrow { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+
+/* One check row: a green tick, one line, an optional action. */
+.okrow { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; padding:12px 16px; background:var(--surface); border:1px solid var(--stroke); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm) }
+.okrow>strong { font-weight:600 }
+.okrow .go { margin-left:auto; font-weight:600 }
+.okrow .ok { display:inline-grid; place-items:center; color:var(--ok) }
+
+/* Phone: the Next step actions become a fixed bottom bar in place of the tabs. */
+@container app (max-width:699px) {
+  .case-page .coordination-buttons { position:fixed; left:0; right:0; bottom:0; z-index:var(--z-header); display:flex; gap:8px; padding:12px 16px 20px; background:var(--surface); border-top:1px solid var(--stroke); box-shadow:var(--shadow-md) }
+  .case-page .coordination-buttons .button { min-height:44px; padding:0 18px }
+  .case-page .coordination-buttons .button.primary { flex:1 }
+  .case-page:has(.coordination-buttons) { padding-bottom:96px }
+  .rd-shell:has(.case-page .coordination-buttons) .rd-tabs { display:none }
+}
+
+/* Summary strip below 1100px, in place of the side panel. */
+.case-strip { background:var(--surface); border:1px solid var(--stroke); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); display:flex; flex-wrap:wrap; align-items:center; gap:8px 24px; padding:12px 16px; margin-bottom:16px }
+.case-strip>span { display:grid; gap:0; font-weight:500; min-width:0 }
+.case-strip small { font-size:12px; font-weight:500; color:var(--muted) }
+.case-strip .tag { border:0; cursor:pointer; font:inherit; font-size:12px; font-weight:500 }
+.case-strip .fact-step { display:inline-block; margin-left:6px; font-size:12px; color:var(--muted) }
+.row { display:flex; align-items:center; gap:8px; min-width:0 }
+.tag { display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 8px; border-radius:999px; white-space:nowrap }
+.tag::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor }
+.t-time { background:var(--warn-soft); color:var(--warn) }
+.t-time::before { background:var(--sev-time) }
+@container app (max-width:699px) { .case-strip .strip-stage small + * { } .case-strip { gap:8px 16px } }
+.task-stage-help { display:flex; justify-content:flex-end; padding:0 12px }

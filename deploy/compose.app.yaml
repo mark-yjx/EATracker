@@ -1,0 +1,190 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: donut
+      POSTGRES_USER: donut
+      POSTGRES_PASSWORD: ${DONUT_DB_PASSWORD:?Set a private database password}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks: [data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U donut -d donut]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: "1.0"
+    pids_limit: 256
+    logging: &logging
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+
+  migrate:
+    image: ${DONUT_API_IMAGE:?Use the validated API image ID}
+    environment:
+      DONUT_ENVIRONMENT: production
+      DONUT_DATABASE_URL: postgresql+psycopg://donut:${DONUT_DB_PASSWORD:?Set a private database password}@db:5432/donut
+      DONUT_RUNTIME_DB_PASSWORD: ${DONUT_RUNTIME_DB_PASSWORD:?Set a separate runtime password}
+      DONUT_ALLOWED_ORIGINS: ${DONUT_ALLOWED_ORIGINS:?Set the exact HTTPS origin}
+    networks: [data]
+    profiles: [maintenance]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 768m
+    pids_limit: 128
+    logging: *logging
+
+  api:
+    image: ${DONUT_API_IMAGE:?Use the validated API image ID}
+    environment:
+      DONUT_ENVIRONMENT: production
+      DONUT_DATABASE_URL: postgresql+psycopg://donut_runtime:${DONUT_RUNTIME_DB_PASSWORD:?Set a separate runtime password}@db:5432/donut
+      DONUT_ALLOWED_ORIGINS: ${DONUT_ALLOWED_ORIGINS:?Set the exact HTTPS origin}
+      DONUT_CD_VALIDATION: ${DONUT_CD_VALIDATION:-}
+      DONUT_POLICY_PUBLICATION_REQUIRED: ${DONUT_POLICY_PUBLICATION_REQUIRED:-false}
+      DONUT_EMAIL_INTAKE_MOCK_ENABLED: ${DONUT_EMAIL_INTAKE_MOCK_ENABLED:-false}
+      DONUT_SMTP_MAILBOX_CONFIG_FILE: ${DONUT_SMTP_MAILBOX_CONFIG_FILE:-}
+    volumes:
+      - smtp-config:/run/donut-mailbox:ro
+    networks: [backend, data, mail]
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test:
+        - CMD
+        - /app/.venv/bin/python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=5)"
+      interval: 3s
+      timeout: 6s
+      retries: 30
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    mem_limit: 768m
+    cpus: "1.0"
+    pids_limit: 128
+    logging: *logging
+
+  web:
+    image: ${DONUT_WEB_IMAGE:?Use the validated gateway image ID}
+    volumes:
+      - type: bind
+        source: ${DONUT_DEMO_ACCESS_DIR:-./demo-access}
+        target: /run/donut-demo
+        read_only: true
+    networks: [edge, backend, mail]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/__version]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: "0.5"
+    pids_limit: 64
+    logging: *logging
+
+  mailbox-setup:
+    image: ${DONUT_API_IMAGE:?Use the validated API image ID}
+    command: [/app/.venv/bin/python, -m, scripts.setup_smtp_mailbox, --team-user, "${DONUT_SMTP_TEAM_USER:-}"]
+    environment:
+      DONUT_ENVIRONMENT: production
+      DONUT_DATABASE_URL: postgresql+psycopg://donut:${DONUT_DB_PASSWORD:?Set a private database password}@db:5432/donut
+      DONUT_ALLOWED_ORIGINS: ${DONUT_ALLOWED_ORIGINS:?Set the exact HTTPS origin}
+    volumes: [smtp-config:/run/donut-mailbox]
+    networks: [data]
+    profiles: [smtp-mailbox]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    pids_limit: 64
+    logging: *logging
+
+  mailpit:
+    image: ${DONUT_MAILPIT_IMAGE:-donut-mailpit:disabled}
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_WEBROOT: test-mailbox
+      MP_MAX_MESSAGES: "0"
+      MP_MAX_MESSAGE_SIZE: "15"
+      MP_DISABLE_VERSION_CHECK: "true"
+      MP_SMTP_DISABLE_RDNS: "true"
+      MP_SMTP_ALLOWED_RECIPIENTS: '^payments@donut\.test$$'
+      MP_BLOCK_REMOTE_CSS_AND_FONTS: "true"
+      MP_HIDE_DELETE_ALL_BUTTON: "true"
+      MP_LABEL: DONUT SMTP test mailbox
+      MP_QUIET: "true"
+    volumes: [smtp-data:/data]
+    networks: [mail]
+    profiles: [smtp-mailbox]
+    healthcheck:
+      test: [CMD, /mailpit, readyz]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    mem_limit: 256m
+    pids_limit: 64
+    logging: *logging
+
+  email-worker:
+    image: ${DONUT_API_IMAGE:?Use the validated API image ID}
+    command: [/app/.venv/bin/python, -m, scripts.mailpit_worker]
+    volumes:
+      - smtp-config:/run/donut-mailbox:ro
+      - smtp-worker-state:/var/lib/donut-mail-worker
+    networks: [mail]
+    profiles: [smtp-mailbox]
+    depends_on:
+      api: {condition: service_healthy}
+      mailpit: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, /app/.venv/bin/python, -m, scripts.mailpit_worker, --check]
+      interval: 5s
+      timeout: 15s
+      retries: 12
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    mem_limit: 256m
+    pids_limit: 64
+    logging: *logging
+
+networks:
+  edge:
+    external: true
+    name: ${DONUT_EDGE_NETWORK:?Set the existing project edge network}
+  backend:
+    internal: true
+  data:
+    internal: true
+  mail:
+    internal: true
+
+volumes:
+  postgres-data:
+    name: ${DONUT_DB_VOLUME:?Set a dedicated database volume}
+  smtp-config:
+  smtp-data:
+  smtp-worker-state:

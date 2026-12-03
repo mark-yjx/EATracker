@@ -1,0 +1,67 @@
+/* Batch reconciliation. Dense, readable rows: body text is never smaller than 14px or lighter than --text-2. */
+.batch-page { display: grid; gap: 18px; align-content: start; }
+.batch-title { display: flex; align-items: center; gap: 8px; }
+.batch-loading { color: var(--text-2); font-size: 15px; }
+.batch-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.batch-tile { display: grid; gap: 4px; padding: 14px 16px 12px; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--stroke); border-top: 4px solid var(--ink); border-radius: 8px; cursor: pointer; }
+.batch-tile:hover { background: var(--surface-2); }
+.batch-tile:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.batch-tile-label { font-size: 14px; font-weight: 600; color: var(--text-2); }
+.batch-tile strong { font-size: 30px; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.batch-tile strong::after { content: ''; display: block; width: 28px; height: 3px; margin-top: 8px; background: var(--brand, #ffdc00); transition: width .15s ease; }
+.batch-tile[aria-pressed=true] { border-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+.batch-tile[aria-pressed=true] strong::after { width: 100%; }
+.batch-tile.is-alert strong { color: #b10e1c; }
+.batch-tile-amount { font-size: 14px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.batch-toolbar { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.batch-search { display: flex; align-items: center; gap: 8px; flex: 1 1 280px; max-width: 420px; height: 40px; padding: 0 12px; background: var(--surface); border: 1px solid var(--stroke-input, var(--stroke)); border-radius: 6px; color: var(--text-2); }
+.batch-search:focus-within { outline: 2px solid var(--text); outline-offset: 1px; }
+.batch-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 15px; color: var(--text); }
+/* The label draws the box; override the shared input border so the field is not boxed twice. */
+.live-ui .batch-search input, .live-ui .batch-search input:hover:not(:disabled), .live-ui .batch-search input:focus { height: 38px; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.batch-toolbar .button.primary { height: 40px; padding: 0 16px; font-size: 15px; }
+.batch-table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--stroke); border-radius: 8px; }
+.batch-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.batch-table th { padding: 10px 14px; text-align: left; font-size: 13px; font-weight: 700; color: var(--text); background: var(--surface-3); border-bottom: 2px solid var(--brand, #ffdc00); white-space: nowrap; }
+.batch-table td { padding: 12px 14px; vertical-align: top; border-bottom: 1px solid var(--stroke-soft, var(--stroke)); color: var(--text); }
+.batch-table tbody tr:last-child td { border-bottom: 0; }
+.batch-table tbody tr:hover td { background: var(--surface-2); }
+.batch-table .is-number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.batch-table .is-different { font-weight: 700; color: #b10e1c; }
+.batch-table .is-action { text-align: right; white-space: nowrap; }
+/* Titles wrap anywhere, so without a floor the Case column collapses to a few characters when the
+   payment and status columns are long; the wrapper scrolls sideways instead (15 Nov 2026). */
+.batch-table .is-case { min-width: 220px; }
+.batch-table .is-payment { min-width: 180px; }
+.batch-primary { display: block; font-weight: 600; color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+a.batch-primary:hover { text-decoration: underline; }
+.batch-secondary { display: block; margin-top: 2px; font-size: 13px; color: var(--text-2); overflow-wrap: anywhere; }
+.batch-case + .batch-case { display: block; margin-top: 8px; }
+.batch-none { color: var(--text-2); }
+.batch-reason { display: block; max-width: 30ch; margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--text); }
+.batch-equal { display: inline-flex; align-items: center; gap: 4px; color: #0e700e; font-weight: 600; }
+.batch-empty { display: flex; align-items: center; gap: 8px; padding: 28px 20px; background: var(--surface); border: 1px solid var(--stroke); border-radius: 8px; font-size: 15px; color: var(--text-2); }
+.batch-empty.is-good { color: #0e700e; font-weight: 600; }
+.batch-more { justify-self: center; }
+.batch-outcome { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: var(--surface); border: 1px solid var(--stroke); border-left: 4px solid #0e700e; border-radius: 8px; font-size: 15px; }
+.batch-outcome.is-warning { border-left-color: #bc4b09; }
+.batch-outcome > div { flex: 1; min-width: 0; }
+.batch-outcome ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; color: var(--text-2); }
+.batch-outcome .icon-button { border: 0; background: none; cursor: pointer; color: var(--text-2); }
+.batch-dialog-actions { display: flex; gap: 8px; justify-content: flex-end; }
+@container app (max-width: 1099px) { .batch-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Below 1240px (sidebar included) the seven columns no longer fit beside each other, so each payment becomes a stacked block. */
+@container app (max-width: 1239px) {
+  .batch-table thead { display: none; }
+  .batch-table, .batch-table tbody, .batch-table tr, .batch-table td { display: block; }
+  .batch-table tr { padding: 12px 14px; border-bottom: 1px solid var(--stroke); }
+  .batch-table td { padding: 2px 0; border: 0; text-align: left !important; }
+  .batch-table .is-case, .batch-table .is-payment { min-width: 0; }
+  .batch-table .is-action { padding-top: 8px; }
+  /* Stacked values lose their column heading, so each carries its own label. */
+  .batch-table td[data-label]::before { content: attr(data-label); display: inline-block; min-width: 7.5em; margin-right: 8px; font-size: 13px; font-weight: 400; color: var(--text-2); }
+}
+@container app (max-width: 699px) {
+  .batch-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .batch-tile strong { font-size: 24px; }
+}

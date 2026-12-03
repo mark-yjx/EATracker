@@ -1,0 +1,11 @@
+{
+  "error": {
+    "code": "IMPORT_FILE_INVALID",
+    "message": "The columns do not match the import template.",
+    "fields": {
+      "columns.Owner": "This column is not part of the template. Remove it or fix its name.",
+      "columns.description": "Add the required column \"Description\"."
+    }
+  },
+  "request_id": "00000001-0000-4000-8000-000000000000"
+}

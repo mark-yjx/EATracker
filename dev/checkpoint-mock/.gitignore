@@ -1,0 +1,7 @@
+.venv/
+.uv-cache/
+__pycache__/
+.ruff_cache/
+evidence/
+verification*.json
+*.log

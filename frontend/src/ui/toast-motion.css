@@ -1,0 +1,12 @@
+.toast.toast-reconciled { gap:16px; width:390px; box-sizing:border-box; padding:20px 14px 20px 20px; border:1px solid #a9d6ba; border-radius:16px; background:#f4fcf7; color:#315c43; box-shadow:0 16px 48px #174d2830; }
+.toast-reconciled .toast-message { display:grid; gap:4px; min-width:0; font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
+.toast-reconciled .toast-message>strong { color:#17653b; font-size:20px; line-height:1.2; }
+.toast-reconciled .toast-close { align-self:flex-start; color:#4e725b; }
+.toast-reconciled .toast-close:hover { background:#dfefe5; color:#164a2b; }
+@media(prefers-reduced-motion:no-preference) {
+  .toast.toast-reconciled { animation:reconciled-toast-in .45s cubic-bezier(.18,.8,.25,1) both; }
+  .toast.is-leaving { animation:confirmation-out .18s ease-in both; pointer-events:none; }
+}
+@keyframes reconciled-toast-in { from { opacity:0; transform:translateY(20px) scale(.96); } to { opacity:1; transform:translateY(0) scale(1); } }
+@keyframes confirmation-out { to { opacity:0; transform:translateY(8px) scale(.98); } }
+@media(max-width:700px) { .toast.toast-reconciled { width:100%; } }

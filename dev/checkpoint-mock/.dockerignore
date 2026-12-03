@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!requirements.txt
+!local_s3.py
+!serve.py
+!smoke.py
+!ci_smoke.py

@@ -1,0 +1,799 @@
+{
+  "schema_version": 1,
+  "planning_baseline": "aa8e2798062f8729369fb0ecfa9339593013eccd",
+  "purpose": "Baseline regression evidence is not CF delivery acceptance. Each AC has an explicit independently verifiable gate.",
+  "requirements": [
+    {
+      "id": "CF-01-AC1",
+      "requirement": "An uncompared or stale Case is pending verification, never falsely normal.",
+      "scope": "core",
+      "owner": "EA-62",
+      "source": {
+        "commit": "381742be67a565bd1ff0980f48dc5bf060c4a2b4",
+        "path": "docs/client-feedback-2026-11-06/EA-62-payment-exception-assessment.md"
+      },
+      "baseline_checks": [
+        "tests/test_cf_acceptance_regression.py::test_cf08_comparison_preserves_money_and_unknowns",
+        "tests/test_cf_acceptance_regression.py::test_cf08_reads_never_refresh_by_writing_audit",
+        "tests/test_client_feedback.py::test_acceptance_removes_only_amount_reminder_and_preserves_evidence",
+        "tests/test_payment_assessment.py::test_uncompared_is_pending_and_gets_do_not_write_audit",
+        "tests/test_payment_assessment.py::test_shared_source_refreshes_all_cases_and_counts_cases_once"
+      ],
+      "delivery_gate": "On the integrated CF-01 server, load an existing uncompared Case and stale evidence; both must return pending_verification in Case and source views. Repeated GETs must not write audit rows.",
+      "gate_status": "pending",
+      "reason": "Core regressions run; independent immediate/scheduled PS-stage handoff currently fails. See test_cf08_policy_handoff.py; owner !90.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1",
+      "delivery_checks": [
+        "tests/test_cf_acceptance_delivery.py::test_cf01_uncompared_is_pending_and_read_only"
+      ]
+    },
+    {
+      "id": "CF-01-AC2",
+      "requirement": "Case and source lists agree on missing/difference/PS-code/late status; Case counts are deduplicated and unlinked-source counts use a separate unit.",
+      "scope": "core",
+      "owner": "EA-62",
+      "source": {
+        "commit": "381742be67a565bd1ff0980f48dc5bf060c4a2b4",
+        "path": "docs/client-feedback-2026-11-06/EA-62-payment-exception-assessment.md"
+      },
+      "baseline_checks": [
+        "tests/test_cf_acceptance_regression.py::test_cf08_comparison_preserves_money_and_unknowns",
+        "tests/test_cf_acceptance_regression.py::test_cf08_reads_never_refresh_by_writing_audit",
+        "tests/test_client_feedback.py::test_acceptance_removes_only_amount_reminder_and_preserves_evidence",
+        "tests/test_payment_assessment.py::test_uncompared_is_pending_and_gets_do_not_write_audit",
+        "tests/test_payment_assessment.py::test_shared_source_refreshes_all_cases_and_counts_cases_once"
+      ],
+      "delivery_gate": "Seed missing, difference, PS-code and late cases plus a shared source. Compare Case/source reason codes, unique Case counts and separately labelled unlinked-source counts.",
+      "gate_status": "pending",
+      "reason": "Core regressions run; independent immediate/scheduled PS-stage handoff currently fails. See test_cf08_policy_handoff.py; owner !90.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1",
+      "delivery_checks": [
+        "tests/test_cf_acceptance_delivery.py::test_cf01_cf03_preview_then_confirm_refreshes_once_without_narrative"
+      ]
+    },
+    {
+      "id": "CF-01-AC3",
+      "requirement": "A 0.01 difference remains actionable until valid handling; accepted differences do not hide another blocker.",
+      "scope": "core",
+      "owner": "EA-62",
+      "source": {
+        "commit": "381742be67a565bd1ff0980f48dc5bf060c4a2b4",
+        "path": "docs/client-feedback-2026-11-06/EA-62-payment-exception-assessment.md"
+      },
+      "baseline_checks": [
+        "tests/test_cf_acceptance_regression.py::test_cf08_comparison_preserves_money_and_unknowns",
+        "tests/test_cf_acceptance_regression.py::test_cf08_reads_never_refresh_by_writing_audit",
+        "tests/test_client_feedback.py::test_acceptance_removes_only_amount_reminder_and_preserves_evidence",
+        "tests/test_payment_assessment.py::test_uncompared_is_pending_and_gets_do_not_write_audit",
+        "tests/test_payment_assessment.py::test_shared_source_refreshes_all_cases_and_counts_cases_once"
+      ],
+      "delivery_gate": "Create a 0.01 difference with an additional missing-PS/identity blocker. Independently accept the difference; the other blocker and exact variance must remain visible.",
+      "gate_status": "pending",
+      "reason": "Core regressions run; independent immediate/scheduled PS-stage handoff currently fails. See test_cf08_policy_handoff.py; owner !90.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1"
+    },
+    {
+      "id": "CF-01-AC4",
+      "requirement": "A complete covered missing payment differs from partial/unknown data; paid-late history is not current overdue work.",
+      "scope": "core",
+      "owner": "EA-62",
+      "source": {
+        "commit": "381742be67a565bd1ff0980f48dc5bf060c4a2b4",
+        "path": "docs/client-feedback-2026-11-06/EA-62-payment-exception-assessment.md"
+      },
+      "baseline_checks": [
+        "tests/test_cf_acceptance_regression.py::test_cf08_comparison_preserves_money_and_unknowns",
+        "tests/test_cf_acceptance_regression.py::test_cf08_reads_never_refresh_by_writing_audit",
+        "tests/test_client_feedback.py::test_acceptance_removes_only_amount_reminder_and_preserves_evidence",
+        "tests/test_payment_assessment.py::test_uncompared_is_pending_and_gets_do_not_write_audit",
+        "tests/test_payment_assessment.py::test_shared_source_refreshes_all_cases_and_counts_cases_once"
+      ],
+      "delivery_gate": "Use complete applicable empty coverage, partial coverage and unknown coverage, plus a paid-late record. Distinguish proven missing from unknown; exclude historical paid-late from current overdue work.",
+      "gate_status": "pending",
+      "reason": "Core regressions run; independent immediate/scheduled PS-stage handoff currently fails. See test_cf08_policy_handoff.py; owner !90.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1"
+    },
+    {
+      "id": "CF-01-AC5",
+      "requirement": "Shared-source changes refresh all affected Cases; retries do not duplicate assessment events; normal results do not automatically mark Paid/Reconciled.",
+      "scope": "core",
+      "owner": "EA-62",
+      "source": {
+        "commit": "381742be67a565bd1ff0980f48dc5bf060c4a2b4",
+        "path": "docs/client-feedback-2026-11-06/EA-62-payment-exception-assessment.md"
+      },
+      "baseline_checks": [
+        "tests/test_cf_acceptance_regression.py::test_cf08_comparison_preserves_money_and_unknowns",
+        "tests/test_cf_acceptance_regression.py::test_cf08_reads_never_refresh_by_writing_audit",
+        "tests/test_client_feedback.py::test_acceptance_removes_only_amount_reminder_and_preserves_evidence",
+        "tests/test_payment_assessment.py::test_uncompared_is_pending_and_gets_do_not_write_audit",
+        "tests/test_payment_assessment.py::test_shared_source_refreshes_all_cases_and_counts_cases_once"
+      ],
+      "delivery_gate": "Confirm a shared-source change and retry the same command. All affected Cases refresh once per input version without a manual comparison; no automatic Paid/Reconciled transition.",
+      "gate_status": "pending",
+      "reason": "Core regressions run; independent immediate/scheduled PS-stage handoff currently fails. See test_cf08_policy_handoff.py; owner !90.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1",
+      "delivery_checks": [
+        "tests/test_cf_acceptance_delivery.py::test_cf01_cf03_preview_then_confirm_refreshes_once_without_narrative"
+      ]
+    },
+    {
+      "id": "CF-01-AC6",
+      "requirement": "Existing-record regression and before/after evidence establish the preserved invariants and intentional changes; superseded duplicate paths are migrated or explicitly tracked for removal.",
+      "scope": "core",
+      "owner": "EA-62",
+      "source": {
+        "commit": "381742be67a565bd1ff0980f48dc5bf060c4a2b4",
+        "path": "docs/client-feedback-2026-11-06/EA-62-payment-exception-assessment.md"
+      },
+      "baseline_checks": [
+        "tests/test_cf_acceptance_regression.py::test_cf08_comparison_preserves_money_and_unknowns",
+        "tests/test_cf_acceptance_regression.py::test_cf08_reads_never_refresh_by_writing_audit",
+        "tests/test_client_feedback.py::test_acceptance_removes_only_amount_reminder_and_preserves_evidence",
+        "tests/test_payment_assessment.py::test_uncompared_is_pending_and_gets_do_not_write_audit",
+        "tests/test_payment_assessment.py::test_shared_source_refreshes_all_cases_and_counts_cases_once"
+      ],
+      "delivery_gate": "Load records created on aa8e279 before upgrade; compare persisted money, currency/basis, balances, history and direct links after rollout and compatible rollback. Attach before/after results at exact commits and an explicit caller-migration/removal inventory. Fresh-record tests alone are insufficient.",
+      "gate_status": "pending",
+      "reason": "Core regressions run; independent immediate/scheduled PS-stage handoff currently fails. See test_cf08_policy_handoff.py; owner !90.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1"
+    },
+    {
+      "id": "CF-02-AC1",
+      "requirement": "The first workspace view surfaces exceptions without a filter click; All remains available.",
+      "scope": "core",
+      "owner": "EA-63",
+      "source": {
+        "commit": "54a6d2ddb8930affeb363ef86e8ab099ebcf8397",
+        "path": "docs/client-feedback-2026-11-06/EA-63-exception-workspace.md"
+      },
+      "baseline_checks": [
+        "tests/test_cf_acceptance_regression.py::test_cf08_reads_never_refresh_by_writing_audit"
+      ],
+      "delivery_gate": "Open the real application with no filter query; exceptions must be the first view and All must remain available without losing saved-view/deep-link compatibility.",
+      "gate_status": "pending",
+      "reason": "Core implementation is integrated in the recorded reference. Supporting HTTP regressions are runnable; independent browser, migration, PostgreSQL and client evidence remain explicit gates.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1"
+    },
+    {
+      "id": "CF-02-AC2",
+      "requirement": "Pending verification is distinguishable from normal and cannot disappear behind a no-attention label.",
+      "scope": "core",
+      "owner": "EA-63",
+      "source": {
+        "commit": "54a6d2ddb8930affeb363ef86e8ab099ebcf8397",
+        "path": "docs/client-feedback-2026-11-06/EA-63-exception-workspace.md"
+      },
+      "baseline_checks": [
+        "tests/test_cf_acceptance_regression.py::test_cf08_reads_never_refresh_by_writing_audit"
+      ],
+      "delivery_gate": "Open uncompared, stale and sufficiently evidenced normal records together. Pending verification must be distinct from normal in rows and counts.",
+      "gate_status": "pending",
+      "reason": "Core implementation is integrated in the recorded reference. Supporting HTTP regressions are runnable; independent browser, migration, PostgreSQL and client evidence remain explicit gates.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1"
+    },
+    {
+      "id": "CF-02-AC3",
+      "requirement": "Unlinked payments and unallocated balances are discoverable without searching individual Cases.",
+      "scope": "core",
+      "owner": "EA-63",
+      "source": {
+        "commit": "54a6d2ddb8930affeb363ef86e8ab099ebcf8397",
+        "path": "docs/client-feedback-2026-11-06/EA-63-exception-workspace.md"
+      },
+      "baseline_checks": [
+        "tests/test_cf_acceptance_regression.py::test_cf08_reads_never_refresh_by_writing_audit"
+      ],
+      "delivery_gate": "Find an unlinked source and a residual unallocated balance from the workspace without opening individual Cases.",
+      "gate_status": "pending",
+      "reason": "Core implementation is integrated in the recorded reference. Supporting HTTP regressions are runnable; independent browser, migration, PostgreSQL and client evidence remain explicit gates.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1"
+    },
+    {
+      "id": "CF-02-AC4",
+      "requirement": "Directly opening Case A never opens Case B payment as its default; ambiguous sources require selection.",
+      "scope": "core",
+      "owner": "EA-63",
+      "source": {
+        "commit": "54a6d2ddb8930affeb363ef86e8ab099ebcf8397",
+        "path": "docs/client-feedback-2026-11-06/EA-63-exception-workspace.md"
+      },
+      "baseline_checks": [
+        "tests/test_cf_acceptance_regression.py::test_cf08_reads_never_refresh_by_writing_audit"
+      ],
+      "delivery_gate": "Create Case A and an unrelated Case B source, then open A directly. Never preselect B; multiple current-Case candidates must require explicit selection. Check the rendered UI as well as workflow_options.",
+      "gate_status": "pending",
+      "reason": "Core implementation is integrated in the recorded reference. Supporting HTTP regressions are runnable; independent browser, migration, PostgreSQL and client evidence remain explicit gates.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1"
+    },
+    {
+      "id": "CF-02-AC5",
+      "requirement": "Filters, counts, deep links, keyboard access and mobile/desktop layouts agree with the server assessment.",
+      "scope": "core",
+      "owner": "EA-63",
+      "source": {
+        "commit": "54a6d2ddb8930affeb363ef86e8ab099ebcf8397",
+        "path": "docs/client-feedback-2026-11-06/EA-63-exception-workspace.md"
+      },
+      "baseline_checks": [
+        "tests/test_cf_acceptance_regression.py::test_cf08_reads_never_refresh_by_writing_audit"
+      ],
+      "delivery_gate": "Compare each filter/count with the CF-01 API at desktop 1440x900, mobile 390x844 and the recorded demonstration viewport; repeat using keyboard and direct links.",
+      "gate_status": "pending",
+      "reason": "Core implementation is integrated in the recorded reference. Supporting HTTP regressions are runnable; independent browser, migration, PostgreSQL and client evidence remain explicit gates.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1"
+    },
+    {
+      "id": "CF-02-AC6",
+      "requirement": "Existing-record regression and before/after evidence establish the preserved invariants and intentional changes; superseded duplicate paths are migrated or explicitly tracked for removal.",
+      "scope": "core",
+      "owner": "EA-63",
+      "source": {
+        "commit": "54a6d2ddb8930affeb363ef86e8ab099ebcf8397",
+        "path": "docs/client-feedback-2026-11-06/EA-63-exception-workspace.md"
+      },
+      "baseline_checks": [
+        "tests/test_cf_acceptance_regression.py::test_cf08_reads_never_refresh_by_writing_audit"
+      ],
+      "delivery_gate": "Load records created on aa8e279 before upgrade; compare persisted money, currency/basis, balances, history and direct links after rollout and compatible rollback. Attach before/after results at exact commits and an explicit caller-migration/removal inventory. Fresh-record tests alone are insufficient.",
+      "gate_status": "pending",
+      "reason": "Core implementation is integrated in the recorded reference. Supporting HTTP regressions are runnable; independent browser, migration, PostgreSQL and client evidence remain explicit gates.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1"
+    },
+    {
+      "id": "CF-03-AC1",
+      "requirement": "Routine allocation/comparison/completion has no required free-text explanation when structured evidence suffices; frontend and backend validation agree.",
+      "scope": "core",
+      "owner": "EA-64",
+      "source": {
+        "commit": "f7fceb4a2886b09f1420279004d735d5da4d9115",
+        "path": "docs/client-feedback-2026-11-06/EA-64-payment-command-simplification.md"
+      },
+      "baseline_checks": [
+        "tests/test_cf_acceptance_regression.py::test_cf08_confirm_audit_failure_rolls_back_then_retry_is_exactly_once",
+        "tests/test_payment_workflow_api.py::test_advertised_workflow_runs_save_preview_confirm_compare_and_recovery",
+        "tests/test_payment_workflow_api.py::test_protected_correction_uses_independent_review_and_never_applies_on_submit",
+        "tests/test_routine_payment_commands.py::test_source_backed_choice_needs_no_invented_note_or_manual_comparison",
+        "tests/test_routine_payment_commands.py::test_correction_still_requires_explanation_and_does_not_change_ledger"
+      ],
+      "delivery_gate": "Execute routine allocation, automatic comparison and evidenced completion with structured evidence and no narrative. Verify both HTTP validation and the real browser; exceptional narratives must remain required.",
+      "gate_status": "pending",
+      "reason": "Core implementation is integrated in the recorded reference. Supporting HTTP regressions are runnable; independent browser, migration, PostgreSQL and client evidence remain explicit gates.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1",
+      "delivery_checks": [
+        "tests/test_cf_acceptance_delivery.py::test_cf01_cf03_preview_then_confirm_refreshes_once_without_narrative"
+      ]
+    },
+    {
+      "id": "CF-03-AC2",
+      "requirement": "A draft-plus-preview command never reserves or moves money; only explicit confirmation does.",
+      "scope": "core",
+      "owner": "EA-64",
+      "source": {
+        "commit": "f7fceb4a2886b09f1420279004d735d5da4d9115",
+        "path": "docs/client-feedback-2026-11-06/EA-64-payment-command-simplification.md"
+      },
+      "baseline_checks": [
+        "tests/test_cf_acceptance_regression.py::test_cf08_confirm_audit_failure_rolls_back_then_retry_is_exactly_once",
+        "tests/test_payment_workflow_api.py::test_advertised_workflow_runs_save_preview_confirm_compare_and_recovery",
+        "tests/test_payment_workflow_api.py::test_protected_correction_uses_independent_review_and_never_applies_on_submit",
+        "tests/test_routine_payment_commands.py::test_source_backed_choice_needs_no_invented_note_or_manual_comparison",
+        "tests/test_routine_payment_commands.py::test_correction_still_requires_explanation_and_does_not_change_ledger"
+      ],
+      "delivery_gate": "Execute the delivered combined save-and-preview command. Inspect ledger and balances before and after; only explicit confirmation may move money.",
+      "gate_status": "pending",
+      "reason": "Core implementation is integrated in the recorded reference. Supporting HTTP regressions are runnable; independent browser, migration, PostgreSQL and client evidence remain explicit gates.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1",
+      "delivery_checks": [
+        "tests/test_cf_acceptance_delivery.py::test_cf01_cf03_preview_then_confirm_refreshes_once_without_narrative"
+      ]
+    },
+    {
+      "id": "CF-03-AC3",
+      "requirement": "Concurrent edits, retries, unknown outcomes and shared-payment corrections retain current guards and independent-review rules.",
+      "scope": "core",
+      "owner": "EA-64",
+      "source": {
+        "commit": "f7fceb4a2886b09f1420279004d735d5da4d9115",
+        "path": "docs/client-feedback-2026-11-06/EA-64-payment-command-simplification.md"
+      },
+      "baseline_checks": [
+        "tests/test_cf_acceptance_regression.py::test_cf08_confirm_audit_failure_rolls_back_then_retry_is_exactly_once",
+        "tests/test_payment_workflow_api.py::test_advertised_workflow_runs_save_preview_confirm_compare_and_recovery",
+        "tests/test_payment_workflow_api.py::test_protected_correction_uses_independent_review_and_never_applies_on_submit",
+        "tests/test_routine_payment_commands.py::test_source_backed_choice_needs_no_invented_note_or_manual_comparison",
+        "tests/test_routine_payment_commands.py::test_correction_still_requires_explanation_and_does_not_change_ledger"
+      ],
+      "delivery_gate": "Use two real PostgreSQL connections for simultaneous edits, replay and shared-payment correction; recover an unknown response and retain independent-review protections.",
+      "gate_status": "pending",
+      "reason": "Core implementation is integrated in the recorded reference. Supporting HTTP regressions are runnable; independent browser, migration, PostgreSQL and client evidence remain explicit gates.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1",
+      "delivery_checks": [
+        "tests/test_cf_acceptance_delivery.py::test_cf01_cf03_preview_then_confirm_refreshes_once_without_narrative"
+      ]
+    },
+    {
+      "id": "CF-03-AC4",
+      "requirement": "Changing existing allocation or reopening requires the relevant structured reason and conditional explanation.",
+      "scope": "core",
+      "owner": "EA-64",
+      "source": {
+        "commit": "f7fceb4a2886b09f1420279004d735d5da4d9115",
+        "path": "docs/client-feedback-2026-11-06/EA-64-payment-command-simplification.md"
+      },
+      "baseline_checks": [
+        "tests/test_cf_acceptance_regression.py::test_cf08_confirm_audit_failure_rolls_back_then_retry_is_exactly_once",
+        "tests/test_payment_workflow_api.py::test_advertised_workflow_runs_save_preview_confirm_compare_and_recovery",
+        "tests/test_payment_workflow_api.py::test_protected_correction_uses_independent_review_and_never_applies_on_submit",
+        "tests/test_routine_payment_commands.py::test_source_backed_choice_needs_no_invented_note_or_manual_comparison",
+        "tests/test_routine_payment_commands.py::test_correction_still_requires_explanation_and_does_not_change_ledger"
+      ],
+      "delivery_gate": "Correct a confirmed allocation and reopen a completed Case. Missing relevant structured reason or required conditional explanation must fail; ordinary operations must still work without narrative.",
+      "gate_status": "pending",
+      "reason": "Core implementation is integrated in the recorded reference. Supporting HTTP regressions are runnable; independent browser, migration, PostgreSQL and client evidence remain explicit gates.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1"
+    },
+    {
+      "id": "CF-03-AC5",
+      "requirement": "Known import metadata is reused, while unknown/partial coverage and unmatched identity remain visible.",
+      "scope": "core",
+      "owner": "EA-64",
+      "source": {
+        "commit": "f7fceb4a2886b09f1420279004d735d5da4d9115",
+        "path": "docs/client-feedback-2026-11-06/EA-64-payment-command-simplification.md"
+      },
+      "baseline_checks": [
+        "tests/test_cf_acceptance_regression.py::test_cf08_confirm_audit_failure_rolls_back_then_retry_is_exactly_once",
+        "tests/test_payment_workflow_api.py::test_advertised_workflow_runs_save_preview_confirm_compare_and_recovery",
+        "tests/test_payment_workflow_api.py::test_protected_correction_uses_independent_review_and_never_applies_on_submit",
+        "tests/test_routine_payment_commands.py::test_source_backed_choice_needs_no_invented_note_or_manual_comparison",
+        "tests/test_routine_payment_commands.py::test_correction_still_requires_explanation_and_does_not_change_ledger"
+      ],
+      "delivery_gate": "Reimport known metadata through the real intake UI/API. Reuse only confirmed context; partial/unknown coverage and unmatched identity must not be silently promoted.",
+      "gate_status": "pending",
+      "reason": "Core implementation is integrated in the recorded reference. Supporting HTTP regressions are runnable; independent browser, migration, PostgreSQL and client evidence remain explicit gates.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1",
+      "delivery_checks": [
+        "tests/test_cf_acceptance_delivery.py::test_cf03_unrelated_source_cannot_supply_routine_attribution"
+      ]
+    },
+    {
+      "id": "CF-03-AC6",
+      "requirement": "Existing-record regression and before/after evidence establish the preserved invariants and intentional changes; superseded duplicate paths are migrated or explicitly tracked for removal.",
+      "scope": "core",
+      "owner": "EA-64",
+      "source": {
+        "commit": "f7fceb4a2886b09f1420279004d735d5da4d9115",
+        "path": "docs/client-feedback-2026-11-06/EA-64-payment-command-simplification.md"
+      },
+      "baseline_checks": [
+        "tests/test_cf_acceptance_regression.py::test_cf08_confirm_audit_failure_rolls_back_then_retry_is_exactly_once",
+        "tests/test_payment_workflow_api.py::test_advertised_workflow_runs_save_preview_confirm_compare_and_recovery",
+        "tests/test_payment_workflow_api.py::test_protected_correction_uses_independent_review_and_never_applies_on_submit",
+        "tests/test_routine_payment_commands.py::test_source_backed_choice_needs_no_invented_note_or_manual_comparison",
+        "tests/test_routine_payment_commands.py::test_correction_still_requires_explanation_and_does_not_change_ledger"
+      ],
+      "delivery_gate": "Load records created on aa8e279 before upgrade; compare persisted money, currency/basis, balances, history and direct links after rollout and compatible rollback. Attach before/after results at exact commits and an explicit caller-migration/removal inventory. Fresh-record tests alone are insufficient.",
+      "gate_status": "pending",
+      "reason": "Core implementation is integrated in the recorded reference. Supporting HTTP regressions are runnable; independent browser, migration, PostgreSQL and client evidence remain explicit gates.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1"
+    },
+    {
+      "id": "CF-04-AC1",
+      "requirement": "A sufficiently evidenced normal payment requires no routine exception-review action and no free-text reason.",
+      "scope": "core",
+      "owner": "EA-65",
+      "source": {
+        "commit": "2e190ac1f7c910a1b01750f0ff637ce8fb6fd070",
+        "path": "docs/client-feedback-2026-11-06/EA-65-task-focused-payment-ui.md"
+      },
+      "baseline_checks": [
+        "tests/test_payment_workflow_api.py::test_changed_case_invalidates_whole_group_preview_and_preserves_draft"
+      ],
+      "delivery_gate": "From a sufficiently evidenced normal payment, reach formal completion without any routine exception-review command or free-text reason. Record browser/API evidence.",
+      "gate_status": "pending",
+      "reason": "Core implementation is integrated in the recorded reference. Supporting HTTP regressions are runnable; independent browser, migration, PostgreSQL and client evidence remain explicit gates.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1"
+    },
+    {
+      "id": "CF-04-AC2",
+      "requirement": "Missing PS code is editable from its contextual action; resolved issues update the summary immediately.",
+      "scope": "core",
+      "owner": "EA-65",
+      "source": {
+        "commit": "2e190ac1f7c910a1b01750f0ff637ce8fb6fd070",
+        "path": "docs/client-feedback-2026-11-06/EA-65-task-focused-payment-ui.md"
+      },
+      "baseline_checks": [
+        "tests/test_payment_workflow_api.py::test_changed_case_invalidates_whole_group_preview_and_preserves_draft"
+      ],
+      "delivery_gate": "Use the missing-PS contextual action, enter a valid code and verify the server assessment and visible summary refresh together.",
+      "gate_status": "pending",
+      "reason": "Core implementation is integrated in the recorded reference. Supporting HTTP regressions are runnable; independent browser, migration, PostgreSQL and client evidence remain explicit gates.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1"
+    },
+    {
+      "id": "CF-04-AC3",
+      "requirement": "The current six main command buttons from allocation to formal completion become at most four; navigation, field entry and checkboxes are counted separately.",
+      "scope": "core",
+      "owner": "EA-65",
+      "source": {
+        "commit": "2e190ac1f7c910a1b01750f0ff637ce8fb6fd070",
+        "path": "docs/client-feedback-2026-11-06/EA-65-task-focused-payment-ui.md"
+      },
+      "baseline_checks": [
+        "tests/test_payment_workflow_api.py::test_changed_case_invalidates_whole_group_preview_and_preserves_draft"
+      ],
+      "delivery_gate": "Record every user action from allocation entry through formal completion on the real application: at most four command activations. Count navigation, field entries, checkboxes and mandatory narratives separately; preserve preview and confirmation.",
+      "gate_status": "pending",
+      "reason": "Core implementation is integrated in the recorded reference. Supporting HTTP regressions are runnable; independent browser, migration, PostgreSQL and client evidence remain explicit gates.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1"
+    },
+    {
+      "id": "CF-04-AC4",
+      "requirement": "Investigation/approval/reopen controls appear only for applicable actions and capabilities; mandatory exceptional notes remain explained.",
+      "scope": "core",
+      "owner": "EA-65",
+      "source": {
+        "commit": "2e190ac1f7c910a1b01750f0ff637ce8fb6fd070",
+        "path": "docs/client-feedback-2026-11-06/EA-65-task-focused-payment-ui.md"
+      },
+      "baseline_checks": [
+        "tests/test_payment_workflow_api.py::test_changed_case_invalidates_whole_group_preview_and_preserves_draft"
+      ],
+      "delivery_gate": "Exercise Operations, reviewer and Admin sessions for applicable investigation, approval and reopen controls; check server denial for hidden actions and explained exceptional notes.",
+      "gate_status": "pending",
+      "reason": "Core implementation is integrated in the recorded reference. Supporting HTTP regressions are runnable; independent browser, migration, PostgreSQL and client evidence remain explicit gates.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1"
+    },
+    {
+      "id": "CF-04-AC5",
+      "requirement": "Keyboard, small-screen and demonstration-viewport checks show readable amounts, differences and action states; stale evidence disables unsafe completion.",
+      "scope": "core",
+      "owner": "EA-65",
+      "source": {
+        "commit": "2e190ac1f7c910a1b01750f0ff637ce8fb6fd070",
+        "path": "docs/client-feedback-2026-11-06/EA-65-task-focused-payment-ui.md"
+      },
+      "baseline_checks": [
+        "tests/test_payment_workflow_api.py::test_changed_case_invalidates_whole_group_preview_and_preserves_draft"
+      ],
+      "delivery_gate": "Keyboard through the journey at desktop, mobile and actual demo viewport. Retain screenshots; amounts, differences and state must be readable. Change evidence after opening completion and verify unsafe completion is disabled and rejected by API.",
+      "gate_status": "pending",
+      "reason": "Core implementation is integrated in the recorded reference. Supporting HTTP regressions are runnable; independent browser, migration, PostgreSQL and client evidence remain explicit gates.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1"
+    },
+    {
+      "id": "CF-04-AC6",
+      "requirement": "Existing-record regression and before/after evidence establish the preserved invariants and intentional changes; superseded duplicate paths are migrated or explicitly tracked for removal.",
+      "scope": "core",
+      "owner": "EA-65",
+      "source": {
+        "commit": "2e190ac1f7c910a1b01750f0ff637ce8fb6fd070",
+        "path": "docs/client-feedback-2026-11-06/EA-65-task-focused-payment-ui.md"
+      },
+      "baseline_checks": [
+        "tests/test_payment_workflow_api.py::test_changed_case_invalidates_whole_group_preview_and_preserves_draft"
+      ],
+      "delivery_gate": "Load records created on aa8e279 before upgrade; compare persisted money, currency/basis, balances, history and direct links after rollout and compatible rollback. Attach before/after results at exact commits and an explicit caller-migration/removal inventory. Fresh-record tests alone are insufficient.",
+      "gate_status": "pending",
+      "reason": "Core implementation is integrated in the recorded reference. Supporting HTTP regressions are runnable; independent browser, migration, PostgreSQL and client evidence remain explicit gates.",
+      "implementation_reference": "e5810b74927572e5ef75b59c188a90a380d102d1"
+    },
+    {
+      "id": "CF-05-AC1",
+      "requirement": "Operations-only and Supervisor-only accounts cannot mutate policies through direct API calls; Admin can publish only a valid current-version change.",
+      "scope": "governance",
+      "owner": "EA-66",
+      "source": {
+        "commit": "4fa0b4fd0b3984a9c4d2c6e401802b6ada7a1da7",
+        "path": "docs/client-feedback-2026-11-06/EA-66-admin-policy-governance.md"
+      },
+      "baseline_checks": [
+        "tests/test_review_policy.py::test_operations_supervisor_cannot_write_policy",
+        "tests/test_review_policy.py::test_review_policy_revisions_are_append_only",
+        "tests/test_review_policy.py::test_concurrent_confirmations_serialize_on_postgresql"
+      ],
+      "delivery_gate": "Attempt governed policy mutation with Operations-only and Supervisor-only sessions; Admin must submit an exact current-version change with valid confirmation proof. Test direct APIs, not just hidden controls.",
+      "gate_status": "pending",
+      "reason": "Policy API/dashboard from !95 are integrated locally and independently exercised. Personal proof/retention/bulletins are not connected; do not claim full governance."
+    },
+    {
+      "id": "CF-05-AC2",
+      "requirement": "Runtime-role UPDATE/DELETE/TRUNCATE attempts against policy/audit history fail in PostgreSQL; a failed audit write rolls back the change.",
+      "scope": "governance",
+      "owner": "EA-66",
+      "source": {
+        "commit": "4fa0b4fd0b3984a9c4d2c6e401802b6ada7a1da7",
+        "path": "docs/client-feedback-2026-11-06/EA-66-admin-policy-governance.md"
+      },
+      "baseline_checks": [
+        "tests/test_review_policy.py::test_operations_supervisor_cannot_write_policy",
+        "tests/test_review_policy.py::test_review_policy_revisions_are_append_only",
+        "tests/test_review_policy.py::test_concurrent_confirmations_serialize_on_postgresql"
+      ],
+      "delivery_gate": "Using the deployed restricted runtime role in disposable PostgreSQL, attempt UPDATE/DELETE/TRUNCATE on policy/audit history. Verify rejection and unchanged rows; inject audit failure and verify policy rollback.",
+      "gate_status": "pending",
+      "reason": "Policy API/dashboard from !95 are integrated locally and independently exercised. Personal proof/retention/bulletins are not connected; do not claim full governance."
+    },
+    {
+      "id": "CF-05-AC3",
+      "requirement": "Concurrent/replayed submissions cannot overwrite or duplicate a revision; restoring old values creates another revision.",
+      "scope": "governance",
+      "owner": "EA-66",
+      "source": {
+        "commit": "4fa0b4fd0b3984a9c4d2c6e401802b6ada7a1da7",
+        "path": "docs/client-feedback-2026-11-06/EA-66-admin-policy-governance.md"
+      },
+      "baseline_checks": [
+        "tests/test_review_policy.py::test_operations_supervisor_cannot_write_policy",
+        "tests/test_review_policy.py::test_review_policy_revisions_are_append_only",
+        "tests/test_review_policy.py::test_concurrent_confirmations_serialize_on_postgresql"
+      ],
+      "delivery_gate": "Race two real PostgreSQL writers, retry identical submissions and restore old values. One current revision wins; retries do not duplicate; restoration creates a new retained revision.",
+      "gate_status": "pending",
+      "reason": "Policy API/dashboard from !95 are integrated locally and independently exercised. Personal proof/retention/bulletins are not connected; do not claim full governance."
+    },
+    {
+      "id": "CF-05-AC4",
+      "requirement": "Changing payload, actor, effective time or confirmation proof invalidates verification; key lifecycle and recovery behaviour are documented and tested.",
+      "scope": "governance",
+      "owner": "EA-66",
+      "source": {
+        "commit": "4fa0b4fd0b3984a9c4d2c6e401802b6ada7a1da7",
+        "path": "docs/client-feedback-2026-11-06/EA-66-admin-policy-governance.md"
+      },
+      "baseline_checks": [
+        "tests/test_review_policy.py::test_operations_supervisor_cannot_write_policy",
+        "tests/test_review_policy.py::test_review_policy_revisions_are_append_only",
+        "tests/test_review_policy.py::test_concurrent_confirmations_serialize_on_postgresql"
+      ],
+      "delivery_gate": "After CF-05 exposes its agreed proof contract, independently alter payload, actor, effective time and proof. Every substitution must fail verification; retain verifier key IDs and documented key rotation/recovery decisions.",
+      "gate_status": "pending",
+      "reason": "Policy API/dashboard from !95 are integrated locally and independently exercised. Personal proof/retention/bulletins are not connected; do not claim full governance."
+    },
+    {
+      "id": "CF-05-AC5",
+      "requirement": "A pending/failed external proof never appears effective; each assessment identifies its policy version; historical decisions retain their original basis.",
+      "scope": "governance",
+      "owner": "EA-66",
+      "source": {
+        "commit": "4fa0b4fd0b3984a9c4d2c6e401802b6ada7a1da7",
+        "path": "docs/client-feedback-2026-11-06/EA-66-admin-policy-governance.md"
+      },
+      "baseline_checks": [
+        "tests/test_review_policy.py::test_operations_supervisor_cannot_write_policy",
+        "tests/test_review_policy.py::test_review_policy_revisions_are_append_only",
+        "tests/test_review_policy.py::test_concurrent_confirmations_serialize_on_postgresql"
+      ],
+      "delivery_gate": "Inject unavailable/failed external proof and inspect active policy plus assessment version. Pending policy stays inactive; prior decisions retain the original policy and calculation basis.",
+      "gate_status": "pending",
+      "reason": "Policy API/dashboard from !95 are integrated locally and independently exercised. Personal proof/retention/bulletins are not connected; do not claim full governance."
+    },
+    {
+      "id": "CF-05-AC6",
+      "requirement": "Existing-record regression and before/after evidence establish the preserved invariants and intentional changes; superseded duplicate paths are migrated or explicitly tracked for removal.",
+      "scope": "governance",
+      "owner": "EA-66",
+      "source": {
+        "commit": "4fa0b4fd0b3984a9c4d2c6e401802b6ada7a1da7",
+        "path": "docs/client-feedback-2026-11-06/EA-66-admin-policy-governance.md"
+      },
+      "baseline_checks": [
+        "tests/test_review_policy.py::test_operations_supervisor_cannot_write_policy",
+        "tests/test_review_policy.py::test_review_policy_revisions_are_append_only",
+        "tests/test_review_policy.py::test_concurrent_confirmations_serialize_on_postgresql"
+      ],
+      "delivery_gate": "Load records created on aa8e279 before upgrade; compare persisted money, currency/basis, balances, history and direct links after rollout and compatible rollback. Attach before/after results at exact commits and an explicit caller-migration/removal inventory. Fresh-record tests alone are insufficient.",
+      "gate_status": "pending",
+      "reason": "Policy API/dashboard from !95 are integrated locally and independently exercised. Personal proof/retention/bulletins are not connected; do not claim full governance."
+    },
+    {
+      "id": "CF-06-AC1",
+      "requirement": "Admin and read-only roles see the correct controls; direct-link access does not grant write capability.",
+      "scope": "core",
+      "owner": "EA-67",
+      "source": {
+        "commit": "0ae691586c3953f972c0ac31535aad47c3a4f909",
+        "path": "docs/client-feedback-2026-11-06/EA-67-policy-settings-dashboard.md"
+      },
+      "baseline_checks": [
+        "tests/test_review_policy.py::test_policy_is_unconfirmed_until_explicit_admin_confirmation"
+      ],
+      "delivery_gate": "Use Admin, read-only Operations and Supervisor sessions plus direct settings links. Inspect controls and direct API authorization; old entry points must route to the consolidated dashboard.",
+      "gate_status": "pending",
+      "reason": "Policy API/dashboard from !95 are integrated locally and independently exercised. Personal proof/retention/bulletins are not connected; do not claim full governance."
+    },
+    {
+      "id": "CF-06-AC2",
+      "requirement": "PS-code, delay and difference-review settings display their effective version and complete semantics.",
+      "scope": "core",
+      "owner": "EA-67",
+      "source": {
+        "commit": "0ae691586c3953f972c0ac31535aad47c3a4f909",
+        "path": "docs/client-feedback-2026-11-06/EA-67-policy-settings-dashboard.md"
+      },
+      "baseline_checks": [
+        "tests/test_review_policy.py::test_policy_is_unconfirmed_until_explicit_admin_confirmation"
+      ],
+      "delivery_gate": "Compare PS-code, delay and difference-review settings UI to the effective API version, currency/basis, comparator and day/stage semantics. Do not substitute example business decisions.",
+      "gate_status": "pending",
+      "reason": "Policy API/dashboard from !95 are integrated locally and independently exercised. Personal proof/retention/bulletins are not connected; do not claim full governance."
+    },
+    {
+      "id": "CF-06-AC3",
+      "requirement": "Preview matches the exact submitted change; edits invalidate the earlier confirmation and stale versions require re-review.",
+      "scope": "governance",
+      "owner": "EA-67",
+      "source": {
+        "commit": "0ae691586c3953f972c0ac31535aad47c3a4f909",
+        "path": "docs/client-feedback-2026-11-06/EA-67-policy-settings-dashboard.md"
+      },
+      "baseline_checks": [
+        "tests/test_review_policy.py::test_policy_is_unconfirmed_until_explicit_admin_confirmation"
+      ],
+      "delivery_gate": "Preview an exact policy change, then edit the payload or race another writer. Earlier confirmation becomes invalid and stale versions require review again.",
+      "gate_status": "pending",
+      "reason": "Policy API/dashboard from !95 are integrated locally and independently exercised. Personal proof/retention/bulletins are not connected; do not claim full governance."
+    },
+    {
+      "id": "CF-06-AC4",
+      "requirement": "Failed or pending retention is visible and never presented as successful activation.",
+      "scope": "governance",
+      "owner": "EA-67",
+      "source": {
+        "commit": "0ae691586c3953f972c0ac31535aad47c3a4f909",
+        "path": "docs/client-feedback-2026-11-06/EA-67-policy-settings-dashboard.md"
+      },
+      "baseline_checks": [
+        "tests/test_review_policy.py::test_policy_is_unconfirmed_until_explicit_admin_confirmation"
+      ],
+      "delivery_gate": "Inject pending and failed retention, scheduled and effective changes. Dashboard labels must match server activation state and never show pending proof as successful.",
+      "gate_status": "pending",
+      "reason": "Policy API/dashboard from !95 are integrated locally and independently exercised. Personal proof/retention/bulletins are not connected; do not claim full governance."
+    },
+    {
+      "id": "CF-06-AC5",
+      "requirement": "History and weekly bulletins remain readable, searchable and accessible; no edit/delete control is available for published history.",
+      "scope": "governance",
+      "owner": "EA-67",
+      "source": {
+        "commit": "0ae691586c3953f972c0ac31535aad47c3a4f909",
+        "path": "docs/client-feedback-2026-11-06/EA-67-policy-settings-dashboard.md"
+      },
+      "baseline_checks": [
+        "tests/test_review_policy.py::test_policy_is_unconfirmed_until_explicit_admin_confirmation"
+      ],
+      "delivery_gate": "Read/search history and weekly bulletins with keyboard and small viewport; published versions have no edit/delete controls and remain immutable through direct API calls.",
+      "gate_status": "pending",
+      "reason": "Policy API/dashboard from !95 are integrated locally and independently exercised. Personal proof/retention/bulletins are not connected; do not claim full governance."
+    },
+    {
+      "id": "CF-06-AC6",
+      "requirement": "Existing-record regression and before/after evidence establish the preserved invariants and intentional changes; superseded duplicate paths are migrated or explicitly tracked for removal.",
+      "scope": "core",
+      "owner": "EA-67",
+      "source": {
+        "commit": "0ae691586c3953f972c0ac31535aad47c3a4f909",
+        "path": "docs/client-feedback-2026-11-06/EA-67-policy-settings-dashboard.md"
+      },
+      "baseline_checks": [
+        "tests/test_review_policy.py::test_policy_is_unconfirmed_until_explicit_admin_confirmation"
+      ],
+      "delivery_gate": "Load records created on aa8e279 before upgrade; compare persisted money, currency/basis, balances, history and direct links after rollout and compatible rollback. Attach before/after results at exact commits and an explicit caller-migration/removal inventory. Fresh-record tests alone are insufficient.",
+      "gate_status": "pending",
+      "reason": "Policy API/dashboard from !95 are integrated locally and independently exercised. Personal proof/retention/bulletins are not connected; do not claim full governance."
+    },
+    {
+      "id": "CF-07-AC1",
+      "requirement": "A successful proof identifies retained content, object version and verified retention; mock/disabled storage cannot claim independent WORM protection.",
+      "scope": "governance",
+      "owner": "EA-68",
+      "source": {
+        "commit": "6bccd7cb8038cbd6d244b75b11472d5b98b72ece",
+        "path": "docs/client-feedback-2026-11-06/EA-68-policy-evidence-bulletins.md"
+      },
+      "baseline_checks": [
+        "tests/test_audit_checkpoints.py::test_checkpoint_is_deterministic_and_contains_only_integrity_metadata",
+        "tests/test_audit_checkpoints.py::test_retained_external_history_detects_database_rollback"
+      ],
+      "delivery_gate": "After deployment decisions exist, independently read selected-store object bytes, immutable version, COMPLIANCE mode and retain-until for a real evidence package. Versioning, disabled storage and Moto alone cannot establish WORM.",
+      "gate_status": "pending",
+      "reason": "Extension is not implemented in this integration. UI explicitly says not connected; it does not block core refactor evidence."
+    },
+    {
+      "id": "CF-07-AC2",
+      "requirement": "Changing or removing a retained event/history segment is detected by an independent verification run.",
+      "scope": "governance",
+      "owner": "EA-68",
+      "source": {
+        "commit": "6bccd7cb8038cbd6d244b75b11472d5b98b72ece",
+        "path": "docs/client-feedback-2026-11-06/EA-68-policy-evidence-bulletins.md"
+      },
+      "baseline_checks": [
+        "tests/test_audit_checkpoints.py::test_checkpoint_is_deterministic_and_contains_only_integrity_metadata",
+        "tests/test_audit_checkpoints.py::test_retained_external_history_detects_database_rollback"
+      ],
+      "delivery_gate": "Independently verify a retained checkpoint inventory after event mutation, deletion, truncation and replacement, including signature checks. Detect each manipulation without trusting database-local status.",
+      "gate_status": "pending",
+      "reason": "Extension is not implemented in this integration. UI explicitly says not connected; it does not block core refactor evidence."
+    },
+    {
+      "id": "CF-07-AC3",
+      "requirement": "Write/read-back/retention failures are retryable and visible; they cannot activate a pending policy.",
+      "scope": "governance",
+      "owner": "EA-68",
+      "source": {
+        "commit": "6bccd7cb8038cbd6d244b75b11472d5b98b72ece",
+        "path": "docs/client-feedback-2026-11-06/EA-68-policy-evidence-bulletins.md"
+      },
+      "baseline_checks": [
+        "tests/test_audit_checkpoints.py::test_checkpoint_is_deterministic_and_contains_only_integrity_metadata",
+        "tests/test_audit_checkpoints.py::test_retained_external_history_detects_database_rollback"
+      ],
+      "delivery_gate": "Inject store write, read-back and retention-check failures and worker restart. Visible retry state must recover idempotently while pending policy remains inactive.",
+      "gate_status": "pending",
+      "reason": "Extension is not implemented in this integration. UI explicitly says not connected; it does not block core refactor evidence."
+    },
+    {
+      "id": "CF-07-AC4",
+      "requirement": "A weekly period produces one bulletin even after retries; zero-change periods and missed runs are accounted for.",
+      "scope": "governance",
+      "owner": "EA-68",
+      "source": {
+        "commit": "6bccd7cb8038cbd6d244b75b11472d5b98b72ece",
+        "path": "docs/client-feedback-2026-11-06/EA-68-policy-evidence-bulletins.md"
+      },
+      "baseline_checks": [
+        "tests/test_audit_checkpoints.py::test_checkpoint_is_deterministic_and_contains_only_integrity_metadata",
+        "tests/test_audit_checkpoints.py::test_retained_external_history_detects_database_rollback"
+      ],
+      "delivery_gate": "Run the weekly publication worker twice for the same agreed period, including empty periods and missed schedules. Exactly one immutable bulletin per period, with explicit no-change and catch-up outcomes.",
+      "gate_status": "pending",
+      "reason": "Extension is not implemented in this integration. UI explicitly says not connected; it does not block core refactor evidence."
+    },
+    {
+      "id": "CF-07-AC5",
+      "requirement": "Published snapshots cannot be silently regenerated or edited; corrections link the earlier bulletin and sensitive Case data stays excluded.",
+      "scope": "governance",
+      "owner": "EA-68",
+      "source": {
+        "commit": "6bccd7cb8038cbd6d244b75b11472d5b98b72ece",
+        "path": "docs/client-feedback-2026-11-06/EA-68-policy-evidence-bulletins.md"
+      },
+      "baseline_checks": [
+        "tests/test_audit_checkpoints.py::test_checkpoint_is_deterministic_and_contains_only_integrity_metadata",
+        "tests/test_audit_checkpoints.py::test_retained_external_history_detects_database_rollback"
+      ],
+      "delivery_gate": "Read a published bulletin, attempt edit/regeneration, and append a linked correction. Original bytes/version remain fixed and no individual Case/payment details or raw evidence appear.",
+      "gate_status": "pending",
+      "reason": "Extension is not implemented in this integration. UI explicitly says not connected; it does not block core refactor evidence."
+    },
+    {
+      "id": "CF-07-AC6",
+      "requirement": "Existing-record regression and before/after evidence establish the preserved invariants and intentional changes; superseded duplicate paths are migrated or explicitly tracked for removal.",
+      "scope": "governance",
+      "owner": "EA-68",
+      "source": {
+        "commit": "6bccd7cb8038cbd6d244b75b11472d5b98b72ece",
+        "path": "docs/client-feedback-2026-11-06/EA-68-policy-evidence-bulletins.md"
+      },
+      "baseline_checks": [
+        "tests/test_audit_checkpoints.py::test_checkpoint_is_deterministic_and_contains_only_integrity_metadata",
+        "tests/test_audit_checkpoints.py::test_retained_external_history_detects_database_rollback"
+      ],
+      "delivery_gate": "Load records created on aa8e279 before upgrade; compare persisted money, currency/basis, balances, history and direct links after rollout and compatible rollback. Attach before/after results at exact commits and an explicit caller-migration/removal inventory. Fresh-record tests alone are insufficient.",
+      "gate_status": "pending",
+      "reason": "Extension is not implemented in this integration. UI explicitly says not connected; it does not block core refactor evidence."
+    }
+  ],
+  "integrated_reference": "e5810b74927572e5ef75b59c188a90a380d102d1",
+  "local_integration_sources": {
+    "mr97-latest": "e5810b74927572e5ef75b59c188a90a380d102d1",
+    "mr100": "3f3cb3429a4b2a23eb0bcfdc0b7b5e97ec2c6ea2",
+    "mr93": "934f23404ef6f4344df50eb51957107fd64aabb3",
+    "mr95": "246256b6da627604182580513551800058f565f2",
+    "mr92": "59eadb599b004b494d580d9c456127d6de8bee13"
+  },
+  "integration_note": "9 November local-only CF08 integration. Original 42 criteria retained; browser evidence and unresolved policy handoff are reported separately. No merge, deployment or staff acceptance claimed."
+}

@@ -1,0 +1,20 @@
+/** CSS layout space, not a claim that OS scaling or physical devices were changed. */
+export const resolutionProfiles = [
+  ['phone-compact', 320, 568, 2], ['phone-android-small', 360, 640, 3],
+  ['phone-classic', 375, 667, 2], ['phone-standard', 390, 844, 3],
+  ['phone-standard-large', 393, 852, 3], ['phone-android-large', 412, 915, 3],
+  ['phone-plus', 414, 896, 3], ['phone-max', 430, 932, 3],
+  ['phone-landscape', 844, 390, 3],
+  ['tablet-classic', 768, 1024, 2], ['tablet-standard', 810, 1080, 2],
+  ['tablet-air', 820, 1180, 2], ['tablet-pro', 834, 1194, 2],
+  ['tablet-large', 1024, 1366, 2], ['tablet-landscape', 1180, 820, 2],
+  ['desktop-small', 1024, 768, 1], ['laptop-hd', 1280, 720, 1],
+  ['laptop-compact', 1280, 800, 1], ['laptop-standard', 1366, 768, 1],
+  ['laptop-wide', 1440, 900, 1], ['desktop-fhd-125', 1536, 864, 1.25],
+  ['desktop-medium', 1600, 900, 1], ['desktop-classic-wide', 1680, 1050, 1],
+  ['desktop-qhd-150', 1707, 960, 1.5], ['desktop-fhd', 1920, 1080, 1],
+  ['desktop-tall', 1920, 1200, 1], ['desktop-qhd-125', 2048, 1152, 1.25],
+  ['desktop-ultrawide', 2560, 1080, 1], ['desktop-qhd', 2560, 1440, 1],
+  ['desktop-4k-150', 2560, 1440, 1.5], ['desktop-wide-qhd', 3440, 1440, 1],
+  ['desktop-4k', 3840, 2160, 1],
+] as const

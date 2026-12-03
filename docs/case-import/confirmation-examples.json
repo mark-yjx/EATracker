@@ -1,0 +1,305 @@
+{
+  "description": "Synthetic authenticated API captures. Success excerpts omit unchanged preview fields. IDs are illustrative; use IDs from the actual preview.",
+  "examples": {
+    "unresolved_groups": {
+      "method": "POST",
+      "path": "/api/case-imports/873fb96b-c672-42d3-bb65-393520dde4e7/confirm",
+      "request": {
+        "preview_version": 1,
+        "excluded_row_ids": [
+          "520f2ad1-06d3-406e-97b4-2382b0f39fa8"
+        ],
+        "group_choices": []
+      },
+      "status": 409,
+      "response": {
+        "error": {
+          "group_ids": [
+            "5f2b583c-4b81-45c4-a6d7-518c511ca0c2",
+            "d647db11-c396-43f1-967a-a1a1840ae16a"
+          ],
+          "code": "IMPORT_CHOICE_REQUIRED",
+          "message": "Choose one row or exclude each unresolved group."
+        },
+        "request_id": "39c96d1f-eb57-42bf-8725-70151af481c7"
+      }
+    },
+    "mixed_outcomes": {
+      "method": "POST",
+      "path": "/api/case-imports/873fb96b-c672-42d3-bb65-393520dde4e7/confirm",
+      "request": {
+        "preview_version": 1,
+        "excluded_row_ids": [
+          "520f2ad1-06d3-406e-97b4-2382b0f39fa8"
+        ],
+        "group_choices": [
+          {
+            "group_id": "d647db11-c396-43f1-967a-a1a1840ae16a",
+            "row_id": "b3971542-f275-462c-9052-9e9368d91d75"
+          },
+          {
+            "group_id": "5f2b583c-4b81-45c4-a6d7-518c511ca0c2",
+            "row_id": null
+          }
+        ]
+      },
+      "status": 200,
+      "response_excerpt": {
+        "id": "873fb96b-c672-42d3-bb65-393520dde4e7",
+        "status": "confirmed",
+        "preview_version": 1,
+        "row_count": 10,
+        "confirmed_by_user_id": "b3a6edda-0ed7-4067-a560-b0aa31ba8f0d",
+        "confirmed_at": "2026-10-07T00:00:00Z",
+        "result": {
+          "created": 2,
+          "skipped": 6,
+          "rejected": 2,
+          "updated": 0,
+          "cases": [
+            {
+              "row_id": "b3971542-f275-462c-9052-9e9368d91d75",
+              "row_number": 4,
+              "case_id": 2,
+              "payment_id": "AEA-2026-000002"
+            },
+            {
+              "row_id": "6be4fde8-22a5-4f47-a1ce-7923d5305f27",
+              "row_number": 11,
+              "case_id": 3,
+              "payment_id": "AEA-2026-000003"
+            }
+          ],
+          "rows": [
+            {
+              "row_id": "520f2ad1-06d3-406e-97b4-2382b0f39fa8",
+              "row_number": 2,
+              "location": "Record 2",
+              "payment_reference": "A",
+              "outcome": "skipped",
+              "reason": "USER_EXCLUDED",
+              "case_id": null,
+              "payment_id": null
+            },
+            {
+              "row_id": "de78d684-a20d-45b9-978b-65c25a08e214",
+              "row_number": 3,
+              "location": "Record 3",
+              "payment_reference": "B",
+              "outcome": "skipped",
+              "reason": "NOT_SELECTED",
+              "case_id": null,
+              "payment_id": null
+            },
+            {
+              "row_id": "b3971542-f275-462c-9052-9e9368d91d75",
+              "row_number": 4,
+              "location": "Record 4",
+              "payment_reference": "B",
+              "outcome": "created",
+              "reason": "CREATED",
+              "case_id": 2,
+              "payment_id": "AEA-2026-000002"
+            },
+            {
+              "row_id": "c34df9a9-279e-4a0a-8f19-2a181a3f3dfa",
+              "row_number": 5,
+              "location": "Record 5",
+              "payment_reference": "B",
+              "outcome": "skipped",
+              "reason": "DUPLICATE",
+              "case_id": 2,
+              "payment_id": "AEA-2026-000002"
+            },
+            {
+              "row_id": "dddf5d03-cf93-4e33-8a46-edb9c0787adf",
+              "row_number": 6,
+              "location": "Record 6",
+              "payment_reference": "C",
+              "outcome": "skipped",
+              "reason": "USER_EXCLUDED",
+              "case_id": null,
+              "payment_id": null
+            },
+            {
+              "row_id": "e7791b96-ab69-4b0a-940b-5b8278a2c4a1",
+              "row_number": 7,
+              "location": "Record 7",
+              "payment_reference": "C",
+              "outcome": "skipped",
+              "reason": "USER_EXCLUDED",
+              "case_id": null,
+              "payment_id": null
+            },
+            {
+              "row_id": "4d4b9735-beb5-4935-99be-38e3002e2d5c",
+              "row_number": 8,
+              "location": "Record 8",
+              "payment_reference": "H",
+              "outcome": "skipped",
+              "reason": "DUPLICATE",
+              "case_id": 1,
+              "payment_id": "AEA-2026-000001"
+            },
+            {
+              "row_id": "77fd639f-64bb-43a6-aaa8-612337147de5",
+              "row_number": 9,
+              "location": "Record 9",
+              "payment_reference": "H",
+              "outcome": "rejected",
+              "reason": "CONFLICT",
+              "case_id": 1,
+              "payment_id": "AEA-2026-000001"
+            },
+            {
+              "row_id": "69b29286-812a-43fd-a7be-c78b39dad844",
+              "row_number": 10,
+              "location": "Record 10",
+              "payment_reference": "I",
+              "outcome": "rejected",
+              "reason": "INVALID",
+              "case_id": null,
+              "payment_id": null
+            },
+            {
+              "row_id": "6be4fde8-22a5-4f47-a1ce-7923d5305f27",
+              "row_number": 11,
+              "location": "Record 11",
+              "payment_reference": "Z",
+              "outcome": "created",
+              "reason": "CREATED",
+              "case_id": 3,
+              "payment_id": "AEA-2026-000003"
+            }
+          ]
+        }
+      }
+    },
+    "changed_selection": {
+      "method": "POST",
+      "path": "/api/case-imports/873fb96b-c672-42d3-bb65-393520dde4e7/confirm",
+      "request": {
+        "preview_version": 1,
+        "excluded_row_ids": [
+          "520f2ad1-06d3-406e-97b4-2382b0f39fa8"
+        ],
+        "group_choices": [
+          {
+            "group_id": "d647db11-c396-43f1-967a-a1a1840ae16a",
+            "row_id": "de78d684-a20d-45b9-978b-65c25a08e214"
+          },
+          {
+            "group_id": "5f2b583c-4b81-45c4-a6d7-518c511ca0c2",
+            "row_id": null
+          }
+        ]
+      },
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "IMPORT_SELECTION_CHANGED",
+          "message": "This batch was already confirmed with different choices. Upload a new file."
+        },
+        "request_id": "9c4904bd-59fd-4ec0-8d75-bdd9da87de68"
+      }
+    },
+    "all_excluded": {
+      "method": "POST",
+      "path": "/api/case-imports/557e85d9-e7f5-4341-9a21-260607378084/confirm",
+      "request": {
+        "preview_version": 1,
+        "excluded_row_ids": [
+          "d293a83a-3bc3-49df-8352-eedde5c07c13"
+        ],
+        "group_choices": [
+          {
+            "group_id": "86fb9766-7361-4388-ac8b-5b7e05e8a86c",
+            "row_id": null
+          }
+        ]
+      },
+      "status": 200,
+      "response_excerpt": {
+        "id": "557e85d9-e7f5-4341-9a21-260607378084",
+        "status": "confirmed",
+        "preview_version": 1,
+        "row_count": 3,
+        "confirmed_by_user_id": "b3a6edda-0ed7-4067-a560-b0aa31ba8f0d",
+        "confirmed_at": "2026-10-07T00:00:00Z",
+        "result": {
+          "created": 0,
+          "skipped": 3,
+          "rejected": 0,
+          "updated": 0,
+          "cases": [],
+          "rows": [
+            {
+              "row_id": "d293a83a-3bc3-49df-8352-eedde5c07c13",
+              "row_number": 2,
+              "location": "Record 2",
+              "payment_reference": "ZERO",
+              "outcome": "skipped",
+              "reason": "USER_EXCLUDED",
+              "case_id": null,
+              "payment_id": null
+            },
+            {
+              "row_id": "c9152e13-11c7-4971-80b4-0a2965e4be85",
+              "row_number": 3,
+              "location": "Record 3",
+              "payment_reference": "CHOICE",
+              "outcome": "skipped",
+              "reason": "USER_EXCLUDED",
+              "case_id": null,
+              "payment_id": null
+            },
+            {
+              "row_id": "9c7b66f7-3ec0-4445-90f6-5bb9530f9aa2",
+              "row_number": 4,
+              "location": "Record 4",
+              "payment_reference": "CHOICE",
+              "outcome": "skipped",
+              "reason": "USER_EXCLUDED",
+              "case_id": null,
+              "payment_id": null
+            }
+          ]
+        }
+      }
+    },
+    "stale_reference": {
+      "method": "POST",
+      "path": "/api/case-imports/9723254f-a400-4b7d-8474-feca99ff9c78/confirm",
+      "request": {
+        "preview_version": 1,
+        "excluded_row_ids": [],
+        "group_choices": []
+      },
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "IMPORT_PREVIEW_STALE",
+          "message": "The preview is no longer current. Preview the file again before confirming."
+        },
+        "request_id": "cfb261e9-8e1e-45b7-9781-7fa325391b1f"
+      }
+    },
+    "expired_preview": {
+      "method": "POST",
+      "path": "/api/case-imports/958bdac7-7d5a-46d9-9db8-364c49b82460/confirm",
+      "request": {
+        "preview_version": 1,
+        "excluded_row_ids": [],
+        "group_choices": []
+      },
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "IMPORT_EXPIRED",
+          "message": "This preview expired. Preview the file again."
+        },
+        "request_id": "81b9ccec-c681-41bb-a6d1-7d7ac9ab262c"
+      }
+    }
+  }
+}

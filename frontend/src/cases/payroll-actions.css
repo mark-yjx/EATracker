@@ -1,0 +1,12 @@
+/* A cycle is one row of decisions, with a consistent compact action group. */
+.payroll-calendar .cycle-columns,.payroll-calendar .payroll-cycle-table li { grid-template-columns:minmax(170px,1.7fr) minmax(170px,1.4fr) minmax(96px,.8fr) auto; gap:18px; }
+.payroll-calendar .cycle-actions-heading { min-width:190px; text-align:right; }
+.payroll-calendar .cycle-actions { display:flex; align-items:center; justify-content:flex-end; gap:8px; padding:0; flex-wrap:nowrap; }
+.payroll-calendar .cycle-actions>a.cycle-open { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:8px 10px; margin:0; flex:0 0 auto; border:1px solid #c9d3dc; background:#fff; border-radius:6px; color:#243440; text-decoration:none; font-size:12px; font-weight:600; line-height:18px; min-height:36px; }
+.payroll-calendar .cycle-open:hover { background:#edf2f5; border-color:#9cabb8; }
+.cycle-tools { display:flex; align-items:center; border-left:1px solid #dce3e8; padding-left:6px; gap:2px; }
+.cycle-tool { display:grid; place-items:center; width:36px; height:36px; border:0; border-radius:5px; background:transparent; color:#586b7b; cursor:pointer; }
+.cycle-tool:hover { background:#e9eef2; color:#17212b; }
+.cycle-tool:disabled { cursor:not-allowed; opacity:.5; }
+.payroll-calendar .payroll-cycle-table li.is-current { background:#fffef8; }
+@media(max-width:1050px) { .payroll-calendar .cycle-columns { display:none; }.payroll-calendar .payroll-cycle-table li { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; }.payroll-calendar .payroll-cycle-table li>div:first-child { grid-column:1/-1; }.payroll-calendar .cycle-date>span { display:block; }.payroll-calendar .cycle-actions { grid-column:1/-1; justify-content:space-between; padding-top:10px; border-top:1px solid #e5e9ed; }.payroll-calendar .cycle-tool { width:44px; height:44px; }.payroll-calendar .cycle-actions>a.cycle-open { min-height:44px; font-size:13px; padding-inline:12px; } }

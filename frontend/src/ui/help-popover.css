@@ -1,0 +1,17 @@
+.metric-help-button { display:inline-grid; place-items:center; flex:none; width:32px; height:32px; padding:0; border:0; border-radius:50%; color:#5e6c7a; background:transparent; cursor:pointer; vertical-align:middle; transition:color 140ms,background 140ms; }
+.metric-help-button:hover,.metric-help-button[aria-expanded=true] { color:#17212b; background:#e9eef2; }
+.metric-help-button:focus-visible,.help-popover-close:focus-visible { outline:2px solid #0862af; outline-offset:3px; }
+.help-popover { position:fixed; z-index:400; box-sizing:border-box; width:min(340px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); overflow:auto; overscroll-behavior:contain; margin:0; padding:16px 18px; border:1px solid #cdd6de; border-radius:10px; background:#fff; color:#263642; box-shadow:0 12px 36px #17212b26,0 2px 6px #17212b0a; font-family:inherit; font-size:13px; line-height:1.55; animation:help-appear 140ms ease-out; }
+.help-popover:focus { outline:none; }
+.help-popover>header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 10px; }
+.help-popover>header h2 { margin:0; color:#17212b; font-size:14px; font-weight:650; line-height:1.4; }
+.help-popover-close { display:grid; place-items:center; flex:none; width:28px; height:28px; padding:0; background:transparent; border:0; border-radius:5px; cursor:pointer; color:#5e6c7a; }
+.help-popover-close:hover { color:#17212b; background:#f0f3f6; }
+.help-popover-content p { margin:0 0 10px; overflow-wrap:anywhere; }
+.help-popover-content p:last-child { margin-bottom:0; }
+.help-popover-content strong { color:#263642; font-weight:600; }
+.help-popover-content .metric-exclusions { padding-top:10px; border-top:1px solid #e1e7ec; color:#765320; }
+.metric-title { display:flex; align-items:center; gap:5px; min-width:0; }
+@keyframes help-appear { from { opacity:0; transform:translateY(3px) } to { opacity:1; transform:translateY(0) } }
+@media(pointer:coarse) { .metric-help-button { width:40px; height:40px; }.help-popover-close { width:36px; height:36px; } }
+@media(prefers-reduced-motion:reduce) { .help-popover { animation:none; }.metric-help-button { transition:none; } }

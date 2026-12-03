@@ -1,0 +1,4 @@
+Payment Reference,Title,Description,SOW Reference,Approved Hours,Agreed Rate,Work Start Date,Work End Date,Expected Pay Cycle,PS Code,Chartfield
+P3-A,Synthetic project Alpha,Expected request only,SYN-SOW-A,10,300,2026-10-01,2026-10-31,Fortnightly,SYN-PS-A,SYN-CF-A
+P3-B,Synthetic project Beta,Second obligation same engagement,SYN-SOW-A,12,300,2026-10-01,2026-10-31,Fortnightly,SYN-PS-B,SYN-CF-B
+P3-C,Synthetic project Gamma,Separate recipient and project,SYN-SOW-C,8,350,2026-10-01,2026-10-31,Fortnightly,SYN-PS-C,SYN-CF-C

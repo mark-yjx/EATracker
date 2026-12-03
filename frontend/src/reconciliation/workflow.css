@@ -1,0 +1,199 @@
+.workflow-panel { padding: 20px; margin-block: 16px; border: 1px solid #dce1e6; border-radius: 8px; min-width: 0; background: #fff; overflow-wrap: anywhere; }
+.workflow-panel h3, .workflow-panel h4 { margin: 0 0 12px; }
+.workflow-section { margin-block: 18px; }
+.workflow-summary { display: flex; flex-wrap: wrap; gap: 20px; }
+.workflow-summary div { min-width: 150px; max-width: 100%; }
+.workflow-summary dt { font-size: 12px; color: #596574; }
+.workflow-summary dd { margin: 4px 0 0; }
+.workflow-table-wrap { overflow-x: auto; max-width: 100%; container-type: inline-size; container-name: payment-table; }
+.workflow-panel table { width: 100%; border-collapse: collapse; text-align: left; }
+.workflow-panel th, .workflow-panel td { padding: 10px; vertical-align: top; border-bottom: 1px solid #e0e5e9; min-width: 110px; }
+.workflow-panel td p { margin: 8px 0 0; }
+.workflow-panel thead th { overflow-wrap: normal; word-break: normal; }
+/* A modal is narrower than the viewport. Adapt to the table's own available width. */
+@container payment-table (max-width: 760px) {
+  .workflow-table-wrap table, .workflow-table-wrap tbody { display: block; min-width: 0; }
+  .workflow-table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .workflow-table-wrap tbody tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px 12px; border: 1px solid #dce1e6; border-radius: 8px; padding: 14px; margin-block: 12px; }
+  .workflow-table-wrap tbody th { grid-column: 1 / -1; min-width: 0; padding: 0 0 10px; }
+  .workflow-table-wrap tbody td { display: block; min-width: 0; padding: 8px 0; border: 0; }
+  .workflow-table-wrap tbody td::before { content: attr(data-label); display: block; color: #596574; font-size: 13px; margin-bottom: 5px; overflow-wrap: normal; }
+  .workflow-comparison td:last-child, .workflow-impact td:last-child { grid-column: 1 / -1; }
+}
+.field-result { display: inline-block; border-radius: 4px; padding: 4px 6px; background: #f0f1f2; color: #4b5662; }
+.field-result.is-match { background: #e5f3eb; color: #17633c; }
+.field-result.is-mismatch { background: #fce8e8; color: #9e2222; }
+.field-result.is-unknown, .field-result.is-not_comparable { background: #fff5d7; color: #695014; }
+.field-result.is-accepted_difference { background: #edf0f5; color: #354a68; }
+.workflow-panel form label { display: flex; flex-direction: column; gap: 6px; margin-block: 12px; }
+.workflow-panel form label:has(input[type=checkbox]) { flex-direction: row; align-items: start; }
+.workflow-panel fieldset { border: 0; padding: 0; margin: 0; }
+.workflow-panel textarea { min-height: 70px; }
+.workflow-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 12px; }
+.workflow-lines { display: grid; gap: 16px; }
+.workflow-line { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; padding: 12px; background: #f6f8fa; }
+.workflow-line .attribution { grid-column: 1 / -1; }
+.workflow-line > *, .workflow-panel fieldset { min-width: 0; }
+.allocation-case-picker { grid-column: 1 / -1; min-width: 0; }
+.allocation-case-label { display: block; margin-block: 12px 6px; }
+.allocation-case-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; padding: 12px; border: 1px solid #b8c4d0; border-radius: 6px; background: white; color: #172534; font: inherit; cursor: pointer; }
+.allocation-case-trigger > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.allocation-case-trigger-hint { flex-shrink: 0; font-size: 12px; color: #526575; }
+.allocation-case-options { margin-top: 8px; padding: 12px; border: 1px solid #b8c4d0; border-radius: 6px; background: white; }
+.allocation-case-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.allocation-case-controls input, .allocation-case-controls select { width: 100%; min-width: 0; box-sizing: border-box; }
+.allocation-case-count { color: #526575; font-size: 13px; margin: 4px 0 10px; }
+.allocation-case-results { max-height: 280px; max-height: min(280px, 42dvh); overflow-y: auto; overscroll-behavior: contain; margin-bottom: 10px; }
+.allocation-case-option { display: flex; flex-direction: column; gap: 5px; width: 100%; padding: 12px; border: 0; border-bottom: 1px solid #dce1e6; background: white; color: #172534; text-align: left; font: inherit; white-space: normal; overflow-wrap: anywhere; cursor: pointer; }
+.allocation-case-option:hover { background: #f3f6f9; }
+.allocation-case-option[aria-pressed=true] { background: #fff8d8; box-shadow: inset 3px 0 #d4ae00; }
+.allocation-case-title { font-weight: 600; }
+.allocation-case-meta { font-size: 13px; color: #526575; }
+.allocation-case-badge { align-self: flex-start; font-size: 12px; color: #315c46; }
+.allocation-case-picker button:focus-visible, .allocation-case-picker input:focus-visible, .allocation-case-picker select:focus-visible { outline: 3px solid #1769aa; outline-offset: -3px; }
+@media(max-width:760px) { .allocation-case-controls { grid-template-columns: minmax(0,1fr); gap: 0; } .allocation-case-trigger { align-items: flex-start; flex-direction: column; gap: 6px; } }
+@media(max-width:640px) { .workflow-panel { padding: 12px; } .workflow-line { grid-template-columns: 1fr; } .workflow-summary { gap: 12px; } }
+@media(max-width:640px) {
+  .workflow-panel table, .workflow-panel tbody { display: block; min-width: 0; }
+  .workflow-panel thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .workflow-panel tbody tr { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); border: 1px solid #dce1e6; border-radius: 6px; padding: 10px; margin-block: 12px; }
+  .workflow-panel tbody th { grid-column: 1 / -1; padding: 4px 0 12px; }
+  .workflow-panel tbody td { display: block; min-width: 0; white-space: normal; padding: 8px 4px; border: 0; }
+  .workflow-panel tbody td::before { content: attr(data-label); display: block; color: #596574; font-size: 12px; margin-bottom: 5px; }
+  .workflow-comparison td:last-child, .workflow-impact td:last-child { grid-column: 1 / -1; }
+}
+
+.source-evidence-table { max-width: 100%; overflow-x: auto; }
+.source-evidence-table td, .source-evidence-table th { overflow-wrap: anywhere; }
+.source-evidence-review > label { display: flex; flex-direction: column; gap: 6px; margin-block: 12px; }
+.source-evidence-review > label:has(input[type=checkbox]) { flex-direction: row; align-items: start; }
+
+.payment-tasks { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.payment-assessment { border: 1px solid var(--border, #cbd5e1); border-left: 5px solid #64748b; border-radius: .6rem; padding: 1rem; background: var(--surface, #fff); }
+.assessment-needs_action { border-left-color: #b42318; }
+.assessment-pending_verification { border-left-color: #b54708; }
+.assessment-no_open_exception, .assessment-not_due { border-left-color: #18794e; }
+.workflow-panel small { display: block; color: var(--muted, #475569); font-weight: normal; }
+
+/* Payment ownership is local to this section; the app shell is owned by CF-02. */
+#case-payment-review { container-type: inline-size; }
+.payment-check-row { display: flex; align-items: center; gap: 10px; padding: 12px; background: var(--surface-2, #f6f8fa); border-radius: 6px; }
+.payment-check-row > span:first-child { color: #18794e; }
+.allocation-tools { margin-block: 12px; }
+.allocation-tools > summary { width: fit-content; padding: 10px 16px; cursor: pointer; font-weight: 700; }
+.workflow-summary dd, .allocation-difference-amount { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+.allocation-drawer-backdrop { position: fixed; inset: 0; z-index: 1000; background: #14233366; backdrop-filter: blur(3px); display: flex; justify-content: center; align-items: center; padding: 24px; }
+.allocation-drawer { width: min(820px, 100%); max-width: 100%; max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain; margin: 0; border-radius: 16px; box-sizing: border-box; box-shadow: 0 24px 80px #14233333; }
+.allocation-drawer > header { display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: -20px; padding-block: 12px; background: var(--surface, white); z-index: 1; }
+.allocation-differences { background: #fff5d7; padding: 16px; border-radius: 6px; }
+.allocation-difference-amount { font-size: 40px; line-height: 1.2; margin-block: 12px; overflow-wrap: anywhere; }
+.allocation-confirmation { position: sticky; bottom: -20px; display: grid; gap: 12px; padding: 16px 0; background: var(--surface, #fff); border-top: 1px solid var(--border, #cbd5e1); }
+.allocation-confirmation > label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.allocation-confirmation > button { justify-self: end; }
+/* In a responsive dialog the sticky bar must reach the body's padding edge (24px, 16px on phones),
+   or scrolled impact rows show through the strip below it (14 Nov 2026). */
+.responsive-dialog-body .allocation-confirmation { bottom: -24px; }
+@media(max-width:600px) { .responsive-dialog-body .allocation-confirmation { bottom: -16px; } }
+.payment-task-panel { min-width: 0; }
+.payment-help { display: inline-block; position: relative; max-width: 100%; }
+.payment-help > button { border-radius: 50%; padding: 4px; width: 32px; height: 32px; }
+.payment-help-content { display: block; position: absolute; top: 100%; left: 0; width: min(320px, 70vw); box-sizing: border-box; padding: 14px; background: var(--surface, #fff); color: var(--text, #172534); border: 1px solid var(--border, #cbd5e1); border-radius: 6px; box-shadow: 0 4px 16px #0002; z-index: 20; }
+.payment-tasks button { white-space: normal; text-align: left; }
+.payment-tasks button[aria-pressed=true] { background: var(--surface-2, #f6f8fa); color: inherit; border-color: var(--border, #cbd5e1); font-weight: 700; box-shadow: inset 3px 0 var(--brand, #ffdc00); }
+@media(min-width:1100px) {
+  #case-payment-review:has(.payment-tasks) { display: grid; grid-template-columns: 210px minmax(0,1fr); gap: 16px; align-items: start; }
+  #case-payment-review > .payment-assessment, #case-payment-review > [role=status] { grid-column: 1 / -1; }
+  .payment-tasks { grid-column: 1; grid-row: 2 / span 4; display: flex; flex-direction: column; margin: 0; }
+  .payment-task-panel { grid-column: 2; }
+}
+@media(max-width:699px) {
+  .allocation-drawer-backdrop { padding: 12px; }
+  .allocation-drawer { width: 100%; max-height: calc(100dvh - 24px); border-radius: 12px; }
+  .allocation-drawer button, #case-payment-review button, #case-payment-review summary { min-height: 44px; }
+  .payment-help > button { min-width: 44px; }
+  .allocation-drawer > header { top: -12px; }
+  .allocation-confirmation { bottom: -12px; }
+  .allocation-confirmation > button { width: 100%; }
+  #case-payment-review:has(.payment-tasks) { display: flex; flex-direction: column; gap: 8px; }
+  .payment-tasks { display: contents; }
+  .payment-tasks button { width: 100%; }
+  .payment-tasks button:nth-child(1) { order: 1; }
+  .payment-task-panel[data-task=evidence] { order: 2; }
+  .payment-tasks button:nth-child(2) { order: 3; }
+  .payment-task-panel[data-task=allocate] { order: 4; }
+  .payment-tasks button:nth-child(3) { order: 5; }
+  .payment-task-panel[data-task=complete] { order: 6; }
+  .payment-tasks button:nth-child(4) { order: 7; }
+  .payment-task-panel[data-task=followup] { order: 8; }
+  #case-payment-review .workflow-actions:has(.primary) { position: sticky; bottom: 0; background: var(--surface, white); padding: 12px 0; z-index: 2; }
+}
+/* Payment for this Case: chosen by evidence, not by import order. */
+.payment-choice { margin:0 0 12px; min-width:0 }
+.payment-choice.is-selected { border:1px solid var(--stroke); border-radius:8px; padding:10px 14px; background:var(--surface) }
+.payment-choice-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px }
+.payment-choice-head h3 { margin:0; font-size:14px }
+.payment-choice-head .link { flex-shrink:0; max-width:100%; min-height:24px; font-size:12px; white-space:normal; text-align:left }
+.payment-choice-source { margin:2px 0 8px; font-size:12px; color:var(--muted); overflow-wrap:anywhere }
+.payment-choice-facts { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px 12px; margin:0 0 8px }
+.payment-choice-facts dt { font-size:12px; color:var(--muted) }
+.payment-choice-facts dd { margin:1px 0 0; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums }
+.payment-choice-reasons { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:2px 16px; font-size:12px }
+.payment-choice-tick { color:#197b35; font-weight:700; margin-right:5px }
+.payment-choice-summary { display:none }
+.payment-choice .journey-payment-alert { margin:6px 0 0 }
+.payment-choice .journey-payment-alert ul { margin:2px 0 0; padding-left:18px; font-weight:500 }
+.payment-choice .journey-payment-alert p { margin:0 }
+.payment-choice-list { border:0; margin:0; padding:0; min-width:0; display:grid; gap:6px }
+.payment-choice-list>legend { font-size:14px; font-weight:650; padding:0; margin-bottom:2px }
+.payment-choice-hint { margin:0 0 4px; font-size:12px; color:var(--muted) }
+.payment-choice-option { display:flex; gap:10px; align-items:flex-start; padding:9px 12px; border:1px solid var(--stroke); border-radius:8px; background:var(--surface); cursor:pointer }
+.payment-choice-option:hover { border-color:var(--stroke-input) }
+.payment-choice-option:focus-within { outline:3px solid #1769aa; outline-offset:-1px }
+.payment-choice-option>input[type=radio] { width:18px; height:18px; min-height:0; flex:0 0 18px; padding:0; margin:1px 0 }
+.payment-choice-option>span { display:grid; flex:1; gap:3px; min-width:0 }
+.payment-choice-option-title { font-size:13px; font-weight:600; overflow-wrap:anywhere }
+.payment-choice-option-meta { font-size:12px; font-variant-numeric:tabular-nums }
+.payment-choice-option-why { font-size:12px; color:var(--muted) }
+.payment-choice-empty { padding:12px 16px; background:#f6f8fa; border-radius:8px; font-size:13px }
+.payment-choice-empty h3 { margin:0 0 4px; font-size:14px }
+.payment-choice-empty p { margin:0 0 10px; color:var(--muted) }
+.payment-choice-other { margin-top:8px; font-size:12px }
+.payment-choice-other>summary { display:inline-flex; align-items:center; min-height:24px; cursor:pointer; color:var(--link); text-decoration:underline }
+.payment-choice-other[open]>summary { margin-bottom:4px }
+.payment-choice-search { display:grid; gap:4px; margin:4px 0 6px; font-size:12px }
+.allocation-prefill-hint { display:block; margin-top:2px; font-size:12px; color:var(--muted); font-weight:400 }
+.journey-payment-amounts.is-draft { border-style:dashed; border-color:var(--stroke-input) }
+@container app (max-width:699px) {
+  .payment-choice.is-selected { padding:7px 10px }
+  .payment-choice-head h3 { font-size:13px }
+  .payment-choice-source { margin:0 0 2px; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+  .payment-choice-summary { display:flex; flex-wrap:wrap; align-items:center; gap:0 10px; margin:0; font-size:12px; font-variant-numeric:tabular-nums }
+  .payment-choice-summary>span:first-child { flex-basis:100%; font-weight:600 }
+  .payment-choice-summary>span:nth-child(2) { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1 1 0 }
+  .payment-choice-summary>.link { margin-left:auto; min-height:24px; font-size:12px }
+  .payment-choice:not(.is-expanded) :is(.payment-choice-details,.payment-choice-reasons) { display:none }
+  .payment-choice-facts { grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px 8px; margin:6px 0 }
+  .payment-choice-facts dd { font-size:12px }
+  .payment-choice-facts dt { font-size:12px }
+  .payment-choice-reasons { font-size:12px }
+}
+/* Splitting across Cases: the source shrinks to its one-line summary so the current line's editor keeps its room. */
+.payment-task-panel:has(.allocation-multi-form) .payment-choice.is-selected { padding:4px 10px; margin-bottom:8px }
+.payment-task-panel:has(.allocation-multi-form) .payment-choice-summary { display:flex; flex-wrap:nowrap; align-items:center; gap:0 10px; margin:0; font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap }
+.payment-task-panel:has(.allocation-multi-form) .payment-choice-summary>span:first-child { flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; font-weight:600 }
+.payment-task-panel:has(.allocation-multi-form) .payment-choice-summary>span:nth-child(2) { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1 1 0 }
+.payment-task-panel:has(.allocation-multi-form) .payment-choice-summary>.link { flex:none; margin-left:auto; min-height:24px; font-size:12px }
+.payment-task-panel:has(.allocation-multi-form) .payment-choice:not(.is-expanded) :is(.payment-choice-details,.payment-choice-reasons,.payment-choice-source) { display:none }
+.payment-task-panel:has(.allocation-multi-form) .payment-choice-head h3 { font-size:13px }
+.payment-task-panel:has(.allocation-multi-form) .payment-choice.is-selected:not(.is-expanded) { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px }
+.payment-task-panel:has(.allocation-multi-form) .payment-choice.is-selected:not(.is-expanded)>.payment-choice-summary { order:1; flex:1 1 0; min-width:0 }
+.payment-task-panel:has(.allocation-multi-form) .payment-choice.is-selected:not(.is-expanded)>.payment-choice-head { order:2; flex:none }
+.payment-task-panel:has(.allocation-multi-form) .payment-choice.is-selected:not(.is-expanded)>.journey-payment-alert { order:3; flex-basis:100% }
+.payment-task-panel:has(.allocation-multi-form) .payment-choice.is-selected:not(.is-expanded) .payment-choice-head h3 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+/* Phones while splitting: one line of source money; each line's amount is in the line switcher. */
+@container app (max-width:699px) {
+  .journey-payment:has(.allocation-multi-form)>.journey-payment-amounts { display:none }
+  .payment-task-panel:has(.allocation-multi-form) .payment-choice.is-selected:not(.is-expanded)>.payment-choice-head,
+  .payment-task-panel:has(.allocation-multi-form) .payment-choice-summary>:is(span:nth-child(2),.link) { display:none }
+  .payment-task-panel:has(.allocation-multi-form) .payment-choice-summary>span:first-child { flex:1 1 auto }
+}

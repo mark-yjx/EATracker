@@ -1,0 +1,60 @@
+.file-comparison-page { max-width: 1800px; margin-inline: auto; }
+.file-comparison-page h1 { margin-bottom: 8px; }
+.file-comparison-page p { line-height: 1.55; }
+.file-session-note { padding: 12px 16px; border: 1px solid #cddfec; border-radius: 8px; background: #f4f9fc; }
+.file-sources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.file-source, .file-results { min-width: 0; border: 1px solid #dce1e6; border-radius: 12px; background: white; padding: 24px; }
+.file-source h2, .file-results h2 { margin-top: 0; }
+.file-drop { padding: 20px; border: 2px dashed #a4b5c6; border-radius: 8px; background: #f8fafc; display: grid; gap: 12px; }
+.file-comparison-page label { display: grid; gap: 6px; font-size: 14px; min-width: 0; }
+.file-comparison-page label:has(input[type=checkbox]) { display: flex; align-items: flex-start; gap: 8px; }
+.file-comparison-page input:not([type=checkbox]), .file-comparison-page select, .file-comparison-page textarea { min-width: 0; width: 100%; box-sizing: border-box; padding: 9px; border: 1px solid #adb8c3; border-radius: 5px; background: white; color: inherit; font: inherit; }
+.file-source-content { min-width: 0; padding: 16px 0 0; margin: 12px 0 0; border: 0; }
+.file-source-content legend { font-weight: 600; overflow-wrap: anywhere; }
+.file-warning { background: #fff7df; padding: 14px 14px 14px 32px; border-radius: 6px; line-height: 1.5; }
+.file-mapping { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-block: 18px; }
+.file-comparison-page details { margin-block: 10px; }
+.file-comparison-page summary { cursor: pointer; line-height: 1.5; overflow-wrap: anywhere; padding-block: 5px; }
+.file-page-text { max-height: 320px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: #f4f6f8; padding: 12px; font-size: 12px; }
+.file-map-table, .file-review-row { border-top: 1px solid #e2e6eb; padding-block: 8px; }
+.file-review-row.is-excluded { border-left: 3px solid #8c96a2; padding-left: 10px; }
+.file-original { font-size: 13px; color: #56616e; overflow-wrap: anywhere; }
+.file-reviewed { margin-top: 22px; padding: 16px; background: #eef6f2; border-radius: 8px; line-height: 1.5; }
+.file-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-block: 16px; }
+.file-actions > label { flex: 0 1 300px; }
+.file-results { margin-top: 24px; }
+.file-manual { padding: 16px; background: #f7f9fb; border-radius: 8px; }
+.file-manual-selects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 16px; }
+.file-manual-selects select { max-width: 100%; }
+.file-result-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.file-result-list { padding: 0; list-style: none; }
+.file-result { padding: 20px; border: 1px solid #dce1e6; border-left: 4px solid #ba6b1c; border-radius: 8px; margin-block: 14px; }
+.file-result.is-matched { border-left-color: #29845a; }
+.file-result-title { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.file-result-title span { color: #56616e; font-size: 13px; }
+.file-result-values, .file-field-diffs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.file-result-values dt, .file-field-diffs dt { color: #56616e; font-size: 13px; margin-bottom: 8px; }
+.file-result-values dd, .file-field-diffs dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.file-result li { line-height: 1.5; margin-bottom: 5px; overflow-wrap: anywhere; }
+@media (max-width: 1100px) { .file-sources { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .file-source, .file-results { padding: 16px; } .file-mapping, .file-result-values, .file-field-diffs, .file-manual-selects { grid-template-columns: minmax(0, 1fr); } }
+
+.file-source-group { min-width:0; display:grid; gap:16px; align-content:start; }
+.file-source-group>h2, .file-source-group>p { margin:0; }
+.file-source-slot { min-width:0; position:relative; }
+.file-source-slot .file-remove { margin-bottom:8px; }
+.file-source h3 { font-size:17px; margin-top:0; }
+.file-source-group>.button { justify-self:start; }
+
+.file-review-section>summary { font-weight:600; color:var(--text); padding:12px 0; }
+.file-review-section>summary:focus-visible { outline:2px solid var(--text); outline-offset:3px; border-radius:4px; }
+
+.file-matching-options { margin-block: 12px; }
+.file-matching-options > summary { width: fit-content; padding-block: 6px; color: var(--text); cursor: pointer; }
+.file-matching-options > label { display: grid; gap: 6px; margin-block: 10px; max-width: 30rem; }
+
+.file-session-note { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; }
+.file-session-note > p { flex:1 1 320px; margin:0; }
+.file-session-note > [role=status] { flex-basis:100%; }
+.file-reopen { position:relative; cursor:pointer; }
+.file-reopen:focus-within { outline:2px solid var(--text); outline-offset:2px; }

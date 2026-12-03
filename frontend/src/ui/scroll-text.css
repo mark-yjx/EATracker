@@ -1,0 +1,7 @@
+.scroll-text { display:block; min-width:0; max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.scroll-text>span { display:inline }
+@media (prefers-reduced-motion:no-preference) {
+  :is(.scroll-text.is-overflowing:hover,.scroll-host:hover .scroll-text.is-overflowing,.scroll-host:focus-within .scroll-text.is-overflowing) { text-overflow:clip }
+  :is(.scroll-text.is-overflowing:hover,.scroll-host:hover .scroll-text.is-overflowing,.scroll-host:focus-within .scroll-text.is-overflowing)>span { display:inline-block; animation:scroll-text var(--scroll-time,3s) ease-in-out .35s 1 forwards }
+}
+@keyframes scroll-text { 0%, 12% { transform:translateX(0) } 88%, 100% { transform:translateX(var(--scroll-shift,0)) } }

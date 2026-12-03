@@ -1,0 +1,512 @@
+{
+  "id": "00000001-0000-4000-8000-000000000000",
+  "status": "previewed",
+  "file_name": "example-cases.xlsx",
+  "file_format": "xlsx",
+  "file_sha256": "037c4db68add44c13078f157c7a0e812dad814c6deeac1f6d2701871e5a88a96",
+  "preview_version": 1,
+  "canonical_version": 2,
+  "row_count": 6,
+  "counts": {
+    "ready": 2,
+    "choice_required": 2,
+    "duplicate": 1,
+    "conflict": 0,
+    "invalid": 1
+  },
+  "conflict_groups": [
+    {
+      "group_id": "00000002-0000-4000-8000-000000000000",
+      "payment_reference": "PAY-2026-0103",
+      "row_ids": [
+        "00000003-0000-4000-8000-000000000000",
+        "00000004-0000-4000-8000-000000000000"
+      ],
+      "row_numbers": [
+        5,
+        6
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "row_id": "00000005-0000-4000-8000-000000000000",
+      "row_number": 2,
+      "location": "Cases row 2",
+      "cell_refs": {
+        "payment_reference": "Cases!A2",
+        "subject": "Cases!B2",
+        "description": "Cases!C2",
+        "business_reference": "Cases!D2",
+        "approved_hours": "Cases!E2",
+        "agreed_rate": "Cases!F2",
+        "work_start_date": "Cases!G2",
+        "work_end_date": "Cases!H2",
+        "expected_pay_cycle": "Cases!I2",
+        "ps_code": "Cases!J2",
+        "chartfield": "Cases!K2"
+      },
+      "payment_reference": "PAY-2026-0101",
+      "status": "ready",
+      "selectable": true,
+      "selected_by_default": true,
+      "conflict_group_id": null,
+      "original": {
+        "payment_reference": "PAY-2026-0101",
+        "subject": "Marking - term 3",
+        "description": "Assessment marking for the short course",
+        "business_reference": "SOW-2026-014",
+        "approved_hours": "20",
+        "agreed_rate": "300",
+        "work_start_date": "2026-10-01 00:00:00",
+        "work_end_date": "2026-10-31 00:00:00",
+        "expected_pay_cycle": "Fortnightly",
+        "ps_code": "PS-1001",
+        "chartfield": "CF-SYN-01"
+      },
+      "original_kinds": {
+        "payment_reference": "text",
+        "subject": "text",
+        "description": "text",
+        "business_reference": "text",
+        "approved_hours": "number",
+        "agreed_rate": "number",
+        "work_start_date": "date",
+        "work_end_date": "date",
+        "expected_pay_cycle": "text",
+        "ps_code": "text",
+        "chartfield": "text"
+      },
+      "values": {
+        "payment_reference": "PAY-2026-0101",
+        "subject": "Marking - term 3",
+        "description": "Assessment marking for the short course",
+        "business_reference": "SOW-2026-014",
+        "approved_hours": "20.00",
+        "agreed_rate": "300.00",
+        "work_start_date": "2026-10-01",
+        "work_end_date": "2026-10-31",
+        "expected_pay_cycle": "Fortnightly",
+        "ps_code": "PS-1001",
+        "chartfield": "CF-SYN-01"
+      },
+      "normalizations": [
+        {
+          "field": "approved_hours",
+          "reason": "Written with two decimal places."
+        },
+        {
+          "field": "agreed_rate",
+          "reason": "Written with two decimal places."
+        },
+        {
+          "field": "work_start_date",
+          "reason": "Read from an Excel date cell."
+        },
+        {
+          "field": "work_end_date",
+          "reason": "Read from an Excel date cell."
+        }
+      ],
+      "errors": {},
+      "matches": null,
+      "possible_duplicate": null,
+      "identity_note": null,
+      "case_id": null
+    },
+    {
+      "row_id": "00000006-0000-4000-8000-000000000000",
+      "row_number": 3,
+      "location": "Cases row 3",
+      "cell_refs": {
+        "payment_reference": "Cases!A3",
+        "subject": "Cases!B3",
+        "description": "Cases!C3",
+        "business_reference": "Cases!D3",
+        "approved_hours": "Cases!E3",
+        "agreed_rate": "Cases!F3",
+        "work_start_date": "Cases!G3",
+        "work_end_date": "Cases!H3",
+        "expected_pay_cycle": "Cases!I3",
+        "ps_code": "Cases!J3",
+        "chartfield": "Cases!K3"
+      },
+      "payment_reference": "pay-2026-0102",
+      "status": "ready",
+      "selectable": true,
+      "selected_by_default": true,
+      "conflict_group_id": null,
+      "original": {
+        "payment_reference": " pay-2026-0102 ",
+        "subject": "Workshop delivery - day 1",
+        "description": "Delivery of workshop day 1",
+        "business_reference": "SOW-2026-014",
+        "approved_hours": "7.5",
+        "agreed_rate": "450",
+        "work_start_date": "2026-10-05 00:00:00",
+        "work_end_date": "2026-10-05 00:00:00",
+        "expected_pay_cycle": null,
+        "ps_code": null,
+        "chartfield": null
+      },
+      "original_kinds": {
+        "payment_reference": "text",
+        "subject": "text",
+        "description": "text",
+        "business_reference": "text",
+        "approved_hours": "number",
+        "agreed_rate": "number",
+        "work_start_date": "date",
+        "work_end_date": "date"
+      },
+      "values": {
+        "payment_reference": "pay-2026-0102",
+        "subject": "Workshop delivery - day 1",
+        "description": "Delivery of workshop day 1",
+        "business_reference": "SOW-2026-014",
+        "approved_hours": "7.50",
+        "agreed_rate": "450.00",
+        "work_start_date": "2026-10-05",
+        "work_end_date": "2026-10-05",
+        "expected_pay_cycle": null,
+        "ps_code": null,
+        "chartfield": null
+      },
+      "normalizations": [
+        {
+          "field": "payment_reference",
+          "reason": "Removed spaces at the start or end."
+        },
+        {
+          "field": "approved_hours",
+          "reason": "Written with two decimal places."
+        },
+        {
+          "field": "agreed_rate",
+          "reason": "Written with two decimal places."
+        },
+        {
+          "field": "work_start_date",
+          "reason": "Read from an Excel date cell."
+        },
+        {
+          "field": "work_end_date",
+          "reason": "Read from an Excel date cell."
+        }
+      ],
+      "errors": {},
+      "matches": null,
+      "possible_duplicate": null,
+      "identity_note": null,
+      "case_id": null
+    },
+    {
+      "row_id": "00000007-0000-4000-8000-000000000000",
+      "row_number": 4,
+      "location": "Cases row 4",
+      "cell_refs": {
+        "payment_reference": "Cases!A4",
+        "subject": "Cases!B4",
+        "description": "Cases!C4",
+        "business_reference": "Cases!D4",
+        "approved_hours": "Cases!E4",
+        "agreed_rate": "Cases!F4",
+        "work_start_date": "Cases!G4",
+        "work_end_date": "Cases!H4",
+        "expected_pay_cycle": "Cases!I4",
+        "ps_code": "Cases!J4",
+        "chartfield": "Cases!K4"
+      },
+      "payment_reference": "PAY-2026-0101",
+      "status": "duplicate",
+      "selectable": false,
+      "selected_by_default": false,
+      "conflict_group_id": null,
+      "original": {
+        "payment_reference": "PAY-2026-0101",
+        "subject": "Marking - term 3",
+        "description": "Assessment marking for the short course",
+        "business_reference": "SOW-2026-014",
+        "approved_hours": "20",
+        "agreed_rate": "300",
+        "work_start_date": "2026-10-01 00:00:00",
+        "work_end_date": "2026-10-31 00:00:00",
+        "expected_pay_cycle": "Fortnightly",
+        "ps_code": "PS-1001",
+        "chartfield": "CF-SYN-01"
+      },
+      "original_kinds": {
+        "payment_reference": "text",
+        "subject": "text",
+        "description": "text",
+        "business_reference": "text",
+        "approved_hours": "number",
+        "agreed_rate": "number",
+        "work_start_date": "date",
+        "work_end_date": "date",
+        "expected_pay_cycle": "text",
+        "ps_code": "text",
+        "chartfield": "text"
+      },
+      "values": {
+        "payment_reference": "PAY-2026-0101",
+        "subject": "Marking - term 3",
+        "description": "Assessment marking for the short course",
+        "business_reference": "SOW-2026-014",
+        "approved_hours": "20.00",
+        "agreed_rate": "300.00",
+        "work_start_date": "2026-10-01",
+        "work_end_date": "2026-10-31",
+        "expected_pay_cycle": "Fortnightly",
+        "ps_code": "PS-1001",
+        "chartfield": "CF-SYN-01"
+      },
+      "normalizations": [
+        {
+          "field": "approved_hours",
+          "reason": "Written with two decimal places."
+        },
+        {
+          "field": "agreed_rate",
+          "reason": "Written with two decimal places."
+        },
+        {
+          "field": "work_start_date",
+          "reason": "Read from an Excel date cell."
+        },
+        {
+          "field": "work_end_date",
+          "reason": "Read from an Excel date cell."
+        }
+      ],
+      "errors": {},
+      "matches": {
+        "row_id": "00000005-0000-4000-8000-000000000000",
+        "row_number": 2,
+        "case_id": null,
+        "payment_id": null
+      },
+      "possible_duplicate": null,
+      "identity_note": null,
+      "case_id": null
+    },
+    {
+      "row_id": "00000003-0000-4000-8000-000000000000",
+      "row_number": 5,
+      "location": "Cases row 5",
+      "cell_refs": {
+        "payment_reference": "Cases!A5",
+        "subject": "Cases!B5",
+        "description": "Cases!C5",
+        "business_reference": "Cases!D5",
+        "approved_hours": "Cases!E5",
+        "agreed_rate": "Cases!F5",
+        "work_start_date": "Cases!G5",
+        "work_end_date": "Cases!H5",
+        "expected_pay_cycle": "Cases!I5",
+        "ps_code": "Cases!J5",
+        "chartfield": "Cases!K5"
+      },
+      "payment_reference": "PAY-2026-0103",
+      "status": "choice_required",
+      "selectable": true,
+      "selected_by_default": false,
+      "conflict_group_id": "00000002-0000-4000-8000-000000000000",
+      "original": {
+        "payment_reference": "PAY-2026-0103",
+        "subject": "Course design",
+        "description": "Design of module 2",
+        "business_reference": "SOW-2026-021",
+        "approved_hours": "10",
+        "agreed_rate": "250",
+        "work_start_date": null,
+        "work_end_date": null,
+        "expected_pay_cycle": null,
+        "ps_code": null,
+        "chartfield": null
+      },
+      "original_kinds": {
+        "payment_reference": "text",
+        "subject": "text",
+        "description": "text",
+        "business_reference": "text",
+        "approved_hours": "number",
+        "agreed_rate": "number"
+      },
+      "values": {
+        "payment_reference": "PAY-2026-0103",
+        "subject": "Course design",
+        "description": "Design of module 2",
+        "business_reference": "SOW-2026-021",
+        "approved_hours": "10.00",
+        "agreed_rate": "250.00",
+        "work_start_date": null,
+        "work_end_date": null,
+        "expected_pay_cycle": null,
+        "ps_code": null,
+        "chartfield": null
+      },
+      "normalizations": [
+        {
+          "field": "approved_hours",
+          "reason": "Written with two decimal places."
+        },
+        {
+          "field": "agreed_rate",
+          "reason": "Written with two decimal places."
+        }
+      ],
+      "errors": {},
+      "matches": null,
+      "possible_duplicate": null,
+      "identity_note": null,
+      "case_id": null
+    },
+    {
+      "row_id": "00000004-0000-4000-8000-000000000000",
+      "row_number": 6,
+      "location": "Cases row 6",
+      "cell_refs": {
+        "payment_reference": "Cases!A6",
+        "subject": "Cases!B6",
+        "description": "Cases!C6",
+        "business_reference": "Cases!D6",
+        "approved_hours": "Cases!E6",
+        "agreed_rate": "Cases!F6",
+        "work_start_date": "Cases!G6",
+        "work_end_date": "Cases!H6",
+        "expected_pay_cycle": "Cases!I6",
+        "ps_code": "Cases!J6",
+        "chartfield": "Cases!K6"
+      },
+      "payment_reference": "PAY-2026-0103",
+      "status": "choice_required",
+      "selectable": true,
+      "selected_by_default": false,
+      "conflict_group_id": "00000002-0000-4000-8000-000000000000",
+      "original": {
+        "payment_reference": "PAY-2026-0103",
+        "subject": "Course design",
+        "description": "Design of module 2",
+        "business_reference": "SOW-2026-021",
+        "approved_hours": "12",
+        "agreed_rate": "250",
+        "work_start_date": null,
+        "work_end_date": null,
+        "expected_pay_cycle": null,
+        "ps_code": null,
+        "chartfield": null
+      },
+      "original_kinds": {
+        "payment_reference": "text",
+        "subject": "text",
+        "description": "text",
+        "business_reference": "text",
+        "approved_hours": "number",
+        "agreed_rate": "number"
+      },
+      "values": {
+        "payment_reference": "PAY-2026-0103",
+        "subject": "Course design",
+        "description": "Design of module 2",
+        "business_reference": "SOW-2026-021",
+        "approved_hours": "12.00",
+        "agreed_rate": "250.00",
+        "work_start_date": null,
+        "work_end_date": null,
+        "expected_pay_cycle": null,
+        "ps_code": null,
+        "chartfield": null
+      },
+      "normalizations": [
+        {
+          "field": "approved_hours",
+          "reason": "Written with two decimal places."
+        },
+        {
+          "field": "agreed_rate",
+          "reason": "Written with two decimal places."
+        }
+      ],
+      "errors": {},
+      "matches": null,
+      "possible_duplicate": null,
+      "identity_note": null,
+      "case_id": null
+    },
+    {
+      "row_id": "00000008-0000-4000-8000-000000000000",
+      "row_number": 7,
+      "location": "Cases row 7",
+      "cell_refs": {
+        "payment_reference": "Cases!A7",
+        "subject": "Cases!B7",
+        "description": "Cases!C7",
+        "business_reference": "Cases!D7",
+        "approved_hours": "Cases!E7",
+        "agreed_rate": "Cases!F7",
+        "work_start_date": "Cases!G7",
+        "work_end_date": "Cases!H7",
+        "expected_pay_cycle": "Cases!I7",
+        "ps_code": "Cases!J7",
+        "chartfield": "Cases!K7"
+      },
+      "payment_reference": "PAY-2026-0104",
+      "status": "invalid",
+      "selectable": false,
+      "selected_by_default": false,
+      "conflict_group_id": null,
+      "original": {
+        "payment_reference": "PAY-2026-0104",
+        "subject": null,
+        "description": "Guest lecture",
+        "business_reference": "SOW-2026-021",
+        "approved_hours": "-4",
+        "agreed_rate": "abc",
+        "work_start_date": "01/13/2026",
+        "work_end_date": null,
+        "expected_pay_cycle": null,
+        "ps_code": null,
+        "chartfield": null
+      },
+      "original_kinds": {
+        "payment_reference": "text",
+        "description": "text",
+        "business_reference": "text",
+        "approved_hours": "number",
+        "agreed_rate": "text",
+        "work_start_date": "text"
+      },
+      "values": {
+        "payment_reference": "PAY-2026-0104",
+        "subject": null,
+        "description": "Guest lecture",
+        "business_reference": "SOW-2026-021",
+        "approved_hours": "-4",
+        "agreed_rate": "abc",
+        "work_start_date": "01/13/2026",
+        "work_end_date": null,
+        "expected_pay_cycle": null,
+        "ps_code": null,
+        "chartfield": null
+      },
+      "normalizations": [],
+      "errors": {
+        "approved_hours": "Enter a value of 0 or more.",
+        "agreed_rate": "Enter a number such as 12 or 12.50.",
+        "work_start_date": "Enter a real calendar date as DD/MM/YYYY (day/month/year).",
+        "subject": "Enter the Title."
+      },
+      "matches": null,
+      "possible_duplicate": null,
+      "identity_note": null,
+      "case_id": null
+    }
+  ],
+  "created_by_user_id": "00000000-0000-4000-8000-000000000001",
+  "created_at": "2026-10-07T00:00:00Z",
+  "expires_at": "2026-10-08T00:00:00Z",
+  "confirmed_by_user_id": null,
+  "confirmed_at": null,
+  "result": null
+}

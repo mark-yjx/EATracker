@@ -1,0 +1,480 @@
+stages: [verify, validate, deploy]
+
+# Temporary mock inside the ordinary job container; no cloud credentials or
+# Docker daemon access. The full backend/checkpoint integration belongs to !51.
+checkpoint-mock-checks:
+  stage: verify
+  image: python:3.12-slim
+  timeout: 10m
+  interruptible: true
+  script:
+    - cd dev/checkpoint-mock
+    - python -m pip install --require-hashes -r requirements.txt
+    - python ci_smoke.py
+  artifacts:
+    when: always
+    paths: [dev/checkpoint-mock/evidence/]
+    reports:
+      junit: dev/checkpoint-mock/evidence/junit.xml
+    expire_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - dev/checkpoint-mock/**/*
+        - .gitlab-ci.yml
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes:
+        - dev/checkpoint-mock/**/*
+        - .gitlab-ci.yml
+
+backend-checks:
+  stage: verify
+  # The shared fleet enforces a 10-minute hard limit, including artifact upload.
+  # Leave time for environment setup and artifact upload as the suite grows.
+  # Keep backend-coverage's verify --total aligned with this shard count.
+  parallel: 16
+  timeout: 10m
+  image: python:3.12-slim
+  services:
+    - name: postgres:17-alpine
+      alias: postgres
+  variables:
+    POSTGRES_DB: donut_ci
+    POSTGRES_USER: donut_ci
+    POSTGRES_PASSWORD: ephemeral-ci-only
+    DONUT_ENVIRONMENT: test
+    DONUT_DATABASE_URL: postgresql+psycopg://donut_ci:ephemeral-ci-only@postgres:5432/donut_ci
+    TEST_DATABASE_URL: postgresql+psycopg://donut_ci:ephemeral-ci-only@postgres:5432/donut_ci
+    CHECKPOINT_TEST_ENDPOINT: http://127.0.0.1:5517
+    UV_CACHE_DIR: $CI_PROJECT_DIR/.uv-cache
+  cache:
+    key:
+      files: [backend/uv.lock]
+    paths: [.uv-cache/]
+  script:
+    - python -m pip install uv==0.12.17
+    - python -m venv /tmp/donut-checkpoint-moto
+    - /tmp/donut-checkpoint-moto/bin/pip install --require-hashes -r dev/checkpoint-mock/requirements.txt
+    - /tmp/donut-checkpoint-moto/bin/python dev/checkpoint-mock/serve.py --host 0.0.0.0 --port 5517 > /tmp/donut-checkpoint-moto.log 2>&1 &
+    - for attempt in $(seq 1 30); do if /tmp/donut-checkpoint-moto/bin/python -c 'import boto3; c=boto3.client("s3", endpoint_url="http://127.0.0.1:5517", region_name="ap-southeast-2", aws_access_key_id="mock-only", aws_secret_access_key="mock-only", aws_session_token="mock-only"); c.head_bucket(Bucket="donut-ea-checkpoints-local")' >/dev/null 2>&1; then break; fi; sleep 1; done
+    - /tmp/donut-checkpoint-moto/bin/python -c 'import boto3; boto3.client("s3", endpoint_url="http://127.0.0.1:5517", region_name="ap-southeast-2", aws_access_key_id="mock-only", aws_secret_access_key="mock-only", aws_session_token="mock-only").head_bucket(Bucket="donut-ea-checkpoints-local")'
+    - cd backend
+    - uv sync --locked
+    - uv run ruff format --check .
+    - uv run ruff check .
+    - uv run pyright
+    - uv run alembic upgrade head
+    - uv run alembic check
+    - uv run python -m scripts.ci_tests run --index "$CI_NODE_INDEX" --total "$CI_NODE_TOTAL"
+    # Retain useful build cache without archiving thousands of downloaded wheel files.
+    - uv cache prune --ci
+  artifacts:
+    when: always
+    name: backend-shard-$CI_NODE_INDEX
+    paths: [backend/test-results/backend-shard-$CI_NODE_INDEX/]
+    reports:
+      junit: backend/test-results/backend-shard-$CI_NODE_INDEX/junit.xml
+    expire_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+backend-coverage:
+  stage: verify
+  image: python:3.12-slim
+  timeout: 10m
+  needs:
+    - job: backend-checks
+      artifacts: true
+  variables:
+    DONUT_ENVIRONMENT: test
+    UV_CACHE_DIR: $CI_PROJECT_DIR/.uv-cache
+  cache:
+    key:
+      files: [backend/uv.lock]
+    paths: [.uv-cache/]
+    policy: pull
+  script:
+    - python -m pip install uv==0.12.17
+    - cd backend
+    - uv sync --locked
+    - uv run python -m scripts.ci_tests verify --total 16
+    - uv run coverage combine test-results/backend-shard-*/.coverage
+    - uv run coverage report
+    - uv run coverage xml -o coverage.xml
+    - uv run python -m app.export_openapi > openapi.json
+  artifacts:
+    when: always
+    paths: [backend/openapi.json, backend/coverage.xml]
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: backend/coverage.xml
+    expire_in: 1 week
+  coverage: '/TOTAL\s+\d+\s+\d+\s+(\d+(?:\.\d+)?%)/'
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+frontend-checks:
+  stage: verify
+  image: node:22-slim
+  variables:
+    npm_config_store_dir: $CI_PROJECT_DIR/.pnpm-store
+    VITE_DESIGN_REVIEW: "0"
+  cache:
+    key:
+      files: [frontend/pnpm-lock.yaml]
+    paths: [.pnpm-store/]
+  script:
+    - npm install --global pnpm@10.34.3
+    - cd frontend
+    - pnpm install --frozen-lockfile
+    - pnpm typecheck
+    - printf '0\n' > typecheck-exit-code.txt
+    - pnpm test:ci
+    - pnpm build
+    - VITE_DESIGN_REVIEW=1 pnpm build --outDir dist-review
+  artifacts:
+    when: always
+    paths: [frontend/dist/, frontend/dist-review/, frontend/typecheck-exit-code.txt, frontend/test-results.xml, frontend/coverage/]
+    reports:
+      junit: frontend/test-results.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: frontend/coverage/cobertura-coverage.xml
+    expire_in: 1 week
+  coverage: '/All files\s*\|\s*(\d+(?:\.\d+)?)/'
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+delivery-checks:
+  stage: verify
+  image: python:3.12-slim
+  script:
+    - python -m pip install PyYAML==6.0.3
+    - python -m unittest discover -s deploy/tests -v
+    - python -m compileall -q deploy
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# Uses a disposable PostgreSQL service on the ordinary CI runner. No shared DB,
+# T14s shell runner, deployment credentials, or production release is accessed.
+browser-integration:
+  stage: validate
+  image: node:22-bookworm
+  # Split by test file so setup, all assertions and artifact upload fit the
+  # runner's ten-minute cap. CD needs every parallel instance to succeed.
+  parallel: 4
+  services:
+    - name: postgres:17-alpine
+      alias: postgres
+  needs:
+    - job: checkpoint-mock-checks
+      artifacts: false
+      optional: true
+    - job: frontend-checks
+      artifacts: true
+    - job: delivery-checks
+      artifacts: false
+  timeout: 10m
+  variables:
+    POSTGRES_DB: donut_e2e
+    DONUT_EMAIL_INTAKE_MOCK_ENABLED: "true"
+    POSTGRES_USER: donut_e2e
+    POSTGRES_PASSWORD: ephemeral-e2e-only
+    DONUT_ENVIRONMENT: test
+    DONUT_DATABASE_URL: postgresql+psycopg://donut_e2e:ephemeral-e2e-only@postgres:5432/donut_e2e
+    DONUT_ALLOWED_ORIGINS: '["http://127.0.0.1:4173"]'
+    UV_CACHE_DIR: $CI_PROJECT_DIR/.uv-cache
+    npm_config_store_dir: $CI_PROJECT_DIR/.pnpm-store
+    VITE_DESIGN_REVIEW: "0"
+  script:
+    - apt-get update && apt-get install -y --no-install-recommends python3-venv
+    - python3 -m venv /tmp/donut-ci-tools
+    - /tmp/donut-ci-tools/bin/pip install uv==0.12.17
+    - export PATH="/tmp/donut-ci-tools/bin:$PATH"
+    - cd backend
+    - uv sync --locked --python 3.12
+    - uv run alembic upgrade head
+    - uv run python -m scripts.seed_e2e
+    - cd ../frontend
+    - npm install --global pnpm@10.34.3
+    - pnpm install --frozen-lockfile
+    - pnpm exec playwright install --with-deps chromium
+    - pnpm test:e2e --shard="$CI_NODE_INDEX/$CI_NODE_TOTAL"
+    - if test "$CI_NODE_INDEX" = "1"; then pnpm test:reconciliation; fi
+  artifacts:
+    when: always
+    # Upload reports, failure diagnostics and the integrated mobile checkpoint.
+    # The full collection of successful viewport screenshots exceeds GitLab's
+    # artifact request limit; those remain available in local Playwright runs.
+    paths:
+      - frontend/test-results/*-junit.xml
+      - frontend/test-results/**/test-failed-*.png
+      - frontend/test-results/**/error-context.md
+      - frontend/test-results/reconciliation-live-mobile.png
+    reports:
+      junit:
+        - frontend/test-results/e2e-junit.xml
+        - frontend/test-results/reconciliation-review-junit.xml
+    expire_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# Both viewports are mandatory; each stays within the shared ten-minute runner cap.
+# Isolated browser jobs may start with frontend artifacts while backend shards run;
+# cd-validate-t14s explicitly joins all required gates before deployment.
+phase3-browser:
+  stage: validate
+  image: node:22-bookworm
+  timeout: 10m
+  parallel:
+    matrix:
+      - PHASE3_PROJECT: [desktop-sydney, mobile-shanghai]
+  needs:
+    - job: frontend-checks
+      artifacts: true
+    - job: delivery-checks
+      artifacts: false
+  services:
+    - name: postgres:17-alpine
+      alias: postgres
+  variables:
+    POSTGRES_DB: donut_e2e
+    POSTGRES_USER: donut_e2e
+    POSTGRES_PASSWORD: ephemeral-phase3-only
+    DONUT_ENVIRONMENT: test
+    DONUT_DATABASE_URL: postgresql+psycopg://donut_e2e:ephemeral-phase3-only@postgres:5432/donut_e2e
+    DONUT_ALLOWED_ORIGINS: '["http://127.0.0.1:4173"]'
+    DONUT_EMAIL_INTAKE_MOCK_ENABLED: "true"
+    PHASE3_SYNTHETIC_ENV: "1"
+    PHASE3_MANAGED_SERVERS: "1"
+    PHASE3_USER: ci-e2e-ops
+    PHASE3_PASSWORD: synthetic-ci-e2e-only
+    UV_CACHE_DIR: $CI_PROJECT_DIR/.uv-cache
+    npm_config_store_dir: $CI_PROJECT_DIR/.pnpm-store
+  script:
+    - apt-get update && apt-get install -y --no-install-recommends python3-venv
+    - python3 -m venv /tmp/donut-phase3-tools
+    - /tmp/donut-phase3-tools/bin/pip install uv==0.12.17
+    - export PATH="/tmp/donut-phase3-tools/bin:$PATH"
+    - cd backend
+    - uv sync --locked --python 3.12
+    - uv run alembic upgrade head
+    - uv run python -m scripts.seed_e2e
+    - cd ../frontend
+    - npm install --global pnpm@10.34.3
+    - pnpm install --frozen-lockfile
+    - pnpm exec playwright install --with-deps chromium
+    - pnpm exec playwright test --config playwright.phase3.config.ts --project="$PHASE3_PROJECT"
+  artifacts:
+    when: always
+    paths:
+      # Keep diagnostics and one loaded business checkpoint, not every full-page
+      # attachment/trace. The full successful gallery exceeds GitLab's upload cap.
+      - frontend/test-results/phase3-$PHASE3_PROJECT-junit.xml
+      - frontend/test-results/phase3-$PHASE3_PROJECT/**/test-failed-*.png
+      - frontend/test-results/phase3-$PHASE3_PROJECT/**/error-context.md
+      - frontend/test-results/phase3-$PHASE3_PROJECT/**/refactor-explicit-task-completion-without-prose.png
+    reports:
+      junit: frontend/test-results/phase3-$PHASE3_PROJECT-junit.xml
+    expire_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# CF08 needs its own staff replicas and all three viewports. Keep it out of the
+# ordinary browser shards; this acceptance job is scoped to !97 for now and
+# does not change other MRs' jobs or the protected deployment gate.
+cf08-browser:
+  extends: phase3-browser
+  parallel:
+    matrix:
+      - CF08_PROJECT: [cf08-1280, cf08-768, cf08-375]
+  variables:
+    CF08_SYNTHETIC_ENV: "1"
+    DONUT_POLICY_PUBLICATION_REQUIRED: "true"
+    CF08_MANAGED_SERVERS: "1"
+    CF08_STAFF_PASSWORD: synthetic-cf08-ci-only
+    PHASE3_USER: ci-e2e-ops
+    PHASE3_PASSWORD: synthetic-ci-e2e-only
+  script:
+    - apt-get update && apt-get install -y --no-install-recommends python3-venv
+    - python3 -m venv /tmp/donut-cf08-tools
+    - /tmp/donut-cf08-tools/bin/pip install uv==0.12.17
+    - export PATH="/tmp/donut-cf08-tools/bin:$PATH"
+    - cd backend
+    - uv sync --locked --python 3.12
+    - uv run alembic upgrade head
+    - uv run python -m scripts.seed_e2e
+    - uv run python -m scripts.seed_cf08_staff
+    - cd ../frontend
+    - npm install --global pnpm@10.34.3
+    - pnpm install --frozen-lockfile
+    - pnpm exec playwright install --with-deps chromium
+    - export CF08_REPORT_NAME="$CF08_PROJECT"
+    - pnpm exec playwright test --config playwright.cf08.config.ts cf08-integrated.spec.ts cf08-payment-identity.spec.ts --project="$CF08_PROJECT"
+  artifacts:
+    when: always
+    paths:
+      - frontend/test-results/$CF08_PROJECT-junit.xml
+      - frontend/test-results/$CF08_PROJECT/**/test-failed-*.png
+      - frontend/test-results/$CF08_PROJECT/**/error-context.md
+      - frontend/test-results/$CF08_PROJECT/**/workspace.png
+      - frontend/test-results/$CF08_PROJECT/**/allocation-check.png
+      - frontend/test-results/$CF08_PROJECT/**/completed.png
+      - frontend/test-results/$CF08_PROJECT/**/policy-preview.png
+    reports:
+      junit: frontend/test-results/$CF08_PROJECT-junit.xml
+    expire_in: 1 week
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_IID == "97"'
+
+# Certify A01-A30 only after both real-browser projects and frontend typecheck passed.
+phase3-acceptance:
+  stage: validate
+  image: python:3.12-slim
+  timeout: 10m
+  needs:
+    - job: phase3-browser
+      artifacts: true
+    - job: frontend-checks
+      artifacts: true
+  services:
+    - name: postgres:17-alpine
+      alias: postgres
+  variables:
+    POSTGRES_DB: donut_e2e
+    POSTGRES_USER: donut_e2e
+    POSTGRES_PASSWORD: ephemeral-phase3-only
+    DONUT_ENVIRONMENT: test
+    DONUT_DATABASE_URL: postgresql+psycopg://donut_e2e:ephemeral-phase3-only@postgres:5432/donut_e2e
+    TEST_DATABASE_URL: postgresql+psycopg://donut_e2e:ephemeral-phase3-only@postgres:5432/donut_e2e
+    UV_CACHE_DIR: $CI_PROJECT_DIR/.uv-cache
+  cache:
+    key:
+      files: [backend/uv.lock]
+    paths: [.uv-cache/]
+    policy: pull
+  script:
+    - python -m pip install uv==0.12.17
+    - cd backend
+    - uv sync --locked
+    - uv run python -m scripts.phase3_acceptance --strict --browser-junit ../frontend/test-results/phase3-desktop-sydney-junit.xml ../frontend/test-results/phase3-mobile-shanghai-junit.xml --typecheck-exit-code "$(cat ../frontend/typecheck-exit-code.txt)"
+  artifacts:
+    when: always
+    paths: [backend/test-results/phase3/]
+    reports:
+      junit: backend/test-results/phase3/*/junit.xml
+    expire_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# This tag must belong to a project-locked, protected T14s Shell runner.
+# Unreviewed MR branches never execute on the machine's Docker daemon.
+cd-validate-t14s:
+  stage: validate
+  tags: [donut-cd]
+  resource_group: donut-t14s
+  needs:
+    - job: backend-coverage
+      artifacts: false
+    - job: browser-integration
+      artifacts: false
+    - job: phase3-acceptance
+      artifacts: false
+  timeout: 30m
+  script:
+    - mkdir -p cd-evidence
+    - test -n "$DONUT_CD_RELEASE_ROOT"
+    - python3 deploy/cd.py build --release "$DONUT_CD_RELEASE_ROOT/$CI_COMMIT_SHA" --revision "$CI_COMMIT_SHA"
+    - python3 deploy/cd.py validate --release "$DONUT_CD_RELEASE_ROOT/$CI_COMMIT_SHA" --revision "$CI_COMMIT_SHA"
+  after_script:
+    - for report in manifest.json validation.json; do if test -f "$DONUT_CD_RELEASE_ROOT/$CI_COMMIT_SHA/$report"; then cp "$DONUT_CD_RELEASE_ROOT/$CI_COMMIT_SHA/$report" cd-evidence/; fi; done
+  artifacts:
+    when: always
+    paths: [cd-evidence/]
+    expire_in: 30 days
+  environment:
+    name: validation/t14s
+    action: verify
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true"'
+      when: on_success
+      allow_failure: false
+
+deploy-demo:
+  stage: deploy
+  tags: [donut-cd]
+  resource_group: donut-t14s
+  timeout: 15m
+  needs:
+    - job: cd-validate-t14s
+      artifacts: true
+  script:
+    - mkdir -p cd-evidence
+    - test -n "$DONUT_CD_RELEASE_ROOT" && test -n "$DONUT_DEPLOY_ROOT" && test -n "$DONUT_DEPLOY_ENV_FILE" && test -n "$DONUT_DEMO_URL"
+    - python3 deploy/cd.py deploy --release "$DONUT_CD_RELEASE_ROOT/$CI_COMMIT_SHA" --revision "$CI_COMMIT_SHA" --root "$DONUT_DEPLOY_ROOT" --env-file "$DONUT_DEPLOY_ENV_FILE" --url "$DONUT_DEMO_URL" --mock-mailbox --smtp-mailbox --smtp-team-user mvp-demo-operations
+    - cp "$DONUT_CD_RELEASE_ROOT/$CI_COMMIT_SHA/deployment.json" cd-evidence/
+  artifacts:
+    when: always
+    paths: [cd-evidence/]
+    expire_in: 30 days
+  environment:
+    name: demo/t14s
+    url: $DONUT_DEMO_URL
+    deployment_tier: development
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true"'
+      when: on_success
+      allow_failure: false
+
+# Owner-invoked fixture preparation. Ordinary deployment never reseeds business data.
+prepare-demo-data:
+  stage: deploy
+  tags: [donut-cd]
+  resource_group: donut-t14s
+  timeout: 10m
+  needs:
+    - job: deploy-demo
+      artifacts: false
+  variables:
+    DONUT_DEMO_SEED_USERNAME: demo-ops
+  script:
+    - mkdir -p cd-evidence
+    - python3 deploy/cd.py prepare-demo --release "$DONUT_CD_RELEASE_ROOT/$CI_COMMIT_SHA" --revision "$CI_COMMIT_SHA" --root "$DONUT_DEPLOY_ROOT" --env-file "$DONUT_DEPLOY_ENV_FILE" --url "$DONUT_DEMO_URL" --username "$DONUT_DEMO_SEED_USERNAME"
+    - cp "$DONUT_CD_RELEASE_ROOT/$CI_COMMIT_SHA/demo-data.json" cd-evidence/
+  artifacts:
+    when: on_success
+    paths: [cd-evidence/demo-data.json]
+    expire_in: 30 days
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true"'
+      when: manual
+      allow_failure: true
+
+# The annotated tag binds the exact tester ZIP already verified by the maintainer.
+# Release links use immutable files in the configured project.
+publish-software-quality:
+  stage: deploy
+  image: python:3.12-bookworm
+  resource_group: software-quality-release
+  dependencies: []
+  variables:
+    GIT_DEPTH: "0"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_TAG == "v1.0.2" && $CI_PROJECT_PATH == $RELEASE_PROJECT_PATH && $CI_COMMIT_REF_PROTECTED == "true"'
+  script:
+    - git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main refs/tags/v1.0.2:refs/tags/v1.0.2
+    - python scripts/release/publish.py

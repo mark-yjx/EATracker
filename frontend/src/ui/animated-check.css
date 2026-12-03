@@ -1,0 +1,16 @@
+.animated-check { position:relative; display:inline-flex; flex:none; color:#1e794b; vertical-align:middle; }
+.animated-check svg { display:block; width:100%; height:100%; overflow:visible; }
+.animated-check-fill { fill:#e4f5eb; }
+.animated-check-ring { stroke:currentColor; stroke-width:2.5; stroke-dasharray:100; stroke-dashoffset:0; transform:rotate(-90deg); transform-origin:center; }
+.animated-check-mark { stroke:currentColor; stroke-width:4.5; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:100; stroke-dashoffset:0; }
+@media(prefers-reduced-motion:no-preference) {
+  .animated-check.is-animated::after { content:''; position:absolute; inset:6%; border:2px solid #60b88a; border-radius:50%; animation:check-halo .85s .38s ease-out both; pointer-events:none; }
+  .animated-check.is-animated svg { animation:check-pop .75s cubic-bezier(.2,.9,.25,1.15) both; }
+  .animated-check.is-animated .animated-check-ring { animation:check-draw .5s .06s ease-out both; }
+  .animated-check.is-animated .animated-check-fill { animation:check-fill .4s .15s ease-out both; }
+  .animated-check.is-animated .animated-check-mark { animation:check-draw .4s .36s cubic-bezier(.3,0,.2,1) both; }
+}
+@keyframes check-draw { from { stroke-dashoffset:100; } to { stroke-dashoffset:0; } }
+@keyframes check-fill { from { opacity:0; } to { opacity:1; } }
+@keyframes check-pop { 0% { transform:scale(.78); } 65% { transform:scale(1.08); } 100% { transform:scale(1); } }
+@keyframes check-halo { from { transform:scale(.9); opacity:.6; } to { transform:scale(1.55); opacity:0; } }

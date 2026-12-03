@@ -1,0 +1,36 @@
+import { expect, test } from '@playwright/test'
+
+for (const width of [1440, 390]) {
+  test(`inspect differences, partial allocation, lost reply and no-self-review at ${width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 1000 })
+    const errors: string[] = []; const calls: string[] = []
+    page.on('pageerror', error => errors.push(error.message))
+    page.on('request', request => { if (new URL(request.url()).pathname.startsWith('/api/')) calls.push(request.url()) })
+    await page.goto('/phase3-review.html')
+    await expect(page.getByRole('heading', { name: /detail integration review/ })).toBeVisible()
+    await page.getByRole('region', { name: 'Money', exact: true }).locator('summary').click()
+    await expect(page.getByText('AUD 999.99', { exact: true })).toBeVisible()
+    await expect(page.getByText('? Missing or uncertain', { exact: true })).toBeVisible()
+    await expect(page.getByText('✓ Difference accepted; amount retained', { exact: true })).toBeVisible()
+    await page.getByRole('button', { name: 'Lose next confirmation reply' }).click()
+    await page.getByRole('button', { name: 'Check allocation', exact: true }).click()
+    const allocation = page.getByRole('dialog', { name: 'Check allocation', exact: true })
+    await expect(allocation.getByRole('region', { name: 'Whole-group impact', exact: true }).first()).toContainText('$1,400.00')
+    await allocation.getByLabel('I reviewed the full source balance and every affected Case.').check()
+    await allocation.getByRole('button', { name: 'Confirm allocation', exact: true }).click()
+    await expect(page.getByRole('button', { name: 'Recover original operation' })).toBeVisible()
+    await page.getByRole('button', { name: 'Recover original operation' }).click()
+    await expect(page.getByText('Synthetic group confirmed once. No real payment was changed.')).toBeVisible()
+    await page.getByLabel('Actor').selectOption('editor')
+    await expect(page.getByText(/You submitted or edited this proposal version/)).toBeVisible()
+    await expect(page.getByRole('option', { name: 'Approve whole correction group' })).toHaveCount(0)
+    await page.getByLabel('Business date (DD/MM/YYYY)').fill('03/04/2026')
+    await expect(page.getByText('API value: 2026-04-03')).toBeVisible()
+    await expect(page.getByText('Interpreted date: 3 Apr 2026')).toBeVisible()
+    await page.getByLabel('Actor').focus(); await page.keyboard.press('Tab')
+    await expect(page.getByRole('button', { name: 'Lose next confirmation reply' })).toBeFocused()
+    await page.screenshot({ path: testInfo.outputPath('detail.png'), fullPage: true })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    expect(errors).toEqual([]); expect(calls).toEqual([])
+  })
+}

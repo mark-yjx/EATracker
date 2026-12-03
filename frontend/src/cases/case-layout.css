@@ -1,0 +1,106 @@
+/* Case page layout (22 Oct): steps first, everything else folded with a summary.
+   Wide: two columns. Medium: one column. Narrow: one column and a fixed action bar. */
+.case-page { display:grid; gap:20px; min-width:0 }
+.case-page .case-status { display:block; padding:16px 20px; background:var(--surface); border:1px solid var(--stroke); border-radius:12px }
+.case-page .case-detail-header { gap:14px }
+.case-page .case-description { font-size:14px }
+
+/* Key facts: a card in the side column, a compact grid on tablets, one line on phones. */
+.case-page .case-facts { margin:0 }
+.case-page .case-facts.is-wide { display:grid; gap:0 }
+.case-page .case-facts.is-wide>div { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid var(--stroke-soft); min-height:0 }
+.case-page .case-facts.is-wide>div:first-child { border-top:0 }
+.case-page .case-facts.is-wide dd { text-align:right; justify-content:flex-end; flex-wrap:wrap }
+.case-page .case-facts.is-medium, .case-page .case-facts.is-narrow { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:8px 20px }
+.case-page .case-facts.is-medium>div, .case-page .case-facts.is-narrow>div { display:grid; gap:2px; align-items:start; min-height:0 }
+.case-page .case-facts .fact-step { margin-left:6px; font-size:12px; font-weight:500; color:var(--muted); border:1px solid var(--stroke); border-radius:6px; padding:0 5px }
+.case-page .case-facts dd.is-blocked { color:var(--danger) }
+.case-page .case-facts .fact-note { grid-column:1 / -1 }
+.case-page .case-facts .fact-note dd { font-weight:400; font-size:12px; color:var(--muted) }
+.case-facts-card { padding:16px 18px }
+.case-facts-card h2 { margin:0 0 6px; font-size:15px }
+.case-facts-card .case-technical { margin-top:10px }
+.case-facts-line { margin:0; font-size:13px; color:var(--text-2); overflow-wrap:anywhere }
+.case-facts-more { background:var(--surface); border:1px solid var(--stroke); border-radius:12px; padding:10px 14px }
+.case-facts-more>summary { font-size:13px; font-weight:600; cursor:pointer }
+.case-facts-more .case-facts { margin-top:10px }
+
+.case-columns { display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,360px); gap:24px; align-items:start }
+.case-page .case-main { display:grid; gap:16px; min-width:0; container:case-main / inline-size }
+.case-rail { position:sticky; top:76px; display:grid; gap:16px; max-height:calc(100dvh - 92px); overflow:auto; overscroll-behavior:contain; min-width:0 }
+.case-rail .history-surface { padding:18px }
+.case-page.is-wide .case-rail > .fold > .fold-head { display:none }
+.case-page.is-wide .case-rail > .fold > .fold-body { padding:16px 18px; border:0 }
+/* Keep the React tree stable while placing the rail panels among the folds. */
+.case-page:not(.is-wide) .case-columns { display:flex; flex-direction:column; gap:8px; container:case-main / inline-size }
+.case-page:not(.is-wide) .case-main,
+.case-page:not(.is-wide) .case-rail,
+.case-page:not(.is-wide) .case-folds { display:contents }
+.case-page:not(.is-wide) .case-columns .case-facts-more { order:0 }
+.case-page:not(.is-wide) .case-columns .case-steps { order:1; margin-bottom:8px }
+.case-page:not(.is-wide) .case-rail > .fold:first-of-type { order:2 }
+.case-page:not(.is-wide) .case-folds > .fold { order:3 }
+.case-page:not(.is-wide) .case-rail > .fold:last-of-type { order:4 }
+.case-page:not(.is-wide) .case-main > .case-technical { order:5 }
+.history-more { margin-top:8px }
+
+/* The step checklist. */
+.case-steps { padding:20px 22px }
+.case-steps.is-quiet { background:var(--surface-2) }
+.steps-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 12px; margin-bottom:12px }
+.steps-head h2 { margin:0; font-size:18px }
+.steps-count { font-size:13px; color:var(--muted) }
+.steps-detail { margin:0; color:var(--text-2) }
+.steps { list-style:none; margin:0; padding:0; display:grid }
+.step { position:relative; display:grid; grid-template-columns:28px minmax(0,1fr); gap:12px; padding:12px 0 }
+.step:not(:last-child)::before { content:""; position:absolute; left:13px; top:42px; bottom:-2px; width:2px; background:var(--stroke) }
+.step.is-done:not(:last-child)::before { background:var(--ink) }
+.step-marker { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:600; border:1.5px solid var(--stroke-strong); background:var(--surface); color:var(--muted) }
+.step.is-done .step-marker { background:var(--ink); border-color:var(--ink); color:#fff }
+.step.is-current .step-marker { border:2px solid var(--ink); color:var(--ink); box-shadow:0 0 0 4px rgb(23 33 43 / .08) }
+.step.is-skipped .step-marker { border-style:dashed }
+.step-body { min-width:0 }
+.step-title { margin:3px 0 0; font-size:14px; font-weight:600; color:var(--text) }
+.step.is-upcoming .step-title, .step.is-skipped .step-title { color:var(--muted); font-weight:500 }
+.step.is-done .step-title { font-weight:500 }
+.step-summary { margin:3px 0 0; font-size:13px; color:var(--muted); overflow-wrap:anywhere }
+.step.is-current .step-summary { color:var(--text-2) }
+.step-work { margin-top:12px; padding:14px; border:1px solid var(--stroke); border-radius:10px; background:var(--surface) }
+.step-skip { display:inline-block; margin-top:10px; font-size:13px }
+.step-locked { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-top:10px; font-size:13px; color:var(--muted) }
+.move-form { margin-top:10px; display:grid; gap:12px; padding:14px; border:1px solid var(--stroke); border-radius:10px; background:var(--surface) }
+.move-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px }
+.move-form .field { display:grid; gap:6px; font-size:13px }
+.skip-note { display:flex; gap:6px; align-items:flex-start; margin:0; font-size:13px; color:var(--text-2) }
+
+/* Work embedded in a step or a fold: no card inside a card. */
+.step-work>.surface, .step-work>section, .fold-body>.surface, .fold-body>section { border:0; box-shadow:none; background:transparent; padding:0; margin:0 }
+.step-work h2, .fold-body>section>h2, .fold-body>section>.section-head h2, .fold-body>section>.card-title h2 { font-size:15px }
+
+/* Folded parts: a heading button with a one-line summary. */
+.case-folds { display:grid; gap:8px }
+.fold { background:var(--surface); border:1px solid var(--stroke); border-radius:12px; min-width:0 }
+.fold:focus-visible { outline:3px solid var(--brand); outline-offset:2px }
+.fold-head { margin:0; font-size:inherit }
+.fold-head>button { width:100%; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:12px; padding:14px 18px; border:0; background:transparent; font:inherit; text-align:left; cursor:pointer; color:var(--text) }
+.fold-head>button:hover { background:var(--surface-2); border-radius:12px }
+.fold-head>button:focus-visible { outline:3px solid var(--brand); outline-offset:-3px; border-radius:12px }
+.fold-title { font-size:14px; font-weight:600 }
+.fold-summary { font-size:13px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.fold-head .icon { color:var(--muted); transition:transform .16s var(--ease, ease) }
+.fold.is-open .fold-head .icon { transform:rotate(90deg) }
+.fold-body { padding:4px 18px 18px; border-top:1px solid var(--stroke-soft) }
+
+/* Phone: the current step's main action stays within reach. */
+.case-page.is-narrow { padding-bottom:84px }
+.case-actionbar { position:fixed; z-index:80; left:0; right:0; bottom:0; display:flex; align-items:center; gap:12px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:var(--surface); border-top:1px solid var(--stroke); box-shadow:0 -6px 18px -12px rgb(23 33 43 / .35) }
+.case-actionbar-label { flex:1; min-width:0; font-size:13px; color:var(--text-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.case-actionbar-action { flex:none }
+.case-page.is-narrow .case-status { padding:12px 14px }
+.case-page.is-narrow .case-steps { padding:16px 14px }
+.case-page.is-narrow .fold-head>button { padding:12px 14px; grid-template-columns:minmax(0,1fr) auto; row-gap:2px }
+.case-page.is-narrow .fold-title { grid-column:1 }
+.case-page.is-narrow .fold-summary { grid-column:1; grid-row:2; white-space:normal }
+.case-page.is-narrow .fold-head .icon { grid-column:2; grid-row:1 / span 2 }
+.case-page.is-narrow .fold-body { padding:4px 14px 14px }
+.case-page.is-narrow .step-work, .case-page.is-narrow .move-form { padding:10px }

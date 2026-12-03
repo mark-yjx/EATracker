@@ -1,0 +1,18 @@
+{
+  "source_name": "phase3-synthetic-payroll",
+  "source_reference": "synthetic-cycle-2026-10",
+  "source_kind": "synthetic",
+  "amount_basis": "above_ea_supplement",
+  "currency": "AUD",
+  "period_start": "2026-10-01",
+  "period_end": "2026-10-31",
+  "cutoff_at": "2026-10-31T12:59:59Z",
+  "coverage_status": "complete",
+  "rows": [
+    {"external_row_id": "shared-3600", "payment_reference": null, "amount": "3600.00", "currency": "AUD", "paid_at": "2026-10-30T10:00:00+11:00"},
+    {"external_row_id": "equal-1", "payment_reference": "P3-A", "amount": "500.00", "currency": "AUD", "paid_at": "2026-10-30T10:00:00+11:00"},
+    {"external_row_id": "equal-2", "payment_reference": "P3-A", "amount": "500.00", "currency": "AUD", "paid_at": "2026-10-30T10:00:00+11:00"},
+    {"external_row_id": "instalment-1", "payment_reference": "P3-B", "amount": "400.00", "currency": "AUD", "paid_at": "2026-10-20T10:00:00+11:00"},
+    {"external_row_id": "instalment-2", "payment_reference": "P3-B", "amount": "800.00", "currency": "AUD", "paid_at": "2026-10-30T10:00:00+11:00"}
+  ]
+}

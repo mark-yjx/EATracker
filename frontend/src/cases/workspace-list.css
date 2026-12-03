@@ -1,0 +1,402 @@
+/* Workspace: compact filters, readable Case rows, and labelled cards on smaller screens. */
+.workspace-list { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; min-width:0 }
+.workspace-list>* { min-width:0 }
+.live-workspace { grid-template-columns:minmax(0,1fr) }
+.live-workspace>* { min-width:0 }
+
+
+/* Views: underlined tabs, a 3px yellow bar under the current one, counts in black when current. */
+.rd-seg { display:flex; flex-wrap:nowrap; align-items:flex-end; gap:2px; max-width:100%; overflow-x:auto; scrollbar-width:none; border-bottom:1px solid var(--stroke) }
+.rd-seg>div { display:flex; gap:2px; flex:none }
+.rd-seg>a, .rd-seg>div>* { flex:none }
+.rd-seg button, .rd-seg a { position:relative; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border:0; background:none; color:var(--text-2); font:inherit; font-size:14px; font-weight:500; text-decoration:none; white-space:nowrap; cursor:pointer; transition:color .15s var(--ease) }
+.rd-seg button::after, .rd-seg a::after { content:''; position:absolute; left:10px; right:10px; bottom:-1px; height:3px; background:var(--brand); transform:scaleX(0); transform-origin:left; transition:transform .24s var(--ease) }
+.rd-seg button:hover, .rd-seg a:hover { color:var(--text) }
+.rd-seg button:hover::after, .rd-seg a:hover::after { transform:scaleX(.35); background:var(--stroke-strong) }
+.rd-seg [aria-pressed=true], .rd-seg [aria-current=page] { color:var(--text); font-weight:700 }
+.rd-seg [aria-pressed=true]::after, .rd-seg [aria-current=page]::after, .rd-seg [aria-pressed=true]:hover::after, .rd-seg [aria-current=page]:hover::after { transform:scaleX(1); background:var(--brand) }
+.rd-seg button:focus-visible, .rd-seg a:focus-visible { outline:2px solid var(--text); outline-offset:-2px; border-radius:6px }
+.rd-badge { display:inline-grid; place-items:center; min-width:22px; height:20px; padding:0 7px; border-radius:999px; background:var(--surface-3); color:var(--text-2); font-size:12px; font-weight:700; font-variant-numeric:tabular-nums; transition:background .2s var(--ease), color .2s var(--ease) }
+.rd-seg [aria-pressed=true]>.rd-badge, .rd-seg [aria-current=page]>.rd-badge { background:var(--text); color:#fff }
+
+/* Toolbar */
+.wl-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+.wl-grow { flex:1 }
+.wl-search { position:relative; flex:0 1 360px; min-width:0; display:flex; align-items:center }
+.wl-search>.icon { position:absolute; left:12px; z-index:1; color:var(--muted); pointer-events:none }
+.workspace-list .wl-search input[type=search] { width:100%; height:40px; padding:0 65px 0 36px; border:1px solid var(--stroke-input); border-radius:8px; background:var(--surface); color:var(--text); transition:border-color .15s var(--ease), box-shadow .15s var(--ease) }
+.workspace-list .wl-search input[type=search]:focus { border-color:var(--text); box-shadow:0 0 0 3px #17212b14; outline:none }
+.wl-search kbd { position:absolute; right:10px; font-size:12px; color:var(--muted); border:1px solid var(--stroke); border-radius:4px; padding:0 5px; background:var(--surface-2) }
+.workspace-list .wl-toolbar .button { height:40px; gap:7px; border-radius:8px; transition:background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease) }
+.wl-mine[aria-pressed=true] { background:var(--text); border-color:var(--text); color:#fff }
+.wl-filters[aria-expanded=true], .wl-sort-button[aria-expanded=true] { border-color:var(--text) }
+.wl-count { display:inline-grid; place-items:center; min-width:20px; height:20px; padding:0 6px; border-radius:999px; background:var(--text); color:#fff; font-size:12px; font-weight:700 }
+.workspace-list :is(input,select,.button,.wl-chip,.wl-owner-option,.wl-toggle,.wl-chip-applied button,.wl-pop-close):focus-visible { outline:2px solid var(--text); outline-offset:2px }
+
+/* Sort: the current order on the button, the choices in a menu. */
+.wl-sortmenu { position:relative }
+.wl-sort-key { color:var(--muted); font-weight:500 }
+.wl-sort-value { font-weight:650 }
+.wl-caret { display:inline-grid; color:var(--muted); transform:rotate(90deg); transition:transform .2s var(--ease) }
+.wl-sort-button[aria-expanded=true] .wl-caret { transform:rotate(-90deg) }
+.wl-menu { position:absolute; right:0; top:calc(100% + 6px); z-index:var(--z-menu); display:grid; gap:2px; min-width:250px; padding:6px; background:var(--surface); border:1px solid var(--stroke); border-top:3px solid var(--text); border-radius:3px 3px 10px 10px; box-shadow:var(--shadow-lg); transform-origin:top right }
+.wl-menu>button { display:flex; align-items:center; gap:8px; min-height:40px; padding:0 12px 0 8px; border:0; border-radius:6px; background:none; color:var(--text); font:inherit; font-size:13px; text-align:left; cursor:pointer }
+.wl-menu>button:hover { background:var(--surface-2) }
+.wl-menu>button:focus-visible { outline:none; background:var(--surface-2); box-shadow:inset 0 0 0 2px var(--text) }
+.wl-menu>button[aria-checked=true] { font-weight:700 }
+.wl-check { display:inline-grid; place-items:center; width:18px; color:var(--text) }
+
+/* Filters: a structured panel with chips and an owner list; a bottom sheet on phones. */
+.wl-filters-wrap { position:relative }
+.wl-scrim { display:none }
+.wl-popover { position:absolute; z-index:var(--z-menu); top:calc(100% + 8px); left:0; width:460px; max-width:calc(100vw - 32px); display:grid; gap:18px; padding:16px 18px 18px; background:var(--surface); border:1px solid var(--stroke); border-top:3px solid var(--text); border-radius:3px 3px 12px 12px; box-shadow:var(--shadow-lg); transform-origin:top left }
+.wl-handle { display:none }
+.wl-pop-head { display:flex; align-items:center; gap:12px }
+.wl-pop-head h2 { margin:0 auto 0 0; font-size:16px; font-weight:750 }
+.wl-pop-head .link { font-size:13px; font-weight:600 }
+.wl-pop-close { display:grid; place-items:center; width:32px; height:32px; border:0; border-radius:50%; background:none; color:var(--text-2); cursor:pointer }
+.wl-pop-close:hover { background:var(--surface-3); color:var(--text) }
+.wl-field { display:grid; gap:8px; margin:0; padding:0; border:0; min-width:0 }
+.wl-field legend { padding:0; margin-bottom:8px; font-size:12px; font-weight:700; text-transform:none; color:var(--text-2) }
+.wl-chipset { display:flex; flex-wrap:wrap; gap:6px }
+.wl-chip { display:inline-flex; align-items:center; gap:7px; min-height:32px; padding:0 12px; border:1px solid var(--stroke-input); border-radius:999px; background:var(--surface); color:var(--text); font:inherit; font-size:13px; cursor:pointer; transition:background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease) }
+.wl-chip:hover { border-color:var(--text) }
+.wl-chip>span { min-width:18px; padding:1px 6px; border-radius:999px; background:var(--surface-3); color:var(--text-2); font-size:12px; font-weight:700; text-align:center }
+.wl-chip[aria-pressed=true] { background:var(--text); border-color:var(--text); color:#fff; font-weight:600 }
+.wl-chip[aria-pressed=true]>span { background:#ffffff2e; color:#fff }
+.wl-owner-list { display:grid; gap:2px; max-height:200px; overflow:auto; overscroll-behavior:contain }
+.wl-owner-option { display:flex; align-items:center; gap:10px; min-width:0; min-height:42px; padding:0 10px; border:1px solid transparent; border-radius:8px; background:none; color:var(--text); font:inherit; font-size:13px; text-align:left; cursor:pointer; transition:background .15s var(--ease) }
+.wl-owner-option:hover { background:var(--surface-2) }
+.wl-owner-option[aria-pressed=true] { border-color:var(--text); background:var(--surface-2); font-weight:650 }
+.wl-owner-option>.scroll-text { flex:1 }
+.wl-pop-foot { display:flex; justify-content:flex-end; padding-top:14px; border-top:1px solid var(--stroke-soft) }
+.wl-show { display:inline-flex }
+
+.wl-applied { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+.wl-chip-applied { display:inline-flex; align-items:center; gap:4px; height:30px; padding:0 6px 0 12px; border:1px solid var(--text); border-radius:999px; background:var(--surface); font-size:13px; font-weight:500 }
+.wl-chip-applied button { display:inline-grid; place-items:center; width:24px; height:24px; border:0; border-radius:50%; background:none; color:var(--muted); cursor:pointer }
+.wl-chip-applied button:hover { background:var(--surface-3); color:var(--text) }
+.wl-clear { font-weight:600 }
+.wl-note, .wl-count-line { margin:0; font-size:13px; color:var(--muted) }
+
+.wl-dot { display:inline-block; width:7px; height:7px; flex:none; border-radius:50%; background:var(--sev-review) }
+.sev-critical .wl-dot, .sev-critical>.wl-dot { background:var(--sev-critical) }
+.sev-time .wl-dot, .sev-time>.wl-dot { background:var(--sev-time) }
+.sev-review .wl-dot, .sev-review>.wl-dot { background:var(--sev-review) }
+
+/* The list */
+.wl-list { overflow:hidden; background:var(--surface); border:1px solid var(--stroke); border-radius:12px; box-shadow:var(--shadow-sm) }
+.wl-columns, .wl-row-main { display:grid; grid-template-columns:minmax(190px,1.2fr) minmax(210px,1.4fr) minmax(165px,1fr) minmax(130px,.7fr) minmax(230px,1.4fr); grid-template-areas:"case reasons metrics owner actions"; align-items:center; gap:18px; padding:16px 20px }
+.wl-columns { padding:11px 18px 11px 22px; background:var(--surface-2); border-bottom:1px solid var(--stroke); font-size:12px; font-weight:700; text-transform:none; color:var(--text-2) }
+.wl-columns .wl-diff-h { text-align:right }
+.wl-rows { list-style:none; margin:0; padding:0; transition:opacity .2s var(--ease) }
+.wl-rows.is-refreshing { opacity:.6 }
+.wl-row { position:relative; border-bottom:1px solid var(--stroke-soft) }
+.wl-row:last-child { border-bottom:0 }
+/* A severity edge: red blocks the work, orange is time-bound, blue needs a review. */
+.wl-row::before { content:''; position:absolute; left:0; top:12px; bottom:12px; width:3px; border-radius:0 3px 3px 0; background:transparent; transition:top .2s var(--ease), bottom .2s var(--ease) }
+.wl-row.sev-critical::before { background:var(--sev-critical) }
+.wl-row.sev-time::before { background:var(--sev-time) }
+.wl-row.sev-review::before { background:var(--sev-review) }
+.wl-row:hover::before, .wl-row.is-open::before { top:0; bottom:0 }
+.wl-row-main { min-height:68px; cursor:pointer; transition:background-color .18s var(--ease) }
+.wl-row-main:hover, .wl-row.is-open>.wl-row-main { background:var(--surface-2) }
+
+/* Case title, stage badge, Case number and cycle. */
+.wl-case { grid-area:case; display:flex; align-items:center; gap:14px; min-width:0 }
+.wl-ring { --p:0; position:relative; flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:conic-gradient(var(--text) calc(var(--p) * 1turn), var(--surface-3) 0) }
+.wl-ring::before { content:''; position:absolute; inset:3px; border-radius:50%; background:var(--surface) }
+.wl-row-main:hover .wl-ring::before, .wl-row.is-open .wl-ring::before { background:var(--surface-2) }
+.wl-ring>b { position:relative; display:grid; place-items:center; font-size:13px; font-weight:800; color:var(--text) }
+.wl-ring.is-done { background:var(--ok) }
+.wl-ring.is-done>b { color:var(--ok) }
+.wl-case-text { display:grid; gap:5px; min-width:0 }
+.workspace-list .wl-title { display:block; font-size:14px; font-weight:650; line-height:1.5; color:var(--text); text-decoration:none; overflow-wrap:anywhere }
+.wl-title:hover { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px }
+.wl-sub { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:12px; color:var(--muted) }
+.wl-stage-chip { display:inline-flex; align-items:center; height:20px; padding:0 8px; border-radius:4px; background:var(--surface-3); color:var(--text); font-size:12px; font-weight:700; white-space:nowrap }
+.wl-stage-step { margin-left:4px; color:var(--text-2); font-weight:500 }
+.wl-case-id { font-variant-numeric:tabular-nums; font-weight:600; color:var(--text-2) }
+.wl-cycle { display:inline-flex; align-items:center; gap:4px }
+
+/* Reason, difference, due and owner */
+.wl-reasons { grid-area:reasons; display:flex; align-items:center; gap:6px; min-width:0 }
+.wl-tag { display:inline-flex; align-items:center; gap:7px; min-width:0; max-width:100%; min-height:28px; padding:3px 9px; border-radius:6px; background:var(--surface-3); color:var(--text-2); font-size:12px; font-weight:650 }
+.wl-tag-text { min-width:0; overflow-wrap:anywhere }
+.wl-tag.sev-critical { background:var(--danger-soft); color:var(--danger) }
+.wl-tag.sev-time { background:var(--warn-soft); color:var(--warn) }
+.wl-tag.sev-review { background:var(--info-soft); color:var(--info) }
+.wl-clear-tag { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:650; color:var(--ok) }
+.wl-quiet { color:var(--muted) }
+.wl-diff, .wl-due { display:grid; gap:2px; min-width:0 }
+.wl-metrics { grid-area:metrics; display:grid; grid-template-areas:"diff" "due"; gap:9px; min-width:0 }
+.wl-diff { grid-area:diff; justify-items:start; text-align:left }
+.wl-due { grid-area:due }
+.wl-cell-main { display:inline-flex; align-items:center; gap:5px; max-width:100%; font-size:13px; font-weight:650; font-variant-numeric:tabular-nums; color:var(--text); overflow-wrap:anywhere }
+.wl-cell-note { max-width:100%; font-size:12px; line-height:1.4; color:var(--muted); overflow-wrap:anywhere }
+.wl-diff.is-neg .wl-cell-main, .wl-diff.is-pos .wl-cell-main { color:var(--danger) }
+.wl-diff.is-ok .wl-cell-main { color:var(--ok) }
+.wl-diff.is-muted .wl-cell-main, .wl-due.is-none .wl-cell-main { color:var(--muted); font-weight:500 }
+.wl-due.is-urgent .wl-cell-main { color:var(--danger) }
+.wl-owner { grid-area:owner; display:flex; align-items:center; gap:10px; min-width:0 }
+.wl-avatar { display:inline-grid; place-items:center; width:30px; height:30px; flex:none; border-radius:50%; background:var(--brand); color:#17212b; font-size:12px; font-weight:800; }
+.wl-avatar.is-inactive { background:var(--surface-3); color:var(--muted) }
+.wl-avatar.is-all { background:var(--surface-3); color:var(--text-2) }
+.wl-owner-text { display:grid; min-width:0; font-size:13px; font-weight:550 }
+.wl-owner-name { line-height:1.45; overflow-wrap:anywhere }
+.wl-inactive { font-size:12px; font-weight:600; color:var(--warn) }
+.wl-row-actions { grid-area:actions; display:grid; justify-items:stretch; gap:5px; min-width:0 }
+.live-ui .wl-row-actions .wl-next { display:flex; align-items:center; justify-content:center; gap:7px; min-height:38px; padding:8px 10px; border-color:var(--stroke-input); border-radius:8px; font-size:12px; font-weight:650; line-height:1.4; text-decoration:none }
+.wl-next .icon { flex:none }
+.wl-toggle { justify-self:end; display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:30px; padding:4px 8px; border:0; border-radius:6px; background:none; color:var(--muted); font:inherit; font-size:12px; cursor:pointer; transition:background .15s var(--ease), color .15s var(--ease) }
+.wl-row-main:hover .wl-toggle { color:var(--text) }
+.wl-toggle:hover { background:var(--surface-3) }
+.wl-toggle .icon { transition:transform .2s var(--ease) }
+.wl-toggle[aria-expanded=true] { transform:none }
+.wl-toggle[aria-expanded=true] .icon { transform:rotate(90deg) }
+
+.wl-panel { padding:4px 18px 18px 74px; background:var(--surface-2) }
+.wl-why h3 { margin:6px 0 8px; font-size:12px; font-weight:700; text-transform:none; color:var(--text-2) }
+.wl-why ul { list-style:none; margin:0 0 12px; padding:0; border:1px solid var(--stroke); border-radius:10px; background:var(--surface) }
+.wl-why li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px; align-items:start; padding:10px 14px; border-top:1px solid var(--stroke-soft) }
+.wl-why li:first-child { border-top:0 }
+.wl-why li>.wl-dot { margin-top:6px }
+.wl-why strong { font-size:13px; color:var(--text) }
+.wl-why p { margin:2px 0 0; font-size:13px; color:var(--text-2); overflow-wrap:anywhere }
+.wl-why a { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:600; color:var(--text); white-space:nowrap }
+.wl-panel .case-review { margin:0 }
+
+.wl-empty { padding:32px 12px; text-align:center; color:var(--muted) }
+.wl-empty h3 { margin:0 0 10px; font-size:15px; color:var(--text) }
+.wl-allgood { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; padding:12px 16px }
+.wl-ok { display:inline-grid; place-items:center; color:var(--ok) }
+.wl-allgood .link { margin-left:auto; font-weight:600 }
+.wl-pages { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font-size:13px; color:var(--muted) }
+.wl-pages>div { display:flex; gap:8px }
+
+/* First load: placeholder rows instead of an empty page. */
+.wl-list.is-skeleton { padding:6px 0 }
+.wl-skeleton-row { display:grid; grid-template-columns:38px minmax(0,1fr) 160px; align-items:center; gap:18px; padding:16px 22px }
+.wl-skeleton-row>span { height:12px; border-radius:6px; background:linear-gradient(90deg,var(--surface-3) 25%,var(--surface-2) 50%,var(--surface-3) 75%); background-size:200% 100% }
+.wl-skeleton-row>span:first-child { width:38px; height:38px; border-radius:50% }
+
+/* Motion: short, purposeful, and off for people who reduce motion. */
+@media (prefers-reduced-motion:no-preference) {
+  .wl-row { animation:wl-row-in .34s var(--ease) both; animation-delay:calc(var(--i, 0) * 32ms) }
+  .wl-panel { animation:wl-panel-in .22s var(--ease) both }
+  .wl-popover, .wl-menu { animation:wl-pop .17s var(--ease) both }
+  .wl-skeleton-row>span { animation:wl-shimmer 1.2s linear 4 }
+}
+@keyframes wl-row-in { from { opacity:0; transform:translateY(6px) } to { opacity:1; transform:none } }
+@keyframes wl-panel-in { from { opacity:0; transform:translateY(-4px) } to { opacity:1; transform:none } }
+@keyframes wl-pop { from { opacity:0; transform:translateY(-4px) scale(.98) } to { opacity:1; transform:none } }
+@keyframes wl-sheet { from { transform:translateY(100%) } to { transform:none } }
+@keyframes wl-shimmer { from { background-position:200% 0 } to { background-position:-200% 0 } }
+
+/* 700-1099px: each Case becomes a card, two to a row, with a severity bar on top. */
+@container workspace (max-width:1200px) {
+  /* The toolbar wraps nearer the right edge here: open Filters leftwards so it stays on screen. */
+  .wl-popover { left:auto; right:0; transform-origin:top right }
+  .wl-list { overflow:visible; background:none; border:0; box-shadow:none }
+  .wl-columns { display:none }
+  .wl-rows { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+  .wl-row, .wl-row:last-child { background:var(--surface); border:1px solid var(--stroke); border-radius:12px; box-shadow:var(--shadow-sm); overflow:hidden; transition:box-shadow .2s var(--ease), border-color .2s var(--ease) }
+  .wl-row:hover { border-color:var(--stroke-strong); box-shadow:0 8px 20px #17212b12 }
+  .wl-row::before, .wl-row:hover::before, .wl-row.is-open::before { left:0; right:0; top:0; bottom:auto; width:auto; height:3px; border-radius:0 }
+  .wl-row-main { grid-template-columns:minmax(0,1fr); grid-template-areas:"case" "reasons" "metrics" "owner" "actions"; align-items:start; gap:14px; padding:18px }
+  .wl-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-areas:"diff due"; gap:12px; padding-top:12px; border-top:1px solid var(--stroke-soft) }
+  .wl-diff { justify-items:start; text-align:left }
+  .wl-diff::before, .wl-due::before { content:attr(data-label); font-size:12px; font-weight:700; text-transform:none; color:var(--muted) }
+  .wl-owner { padding-top:0 }
+  .wl-row-actions { grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:10px; padding-top:12px; border-top:1px solid var(--stroke-soft) }
+  .live-ui .wl-row-actions .wl-next, .wl-toggle { min-height:40px }
+  .wl-panel { padding:4px 14px 14px }
+}
+/* Under 700px: one column, 44px targets, filters become a bottom sheet. */
+@container workspace (max-width:699px) {
+  .wl-rows { grid-template-columns:minmax(0,1fr); gap:12px }
+  .wl-row { min-width:0 }
+  .wl-search { flex:1 1 100% }
+  .wl-grow { display:none }
+  .wl-sortmenu { flex:1 1 auto }
+  .wl-sort-button { width:100%; justify-content:flex-start }
+  .wl-sort-button .wl-caret { margin-left:auto }
+  .workspace-list :is(.wl-toolbar .button, .wl-search input[type=search], .rd-seg button, .rd-seg a) { min-height:44px; height:44px }
+  .wl-toggle, .live-ui .wl-row-actions .wl-next { min-height:44px }
+  .wl-menu { right:0; min-width:min(260px,calc(100vw - 32px)) }
+  .wl-scrim { display:block; position:fixed; inset:0; z-index:var(--z-overlay); background:rgb(23 33 43 / .4) }
+  .wl-popover { position:fixed; z-index:calc(var(--z-overlay) + 1); left:0; right:0; top:auto; bottom:0; width:auto; max-width:none; max-height:88%; overflow:auto; border:0; border-top:3px solid var(--text); border-radius:16px 16px 0 0; padding:8px 16px 20px }
+  .wl-handle { display:block; width:36px; height:4px; margin:4px auto 0; border-radius:999px; background:var(--stroke-strong) }
+  .wl-pop-foot { position:sticky; bottom:-20px; margin:0 -16px -20px; padding:12px 16px 16px; background:var(--surface) }
+  .wl-show { height:44px; flex:1; justify-content:center }
+  .wl-chip, .wl-owner-option { min-height:44px }
+}
+@media (prefers-reduced-motion:no-preference) { @container workspace (max-width:699px) { .wl-popover { animation:wl-sheet .26s var(--ease) both } } }
+@media (prefers-reduced-motion:reduce) { .workspace-list *, .workspace-list *::before, .workspace-list *::after { transition:none !important; animation:none !important } }
+/* Expanded row: each part of the Case summary in its own card, two columns on wide screens. */
+.wl-panel { padding:14px 18px 18px 74px; background:var(--surface-2); border-top:1px solid var(--stroke-soft) }
+.wl-panel .case-review { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:12px; margin:0; padding:0; background:none; border:0; box-shadow:none }
+.wl-panel .case-review>* { min-width:0; margin:0 }
+.wl-panel :is(.preview-task-grid,.wl-why,.preview-payment,.preview-context) { padding:14px 16px; background:var(--surface); border:1px solid var(--stroke); border-radius:10px; box-shadow:var(--shadow-sm) }
+.wl-panel .preview-task-grid { grid-column:1; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px 16px; border-top:3px solid #111; border-radius:3px 3px 10px 10px }
+.wl-panel .preview-task-grid>* { border:0; padding:0; margin:0 }
+.wl-panel .preview-task { display:grid; gap:8px }
+.wl-panel .preview-task-heading { display:flex; align-items:center; justify-content:space-between; gap:12px }
+.wl-panel .preview-task-heading h3, .wl-panel .preview-payment-heading h3, .wl-why h3 { margin:0; font-size:12px; font-weight:700; text-transform:none; color:var(--text-2) }
+.wl-panel .preview-open { white-space:nowrap; height:36px; gap:6px }
+.wl-panel .preview-task-text { margin:0; font-size:14px; font-weight:600 }
+.wl-panel .preview-task-text.is-unavailable { color:var(--muted); font-weight:500 }
+.wl-panel .preview-deadline { grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:8px 10px !important; border-radius:8px; background:var(--surface-2) }
+.wl-panel .preview-deadline.is-overdue { background:var(--danger-soft); color:var(--danger) }
+.wl-panel .preview-due-label { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600 }
+.wl-panel .wl-why { grid-column:2; grid-row:1 / span 2; border-top:3px solid var(--sev-review) }
+.wl-panel .wl-why h3 { margin-bottom:10px }
+.wl-why ul { margin:0; border:0; border-radius:0; background:none }
+.wl-why li { padding:10px 0 }
+.wl-why a { padding:5px 10px; border:1px solid var(--stroke-input); border-radius:999px; text-decoration:none; transition:border-color .15s var(--ease), background .15s var(--ease) }
+.wl-why a:hover { border-color:#111; background:var(--surface-2) }
+.wl-panel .preview-payment { grid-column:1; display:grid; gap:8px; border-top:3px solid var(--brand) ; border-radius:3px 3px 10px 10px }
+.wl-panel .preview-payment p { margin:0; font-size:13px; color:var(--text-2) }
+.wl-panel .preview-follow-up { display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; background:var(--surface-2); font-size:12px }
+.wl-panel .preview-context { grid-column:1 / -1; padding:10px 16px }
+.wl-panel .preview-context>summary { cursor:pointer; font-size:13px; font-weight:600 }
+.wl-panel .case-review:not(:has(.wl-why)) .preview-payment { grid-column:2; grid-row:1 }
+@container workspace (max-width:1200px) {
+  .wl-panel { padding:12px }
+  .wl-panel .case-review { grid-template-columns:minmax(0,1fr) }
+  .wl-panel :is(.preview-task-grid,.wl-why,.preview-payment,.preview-context) { grid-column:1 !important; grid-row:auto !important }
+  .wl-why li { grid-template-columns:auto minmax(0,1fr) }
+  .wl-why li>a { grid-column:2; justify-self:start }
+}
+.wl-panel .preview-open, .wl-why a { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; flex:none }
+.wl-panel .preview-open>.icon, .wl-why a>.icon { flex:none }
+.wl-panel .preview-deadline { justify-content:flex-start }
+.wl-panel .wl-why li>a { display:inline-flex; flex-direction:row; align-items:center; gap:6px; white-space:nowrap; width:max-content }
+.wl-panel .wl-why li>a>.icon { display:inline-block }
+/* Expanded-row actions: one consistent button style; reason actions sit under their explanation. */
+.wl-panel .wl-why li { grid-template-columns:auto minmax(0,1fr); row-gap:8px }
+.wl-panel .wl-why li>a { grid-column:2; justify-self:start; align-self:start; height:32px; padding:0 12px; border:1px solid #111; border-radius:8px; background:var(--surface); color:#111; font-size:12px; font-weight:650; text-decoration:none; transition:background .15s var(--ease), color .15s var(--ease) }
+.wl-panel .wl-why li>a:hover, .wl-panel .wl-why li>a:focus-visible { background:#111; color:#fff }
+.wl-panel .wl-why li>a:focus-visible { outline:2px solid var(--brand); outline-offset:2px }
+.wl-panel .wl-why li>a>.icon, .wl-panel .preview-open>.icon { transition:transform .15s var(--ease) }
+.wl-panel .wl-why li>a:hover>.icon, .wl-panel .preview-open:hover>.icon { transform:translateX(3px) }
+.wl-panel .preview-open { height:36px; padding:0 16px; border-radius:8px; font-weight:700 }
+.wl-panel .preview-task-heading { align-items:flex-start }
+@media (prefers-reduced-motion:reduce) { .wl-panel .wl-why li>a>.icon, .wl-panel .preview-open>.icon { transition:none } }
+/* Table header: light grey with black text. */
+.wl-columns { background:var(--surface-3); color:#111; border-bottom:1px solid var(--stroke) }
+.wl-list { border-color:var(--stroke) }
+.wl-columns { background:#F4F3EF; border-bottom-color:var(--stroke) }
+/* Stage badge; detailed progress is shown inside the Case. */
+.wl-case { gap:0 }
+.wl-stage-chip { gap:8px; height:22px; padding:0 8px 0 9px }
+.wl-stage-chip.is-done { background:#e7f4ec; color:var(--ok) }
+.wl-list:not(.is-skeleton) { overflow:visible }
+.wl-list>.wl-columns { border-radius:12px 12px 0 0 }
+.wl-rows>.wl-row:last-child, .wl-rows>.wl-row:last-child>.wl-row-main { border-radius:0 0 12px 12px }
+/* Reason cell: the tag and its explanation, so the column says what the reason is. */
+.wl-reasons { flex-direction:column; align-items:flex-start; gap:5px }
+.wl-reason-line { display:flex; align-items:center; gap:6px; max-width:100% }
+.wl-reason-text { max-width:100%; font-size:12px; line-height:1.5; color:var(--text-2); overflow-wrap:anywhere }
+/* Column names: sentence case, semibold, easier to read than spaced capitals. */
+.wl-columns { font-size:12px; font-weight:650; letter-spacing:0; text-transform:none; color:#1a1a18 }
+.wl-columns>span { white-space:nowrap }
+/* Warning emoji stays prominent; colour and text distinguish blocked and review work. */
+.workspace-list { --sev-critical:#c42b1c; --sev-time:#d9620b; --sev-review:#b88400 }
+.wl-sev-icon { display:inline-grid; place-items:center; flex:none }
+.wl-sev-icon .icon { stroke-width:2.2 }
+.sev-critical>.wl-sev-icon, .wl-sev-icon.sev-critical { color:#c42b1c }
+.sev-time>.wl-sev-icon, .wl-sev-icon.sev-time { color:#c2560a }
+.sev-review>.wl-sev-icon, .wl-sev-icon.sev-review { color:#8f6700 }
+.wl-tag.sev-critical { background:#fdecea; color:#a3241a; box-shadow:inset 0 0 0 1px #f5c2bd }
+.wl-tag.sev-time { background:#fff1e6; color:#a14808; box-shadow:inset 0 0 0 1px #f8cfaa }
+.wl-tag.sev-review { background:#fff6d6; color:#7a5800; box-shadow:inset 0 0 0 1px #f0d98a }
+.wl-row::before { width:4px }
+.wl-why li>.wl-sev-icon { margin-top:1px }
+.wl-why .wl-sev-icon { margin-top:2px }
+/* Plain labels: sentence case, no spaced capitals. */
+.wl-diff::before, .wl-due::before { font-size:12px; font-weight:600; letter-spacing:0; text-transform:none }
+
+/* Case views and payment sources are distinct destinations. */
+.workspace-views { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px; align-items:center; min-width:0 }
+.workspace-views>.rd-seg { min-width:0 }
+.workspace-sources-link { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:38px; padding:7px 12px; border:1px solid var(--stroke-input); border-radius:8px; background:var(--surface); color:var(--text); font-size:13px; font-weight:600; text-decoration:none; white-space:nowrap }
+.workspace-sources-link:hover { border-color:var(--text); background:var(--surface-2) }
+.workspace-sources-link[aria-current=page] { border-color:var(--text); box-shadow:inset 0 -3px var(--brand) }
+.workspace-sources-link:focus-visible { outline:2px solid var(--text); outline-offset:2px }
+
+/* Small reason filters replace the tall statistic cards. Counts may overlap. */
+.wl-attention-summary { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:2px 0 }
+.wl-summary-label { display:inline-flex; align-items:center; gap:3px; margin-right:2px; color:var(--muted); font-size:12px; white-space:nowrap }
+.wl-summary-filter { display:inline-flex; align-items:center; gap:8px; max-width:100%; min-height:38px; padding:6px 10px; border:1px solid var(--stroke); border-radius:8px; background:var(--surface); color:var(--text); font:inherit; font-size:12px; font-weight:550; text-align:left; cursor:pointer }
+.wl-summary-filter strong { display:inline-grid; place-items:center; min-width:23px; height:23px; padding:0 6px; border-radius:5px; background:var(--surface-3); font-size:13px; font-variant-numeric:tabular-nums }
+.wl-summary-filter:hover { border-color:var(--stroke-strong); background:var(--surface-2) }
+.wl-summary-filter[aria-pressed=true] { border-color:#b88400; background:#fff6d6; box-shadow:inset 0 0 0 1px #b88400 }
+.wl-summary-filter[aria-pressed=true] strong { background:var(--brand); color:var(--text) }
+.wl-summary-filter:focus-visible { outline:2px solid var(--text); outline-offset:2px }
+.wl-setup-status { display:inline-flex; align-items:center; gap:7px; margin-left:auto; padding:6px 0; color:var(--muted); font-size:12px }
+.wl-summary-filter, .wl-setup-status, .wl-tag { font-size:13px; line-height:1.45 }
+.wl-setup-status strong { color:var(--text-2); font-variant-numeric:tabular-nums }
+.wl-warning-emoji { display:inline-block; flex:none; font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif; font-size:19px; line-height:1; vertical-align:middle }
+.state-panel>.wl-warning-emoji { font-size:30px }
+.wl-chip>.wl-sev-icon { min-width:0; padding:0; background:none }
+.wl-chip[aria-pressed=true]>.wl-sev-icon { background:none }
+
+@container workspace (max-width:760px) {
+  .workspace-views { grid-template-columns:minmax(0,1fr); gap:8px }
+  .workspace-sources-link { justify-self:start; min-height:36px; font-size:12px }
+  .wl-summary-label { flex-basis:100% }
+  .wl-setup-status { margin-left:0; flex-basis:100% }
+}
+@container workspace (max-width:699px) {
+  .wl-summary-filter { min-height:44px }
+  .wl-row-main { padding:16px }
+}
+@container workspace (max-width:1200px) {
+  .wl-rows>.wl-row:last-child, .wl-rows>.wl-row:last-child>.wl-row-main { border-radius:12px }
+}
+
+/* Troubleshooting stays readable without expanding the Case. */
+.wl-other-findings { min-width:0; width:100%; overflow-wrap:anywhere; }
+.wl-findings-toggle { display:inline-block; min-height:32px; max-width:100%; border:0; padding:3px 0; background:transparent; color:#374151; font:inherit; font-size:14px; text-align:left; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.wl-findings-toggle:focus-visible { outline:2px solid #1f2937; outline-offset:2px; }
+.wl-other-findings ul { margin:6px 0; padding-inline-start:18px; line-height:1.55; font-size:14px; color:#374151; }
+.wl-other-findings li+li { margin-top:7px; }
+.wl-payment-amounts { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:2px 12px; font-size:14px; color:#374151; overflow-wrap:anywhere; }
+.wl-stage-age { font-size:13px; line-height:1.5; color:var(--text-2); overflow-wrap:anywhere }
+.wl-action-description { margin:0; color:var(--text); font-size:14px; font-weight:550; line-height:1.55; overflow-wrap:anywhere }
+.wl-action-description.is-missing { color:var(--text-2); font-weight:400 }
+.wl-action-deadline { color:var(--text-2); font-size:13px; line-height:1.5; overflow-wrap:anywhere }
+.workspace-list .wl-follow-up-link { display:inline-flex; flex-direction:row; align-items:center; gap:6px; color:var(--text); font-size:13px; font-weight:600; line-height:1.5; padding:5px 0; overflow-wrap:anywhere; text-underline-offset:3px }
+.wl-follow-up-link .icon { flex:none }
+.wl-follow-up-link:focus-visible { outline:2px solid var(--text); outline-offset:3px; border-radius:3px }
+.wl-payroll-deadline { grid-column:1 / -1; display:grid; gap:3px; min-width:0 }
+.wl-row-main { align-items:start }
+.wl-reason-text, .wl-cell-note, .wl-sub, .wl-stage-chip { font-size:13px; line-height:1.5 }
+.wl-stage-chip { height:auto; padding:2px 8px }
+.wl-cell-main, .wl-owner-text { font-size:14px; line-height:1.5 }
+.wl-cell-note, .wl-sub { color:var(--text-2) }
+@container workspace (max-width:1200px) {
+  .wl-action-description, .wl-action-deadline, .wl-follow-up-link { grid-column:1 / -1 }
+}
+
+/* Waiting by stage (14 Nov, the operations reviewer item 8): where open Cases sit and the longest recorded wait. */
+.wl-stage-waits { display:grid; gap:8px }
+.wl-stage-waits ol { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:0; padding:0; list-style:none }
+.wl-stage-wait { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 8px; width:100%; min-height:44px; padding:10px 12px; border:1px solid var(--stroke); border-radius:8px; background:var(--surface); color:var(--text); font:inherit; font-size:13px; line-height:1.4; text-align:left; cursor:pointer }
+.wl-stage-wait:hover:not(:disabled) { border-color:var(--stroke-strong); background:var(--surface-2) }
+.wl-stage-wait:focus-visible { outline:2px solid var(--text); outline-offset:2px }
+.wl-stage-wait[aria-pressed=true] { border-color:#b88400; background:#fff6d6; box-shadow:inset 0 0 0 1px #b88400 }
+.wl-stage-wait:disabled { cursor:default; color:var(--text-2); background:var(--surface-2) }
+.wl-stage-wait-name { font-weight:600; overflow-wrap:anywhere }
+.wl-stage-wait strong { font-size:16px; font-variant-numeric:tabular-nums }
+.wl-stage-wait-bar { grid-column:1 / -1; height:4px; border-radius:2px; background:var(--surface-3); overflow:hidden }
+.wl-stage-wait-bar > span { display:block; height:100%; border-radius:2px; background:#8a7f5c }
+.wl-stage-wait-age { grid-column:1 / -1; color:var(--text-2); font-variant-numeric:tabular-nums }
+@media (max-width:699px) {
+  .wl-stage-waits ol { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  /* Phones list only stages that hold open Cases, so the Case list stays near the top. */
+  .wl-stage-waits li:has(> .wl-stage-wait:disabled:not([aria-pressed=true])) { display:none }
+  .wl-stage-wait { padding:8px 10px; gap:2px 8px }
+  .wl-stage-wait-bar { display:none }
+}

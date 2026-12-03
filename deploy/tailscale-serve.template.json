@@ -1,0 +1,9 @@
+{
+  "TCP": {"443": {"HTTPS": true}},
+  "Web": {
+    "REPLACE_WITH_PROJECT_NODE_FQDN:443": {
+      "Handlers": {"/": {"Proxy": "http://web:8080"}}
+    }
+  },
+  "AllowFunnel": {}
+}

@@ -1,0 +1,37 @@
+{
+  "synthetic": true,
+  "purpose": "Fixture design for integrated acceptance, not an executed seed or evidence of feature completion",
+  "amount_basis": "Above EA demonstrator only; client policy unconfirmed",
+  "actors": [
+    {"key": "operations-a", "team": "synthetic-team-a", "capabilities": ["operations"]},
+    {"key": "operations-b", "team": "synthetic-team-a", "capabilities": ["operations"]},
+    {"key": "reviewer-a", "team": "synthetic-team-a", "capabilities": ["operations", "case_supervisor"]},
+    {"key": "reviewer-b", "team": "synthetic-team-a", "capabilities": ["operations", "case_supervisor"]},
+    {"key": "foreign-operations", "team": "synthetic-team-b", "capabilities": ["operations"]},
+    {"key": "admin-only", "team": null, "capabilities": ["account_admin"]},
+    {"key": "inactive-owner", "team": "synthetic-team-a", "capabilities": ["operations"], "active": false}
+  ],
+  "obligations": [
+    {"key": "A", "recipient": "synthetic-recipient-one", "project": "synthetic-alpha", "external_reference": "P3-A", "expected_aud": "1000.00"},
+    {"key": "B", "recipient": "synthetic-recipient-one", "project": "synthetic-beta", "external_reference": "P3-B", "expected_aud": "1200.00"},
+    {"key": "C", "recipient": "synthetic-recipient-two", "project": "synthetic-gamma", "external_reference": "P3-C", "expected_aud": "100.00"}
+  ],
+  "allocation_examples": {
+    "partial": {"source_aud": "3600.00", "A": "1000.00", "B": "1200.00", "remaining": "1400.00"},
+    "race": {"source_aud": "3600.00", "first_draft": "2200.00", "second_draft": "1800.00", "successful_operations": 1},
+    "protected_correction": {"before": {"A": "1000.00", "B": "1200.00", "C": "100.00"}, "after": {"A": "800.00", "B": "1400.00", "C": "100.00"}},
+    "one_cent": {"expected": "1000.00", "actual": "1000.01", "variance": "0.01"}
+  },
+  "lifecycle_recipes": [
+    {"key": "late", "stage": "Payroll Processing", "expected_payment_date": "2026-10-01", "clock": "2026-10-30T00:00:00+11:00", "expected_elapsed_calendar_days": 29},
+    {"key": "missing-due-date", "stage": "Payroll Processing", "expected_payment_date": null, "expected_result": "Visible evidence gap, no guessed due date"},
+    {"key": "archived-overdue", "owner": "inactive-owner", "original_deadline": "2026-10-01", "archive_reason": "Synthetic retained-work scenario", "restore_result": "Original overdue deadline, Needs assignment, no duplicated tasks"},
+    {"key": "archive-during-review", "affected_cases": ["A", "B"], "archive": "B", "expected_result": "No partial approval or implicit Restore; proposal retained"}
+  ],
+  "limitations": [
+    "CSV approved_hours/agreed_rate are calculation inputs, not the expected_aud values in this design catalog",
+    "The normal runtime fixture's ea_rule_admin user is not a financial Supervisor; integrated tests must provision case_supervisor explicitly",
+    "Internal Payment IDs must be obtained from created Cases; never derive them from P3-A/P3-B/P3-C",
+    "No passwords or live environment endpoints are stored here"
+  ]
+}

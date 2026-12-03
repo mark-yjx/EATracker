@@ -1,0 +1,51 @@
+.coordination h2 { margin: 0 0 18px; font-size: 1.2rem; }
+.coordination-summary, .coordination-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; }
+.coordination-summary dt { font-size: .875rem; color: var(--muted, #595959); margin-bottom: 6px; }
+.coordination-summary dd { margin: 0; overflow-wrap: anywhere; }
+.coordination-summary small { display: block; margin-top: 6px; overflow-wrap: anywhere; }
+.coordination-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.coordination .button { max-width: 100%; height: auto; min-height: 34px; white-space: normal; overflow-wrap: anywhere; }
+.coordination label { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; font-size: .95rem; }
+.coordination .field:has(>.field-label) { margin:12px 0; }
+.coordination input, .coordination select, .coordination textarea { width: 100%; min-width: 0; padding: 10px; border: 1px solid #b8bec8; border-radius: 7px; font: inherit; background: white; color: #202633; }
+.coordination textarea { min-height: 80px; resize: vertical; }
+.coordination fieldset { min-width: 0; border: 1px solid #d7dce4; border-radius: 8px; padding: 12px; margin: 14px 0; }
+.coordination summary { cursor: pointer; padding: 12px 0; }
+.coordination li { margin: 12px 0; overflow-wrap: anywhere; }
+.coordination [role=alert] { padding: 12px; background: #fff4e5; border-left: 3px solid #ae5700; }
+
+.attention-cases, .payroll-cycle-list { padding-left: 22px; }
+.attention-cases > li, .payroll-cycle-list > li { padding: 8px 0; border-bottom: 1px solid #d7dce4; }
+.coordination label.check-field { flex-direction: row; align-items: center; }
+.coordination input[type=checkbox] { width: 18px; height: 18px; }
+.payroll-calendar > summary { font-weight: 600; font-size: 1.05rem; }
+.coordination p, .coordination dd { overflow-wrap: anywhere; }
+
+/* Scan attention as concise cards; sourced explanations stay one disclosure away. */
+.attention-cases { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:12px; padding:0; list-style:none; margin:20px 0 0 }
+.attention-cases > .attention-card { margin:0; border:1px solid var(--stroke,#dfe5eb); border-radius:8px; padding:16px; min-width:0; background:var(--surface,#fff) }
+.attention-card-heading { display:flex; justify-content:space-between; gap:12px; align-items:baseline }
+.attention-card-heading>a { font-weight:650; font-size:14px; text-decoration:none }
+.attention-card-heading>a:hover { text-decoration:underline; text-underline-offset:3px }
+.attention-card-heading>span { font-size:12px; flex-shrink:0; color:var(--muted,#5a6876) }
+.attention-card .attention-card-meta { display:flex; flex-wrap:wrap; gap:6px 14px; color:var(--muted,#5a6876); font-size:12px; margin:7px 0 10px }
+.attention-card .attention-card-next { font-size:12px; margin:8px 0 10px }
+.attention-reason-tags { display:flex; flex-wrap:wrap; gap:5px }
+.attention-reason-tags>span { border:1px solid var(--warn-line,#f0dcae); border-radius:4px; padding:2px 6px; background:var(--warn-soft,#fff7e8); color:var(--warn,#8a5d12); font-size:12px }
+.attention-card details { margin-top:8px }.attention-card summary { font-size:12px; color:var(--muted,#5a6876); padding:5px 0 }
+.attention-card details ul { padding-left:16px; font-size:12px }.attention-card details li { margin:7px 0; line-height:1.6 }
+
+.coordination input[type=datetime-local] { max-width:100%; min-height:44px; }
+.task-deadline { overflow-wrap:anywhere; white-space:normal; }
+.payroll-timeline strong, .cycle-date strong, .management-date { overflow-wrap:anywhere; }
+.coordination .form-field-error { color:#9d3224; font-size:12px; font-weight:500; }
+.coordination [aria-invalid=true] { border-color:#a83c2c; box-shadow:0 0 0 1px #a83c2c20; }
+.form-state-review { padding:16px; margin:16px 0; background:#f6f9f7; border:1px solid #cbdacf; border-radius:8px; }
+.form-state-review h3 { margin:0 0 10px; font-size:15px; }
+.form-state-review p { font-size:13px; }
+.form-review-scroll { overflow:auto; max-width:100%; }
+.form-state-review table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:12px; }
+.form-state-review th,.form-state-review td { text-align:left; vertical-align:top; border-bottom:1px solid #d6e1d9; padding:9px 6px; overflow-wrap:anywhere; }
+.form-state-review thead th { color:#526657; }
+
+.payroll-contact { overflow-wrap: anywhere; }

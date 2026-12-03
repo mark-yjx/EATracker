@@ -1,0 +1,34 @@
+.rich-note-field { min-width: 0; width: 100%; margin: 12px 0; }
+.rich-note-label { display: block; font-weight: 650; margin-bottom: 7px; }
+.rich-note-editor { border: 1px solid var(--border, #cbd5e1); border-radius: 10px; background: #fff; overflow: hidden; }
+.rich-note-editor:focus-within { outline: 2px solid #665700; outline-offset: 2px; }
+.rich-note-toolbar { display: flex; flex-wrap: wrap; gap: 3px; padding: 5px; border-bottom: 1px solid #dce2e8; background: #f6f8fa; }
+.rich-note-toolbar button { min-height: 34px; padding: 5px 9px; color: #253342; background: transparent; border: 1px solid transparent; border-radius: 5px; cursor: pointer; font: inherit; font-size: .85rem; }
+.rich-note-toolbar button[aria-pressed=true] { background: #ffef88; border-color: #bca23c; }
+.rich-note-toolbar button:hover { background: #e8edf1; }
+.rich-note-toolbar button:disabled { opacity: .5; cursor: default; }
+.rich-note-body { position: relative; }
+.rich-note-placeholder { position: absolute; top: 12px; left: 14px; right: 14px; color: #5d6c7c; line-height: 1.65; pointer-events: none; user-select: none; }
+.rich-note-editor .tiptap { min-height: 132px; max-height: 360px; overflow-y: auto; padding: 12px 14px; outline: none; overflow-wrap: anywhere; line-height: 1.65; }
+.rich-note-editor .tiptap p, .note-content p { margin: 0 0 .65em; }
+.rich-note-editor .tiptap > :last-child, .note-content > :last-child { margin-bottom: 0; }
+.rich-note-editor .tiptap ul, .rich-note-editor .tiptap ol, .note-content ul, .note-content ol { padding-left: 24px; margin: .5em 0; }
+.rich-note-editor .tiptap blockquote, .note-content blockquote { border-left: 3px solid #a9b6c2; margin: .6em 0; padding: 2px 12px; color: #506070; }
+.rich-note-editor a, .note-content a { color: #185580; text-decoration: underline; }
+.rich-note-hint { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; color: #5c6b7a; font-size: .78rem; }
+.rich-note-hint > :last-child { white-space: nowrap; }
+.rich-note-link { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; padding: 10px; background: #fffbed; }
+.rich-note-link label { flex: 1 1 200px; min-width: 0; }
+.rich-note-link input { width: 100%; min-width: 0; }
+.note-content { overflow-wrap: anywhere; min-width: 0; }
+.note-plain { white-space: pre-wrap; }
+.resolution-context { border-left: 3px solid #e2b713; background: #fffbed; padding: 12px 14px; margin: 12px 0; border-radius: 0 8px 8px 0; }
+.resolution-context p { margin: 4px 0; }
+.resolution-evidence { display: block; margin: 12px 0; }
+.resolution-evidence input { width: 100%; min-width: 0; margin-top: 6px; }
+.resolution-evidence small { display: block; color: #5c6b7a; margin-top: 6px; }
+.resolution-review { background: #f7f9fb; border: 1px solid #dbe2e8; border-radius: 10px; padding: 16px; margin-top: 12px; min-width: 0; }
+.resolution-review h4 { margin: 0 0 8px; }
+.resolution-review .inline-actions { flex-wrap: wrap; }
+@media (max-width: 480px) { .rich-note-toolbar button { min-height: 40px; } .rich-note-hint { flex-wrap: wrap; gap: 4px; } .resolution-review { padding: 12px; } }
+@media (prefers-reduced-motion: no-preference) { .resolution-review, .rich-note-field { animation: resolution-enter 160ms ease-out; } @keyframes resolution-enter { from { opacity: .5; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } } }

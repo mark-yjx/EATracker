@@ -1,0 +1,22 @@
+# Local development overlay only. Start the standalone Moto fixture first:
+#   (cd dev/checkpoint-mock && docker compose up --detach --wait)
+# Then run from the repository root:
+#   docker compose -f deploy/compose.dev.yaml -f deploy/compose.checkpoint.yaml up --build
+services:
+  api:
+    environment:
+      DONUT_CHECKPOINT_STORAGE_MODE: moto
+      DONUT_CHECKPOINT_ENDPOINT_URL: http://checkpoint-mock:5517
+      DONUT_CHECKPOINT_BUCKET: donut-ea-checkpoints-local
+      DONUT_CHECKPOINT_REGION: ap-southeast-2
+      DONUT_CHECKPOINT_ACCESS_KEY_ID: mock-only
+      DONUT_CHECKPOINT_SECRET_ACCESS_KEY: mock-only
+      DONUT_CHECKPOINT_SESSION_TOKEN: mock-only
+    networks:
+      - default
+      - checkpoint-dev
+
+networks:
+  checkpoint-dev:
+    external: true
+    name: donut-ea-checkpoint-mock_default

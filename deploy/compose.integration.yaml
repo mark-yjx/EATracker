@@ -1,0 +1,30 @@
+# Overlay for compose.dev.yaml. Use scripts/runtime.sh to select the isolated project.
+services:
+  api:
+    environment:
+      DONUT_ALLOWED_ORIGINS: '["http://127.0.0.1:${DONUT_WEB_PORT:-5173}","http://localhost:${DONUT_WEB_PORT:-5173}","http://127.0.0.1:${DONUT_API_PORT:-8000}","http://localhost:${DONUT_API_PORT:-8000}"]'
+  frontend:
+    image: node:22-slim
+    working_dir: /workspace/frontend
+    environment:
+      DONUT_API_URL: http://api:8000
+      VITE_DESIGN_REVIEW: "0"
+    command:
+      - sh
+      - -c
+      - >-
+        npm install --global pnpm@10.34.3 &&
+        pnpm install --frozen-lockfile --store-dir /pnpm/store &&
+        pnpm dev --host 0.0.0.0 --port 5173 --strictPort
+    ports:
+      - "127.0.0.1:${DONUT_WEB_PORT:-5173}:5173"
+    volumes:
+      - ../frontend:/workspace/frontend
+      - donut-frontend-dependencies:/workspace/frontend/node_modules
+      - donut-pnpm-store:/pnpm/store
+    depends_on:
+      api:
+        condition: service_started
+volumes:
+  donut-frontend-dependencies:
+  donut-pnpm-store:

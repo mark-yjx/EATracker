@@ -1,0 +1,191 @@
+name: EATracker CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@10.34.3
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test:ci
+      - run: pnpm build
+        env:
+          VITE_DESIGN_REVIEW: '0'
+      - run: pnpm build --outDir dist-review
+        env:
+          VITE_DESIGN_REVIEW: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontend-reports
+          retention-days: 7
+          path: |
+            frontend/dist/
+            frontend/dist-review/
+            frontend/test-results.xml
+            frontend/coverage/
+
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: donut_ci
+          POSTGRES_USER: donut_ci
+          POSTGRES_PASSWORD: ephemeral-ci-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U donut_ci -d donut_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DONUT_ENVIRONMENT: test
+      DONUT_DATABASE_URL: postgresql+psycopg://donut_ci:ephemeral-ci-only@127.0.0.1:5432/donut_ci
+      TEST_DATABASE_URL: postgresql+psycopg://donut_ci:ephemeral-ci-only@127.0.0.1:5432/donut_ci
+      CI_COMMIT_SHA: ${{ github.sha }}
+      CHECKPOINT_TEST_ENDPOINT: http://127.0.0.1:5517
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv==0.12.17
+      - name: Start disposable checkpoint mock
+        run: |
+          python -m venv /tmp/eatracker-mock
+          /tmp/eatracker-mock/bin/pip install --require-hashes -r dev/checkpoint-mock/requirements.txt
+          /tmp/eatracker-mock/bin/python dev/checkpoint-mock/serve.py --port 5517 > /tmp/eatracker-mock.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if /tmp/eatracker-mock/bin/python -c 'import boto3; boto3.client("s3", endpoint_url="http://127.0.0.1:5517", region_name="ap-southeast-2", aws_access_key_id="mock-only", aws_secret_access_key="mock-only", aws_session_token="mock-only").head_bucket(Bucket="donut-ea-checkpoints-local")'; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/eatracker-mock.log
+          exit 1
+      - name: Backend checks
+        working-directory: backend
+        run: |
+          uv sync --locked
+          uv run ruff format --check .
+          uv run ruff check .
+          uv run pyright
+          uv run alembic upgrade head
+          uv run alembic check
+          uv run python -m scripts.ci_tests run --index "${{ matrix.shard }}" --total 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-shard-${{ matrix.shard }}
+          include-hidden-files: true
+          retention-days: 7
+          path: |
+            backend/test-results/backend-shard-${{ matrix.shard }}/
+
+  backend-coverage:
+    needs: backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CI_COMMIT_SHA: ${{ github.sha }}
+      DONUT_ENVIRONMENT: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv==0.12.17
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: backend-shard-*
+          path: backend/test-results
+      - name: Verify complete test partition and combine coverage
+        working-directory: backend
+        run: |
+          uv sync --locked
+          uv run python -m scripts.ci_tests verify --total 6
+          uv run coverage combine test-results/backend-shard-*/.coverage
+          uv run coverage report
+          uv run coverage xml -o coverage.xml
+          uv run python -m app.export_openapi > openapi.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backend-reports
+          retention-days: 7
+          path: |
+            backend/coverage.xml
+            backend/openapi.json
+
+  delivery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install PyYAML==6.0.3
+      - run: python -m unittest discover -s deploy/tests -v
+      - run: python -m compileall -q deploy
+      - name: Checkpoint smoke
+        working-directory: dev/checkpoint-mock
+        run: |
+          python -m pip install --require-hashes -r requirements.txt
+          python ci_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checkpoint-evidence
+          retention-days: 7
+          path: dev/checkpoint-mock/evidence/
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [frontend, backend-coverage, delivery]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install PyYAML==6.0.3
+      - name: Build and validate immutable release
+        env:
+          RELEASE_SHA: ${{ github.sha }}
+          RELEASE_DIR: ${{ runner.temp }}/release
+        run: |
+          python deploy/cd.py build --release "$RELEASE_DIR" --revision "$RELEASE_SHA"
+          python deploy/cd.py validate --release "$RELEASE_DIR" --revision "$RELEASE_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ github.sha }}
+          retention-days: 7
+          path: ${{ runner.temp }}/release/

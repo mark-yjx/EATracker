@@ -1,0 +1,114 @@
+.reconciliation-panel {
+  container-type:inline-size;
+  padding:24px;
+  min-width:0;
+  color:var(--ink-2)
+}
+.reconciliation-panel :is(h2,h3,h4,p,dl,dd) { margin:0 }
+.reconciliation-header,.reconciliation-subhead,.reconciliation-source-head,.reconciliation-finding-title {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px 16px
+}
+.reconciliation-eyebrow { font-size:12px; color:var(--muted); margin-bottom:5px!important }
+.reconciliation-header h2 { font-size:21px; line-height:1.3 }
+.reconciliation-panel .button { height:auto; min-height:34px; white-space:normal; text-align:left }
+.reconciliation-notice,.reconciliation-empty { display:flex; align-items:flex-start; gap:12px; margin-top:20px; padding:15px 16px; border:1px solid var(--stroke); border-radius:8px; background:var(--surface-2,#f8fafb) }
+.reconciliation-notice>.icon,.reconciliation-empty>.icon { margin-top:2px }
+.reconciliation-notice h3,.reconciliation-empty h3 { font-size:14px; line-height:1.5 }
+.reconciliation-notice p,.reconciliation-empty p { margin-top:3px; color:var(--text-2); font-size:13px }
+.reconciliation-notice.is-ok { background:var(--green-soft); border-color:var(--green-stroke) }
+.reconciliation-notice.is-ok>.icon { color:var(--green) }
+.reconciliation-notice.is-attention { background:var(--amber-soft); border-color:var(--amber-stroke) }
+.reconciliation-notice.is-attention>.icon { color:var(--amber-text) }
+.reconciliation-amounts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin-top:20px!important; border:1px solid var(--stroke); border-radius:10px; overflow:hidden }
+.reconciliation-amounts>div { padding:20px; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:7px }
+.reconciliation-amounts>div+div { border-left:1px solid var(--stroke) }
+.reconciliation-amounts dt { font-size:13px; font-weight:600; color:var(--text-2) }
+.reconciliation-amounts dd { font-size:clamp(20px,2.4cqi,28px); font-weight:700; line-height:1.35; font-variant-numeric:tabular-nums; letter-spacing:-.02em }
+.reconciliation-amounts p { font-size:13px; color:var(--text-2) }
+.reconciliation-amounts small { font-size:12px; color:var(--muted); line-height:1.5 }
+.reconciliation-variance { background:var(--surface-2,#f8fafb) }
+.reconciliation-variance.is-ok dd { color:var(--green) }
+.reconciliation-variance.is-attention dd { color:var(--amber-text) }
+.reconciliation-context { display:grid; grid-template-columns:minmax(0,1fr) minmax(210px,.75fr); gap:18px 28px; padding:20px 0; border-bottom:1px solid var(--stroke) }
+.reconciliation-context p { margin-top:8px; font-size:13px }
+.reconciliation-tag { display:inline-flex; flex-shrink:0; align-items:center; gap:5px; border:1px solid var(--stroke); border-radius:5px; padding:3px 7px; font-size:12px; font-weight:600; line-height:1.4; max-width:100% }
+.reconciliation-tag.is-ok { color:var(--green); background:var(--green-soft); border-color:var(--green-stroke) }
+.reconciliation-tag.is-attention { color:var(--amber-text); background:var(--amber-soft); border-color:var(--amber-stroke) }
+.reconciliation-tag.is-pending { color:var(--text-2); background:var(--surface-2,#f8fafb) }
+.reconciliation-panel :is(p,dd,strong,small,summary,h4) { overflow-wrap:anywhere }
+.reconciliation-panel dt { color:var(--muted); font-size:12px }
+.reconciliation-context dl { display:grid; align-content:start; gap:10px }
+.reconciliation-context dd { font-size:13px; margin-top:2px }
+.reconciliation-subhead { margin:20px 0 10px }
+.reconciliation-subhead h3 { font-size:15px }
+.reconciliation-subhead>span { color:var(--muted); font-size:12px }
+.reconciliation-panel ul { list-style:none; margin:0; padding:0 }
+.reconciliation-findings li { display:flex; gap:12px; padding:14px 0 }
+.reconciliation-findings li+li { border-top:1px solid var(--stroke-soft) }
+.reconciliation-findings li>.icon { color:var(--amber-text); margin-top:2px }
+.reconciliation-findings li>div { flex:1; min-width:0 }
+.reconciliation-findings h4 { font-size:14px; font-weight:600 }
+.reconciliation-findings p { margin-top:6px; font-size:13px }
+.reconciliation-evidence { color:var(--muted); font-size:12px!important }
+.reconciliation-muted { color:var(--muted); font-size:13px; padding:8px 0 }
+.reconciliation-sources,.reconciliation-basis { border-top:1px solid var(--stroke); margin-top:16px; padding-top:16px }
+.reconciliation-panel summary { cursor:pointer; font-weight:600; font-size:14px; padding:4px 0; line-height:1.5 }
+.reconciliation-panel summary:focus-visible { outline:2px solid var(--ink); outline-offset:4px; border-radius:2px }
+.reconciliation-panel summary span { color:var(--muted); font-weight:400 }
+.reconciliation-sources>p { font-size:13px; margin-top:12px }
+.reconciliation-sources li { padding:16px; border:1px solid var(--stroke); border-radius:8px; margin-top:12px }
+.reconciliation-source-head strong { font-size:13px; font-family:var(--font-mono,monospace) }
+.reconciliation-sources dl,.reconciliation-basis dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 24px; margin-top:14px }
+.reconciliation-sources dd,.reconciliation-basis dd { font-size:13px; margin-top:3px }
+.reconciliation-sources li>p { margin-top:12px; font-size:13px }
+@container (max-width:660px) {
+  .reconciliation-amounts { grid-template-columns:1fr }
+  .reconciliation-amounts>div { padding:16px }
+  .reconciliation-amounts>div+div { border-left:0; border-top:1px solid var(--stroke) }
+  .reconciliation-amounts dd { font-size:26px }
+  .reconciliation-context { grid-template-columns:1fr }
+}
+@container (max-width:380px) {
+  .reconciliation-sources dl,.reconciliation-basis dl { grid-template-columns:1fr }
+  .reconciliation-header h2 { font-size:18px }
+  .reconciliation-notice,.reconciliation-empty { padding:12px }
+}
+@media (max-width:600px) { .reconciliation-panel { padding:16px } }
+.reconciliation-review { min-height:100vh; font-family:var(--font-ui) }
+.reconciliation-review-header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding:18px 32px; border-bottom:3px solid var(--brand); background:var(--ink); color:#fff; font-size:13px }
+.reconciliation-review-brand { font-weight:700; font-size:16px }
+.reconciliation-review-body { max-width:1200px; margin:0 auto; padding:32px }
+.reconciliation-review-intro { max-width:750px; margin-bottom:24px }
+.reconciliation-review-intro h1 { font-size:30px; line-height:1.25; margin:6px 0 12px }
+.reconciliation-review-intro>p:last-child { font-size:14px; line-height:1.6 }
+.reconciliation-review-controls { display:flex; flex-wrap:wrap; align-items:flex-end; gap:16px; padding:16px; margin-bottom:24px; border:1px dashed var(--stroke-strong); border-radius:8px; background:var(--surface-2) }
+.reconciliation-review-controls label { display:grid; gap:6px; font-size:12px; font-weight:600; max-width:100% }
+.reconciliation-review-controls select { width:240px; max-width:100% }
+.reconciliation-review-controls p { flex:1 1 240px; font-size:12px; margin:0; max-width:330px }
+.reconciliation-review-panel { min-width:0 }
+.reconciliation-investigation { margin-top:20px }
+.reconciliation-investigation-intro { margin-top:12px!important; max-width:80ch; font-size:13px }
+.reconciliation-investigation fieldset { border:0; padding:0; margin:20px 0 0; min-width:0 }
+.reconciliation-investigation-fields { display:grid; grid-template-columns:1fr; gap:12px; max-width:760px }
+.reconciliation-investigation-fields>select { width:100%; max-width:360px; margin-top:-6px }
+.reconciliation-investigation-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin-top:18px }
+.reconciliation-investigation-actions p { font-size:12px }
+.reconciliation-investigation-history:not(.review-timeline) { list-style:none; padding:0; margin:0 }
+.reconciliation-investigation-history:not(.review-timeline) li { border-top:1px solid var(--stroke); padding:16px 0 }
+.reconciliation-investigation-history:not(.review-timeline) .reconciliation-subhead { margin:0 0 10px }
+.reconciliation-investigation-history:not(.review-timeline) strong { font-size:13px }
+.reconciliation-investigation-history:not(.review-timeline) time { color:var(--muted); font-size:12px }
+.reconciliation-note { white-space:pre-wrap; margin:12px 0!important; font-size:14px }
+.reconciliation-investigation-history:not(.review-timeline) dl { display:grid; gap:10px; font-size:13px }
+.reconciliation-investigation .reconciliation-notice .button { margin-top:10px }
+.reconciliation-review-write { margin:24px 0 0 }
+.reconciliation-review-write>select { width:230px; max-width:100% }
+@media (max-width:600px) {
+  .reconciliation-review-header { padding:16px }
+  .reconciliation-review-body { padding:20px 12px }
+  .reconciliation-review-intro h1 { font-size:24px }
+}

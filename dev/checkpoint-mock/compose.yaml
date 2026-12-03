@@ -1,0 +1,22 @@
+name: donut-ea-checkpoint-mock
+
+services:
+  checkpoint-mock:
+    build: .
+    image: donut-ea-checkpoint-mock:local
+    ports:
+      - "127.0.0.1:${CHECKPOINT_MOCK_HOST_PORT:-5527}:5517"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "from local_s3 import local_client, BUCKET; local_client().head_bucket(Bucket=BUCKET)"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+      start_period: 10s
+    stop_grace_period: 10s

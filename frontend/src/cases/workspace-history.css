@@ -1,0 +1,82 @@
+.workspace-history { display:grid; gap:18px; min-width:0 }
+.history-heading { display:flex; align-items:center; gap:8px; min-width:0 }
+.history-heading-copy { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 14px; min-width:0 }
+.history-heading h2 { margin:0; font-size:20px; font-weight:700 }
+.history-heading-copy>span { color:var(--muted); font-size:13px }
+.history-result-count { flex:none; margin-left:auto; color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums }
+.workspace-history .history-filters { display:grid; grid-template-columns:minmax(200px,1fr) minmax(140px,180px) minmax(140px,180px) auto; gap:12px; align-items:end; max-width:none; padding:16px; border:1px solid var(--stroke); border-radius:10px; background:var(--surface) }
+.workspace-history.is-archived .history-filters { grid-template-columns:minmax(200px,1fr) auto }
+.workspace-history .history-filters .field { display:grid; gap:6px; margin:0; min-width:0; color:var(--text-2); font-size:12px; font-weight:600 }
+.workspace-history .history-filters input { width:100%; min-width:0; min-height:40px; height:40px; padding:8px 10px; font-size:13px; font-weight:400 }
+.workspace-history .history-filters>button { margin:0; min-height:40px }
+.history-search-input { position:relative; display:block; min-width:0 }
+.history-search-input>.icon { position:absolute; top:12px; left:11px; color:var(--muted); pointer-events:none }
+.live-ui .workspace-history .history-filters .history-search-input input[type=search] { padding-left:35px }
+.history-table-wrap { min-width:0; border:1px solid var(--stroke); border-radius:10px; background:var(--surface); overflow:hidden }
+.history-table { width:100%; border-collapse:separate; border-spacing:0; table-layout:fixed; font-size:13px; line-height:1.5 }
+.history-table .history-col-case { width:auto }
+.history-table .history-col-payment { width:190px }
+.history-table .history-col-stage { width:155px }
+.history-table .history-col-owner { width:210px }
+.history-table .history-col-date { width:200px }
+.history-table .history-col-action { width:144px }
+.history-table :is(th,td) { padding:16px; text-align:left; vertical-align:middle; border:0; border-bottom:1px solid var(--stroke-soft); overflow-wrap:anywhere }
+.history-table thead th { padding-block:12px; background:var(--surface-2); color:var(--text-2); font-size:12px; font-weight:650; border-bottom-color:var(--stroke) }
+.history-table tbody th { font-weight:500 }
+.history-table tbody tr:last-child>* { border-bottom:0 }
+.history-table tbody tr:hover { background:var(--surface-2) }
+.history-case-title { display:block; color:var(--text); font-size:14px; font-weight:650; line-height:1.5; text-decoration:none }
+.history-case-title:hover { text-decoration:underline; text-underline-offset:3px }
+.history-case-number { display:block; margin-top:5px; color:var(--muted); font-size:12px; font-weight:500; font-variant-numeric:tabular-nums }
+.history-payment-id { color:var(--text-2); font-size:12px; font-variant-numeric:tabular-nums }
+.history-stage { display:inline-flex; align-items:center; min-height:26px; padding:3px 8px; border-radius:5px; background:var(--surface-3); color:var(--text-2); font-size:12px; font-weight:600 }
+.history-stage.is-reconciled { background:#e7f4ec; color:#246243 }
+.history-stage.is-paid { background:#eaf1fc; color:#315a87 }
+.history-date { color:var(--text-2); font-size:12px; font-variant-numeric:tabular-nums }
+.history-missing { color:var(--muted); font-size:12px }
+.live-ui .history-action .button { display:inline-flex; gap:6px; min-height:36px; padding:6px 9px; font-size:12px; font-weight:600; text-decoration:none; white-space:nowrap }
+.history-action .icon { flex:none }
+.history-warning { display:flex; gap:5px; align-items:flex-start; margin-top:7px; color:var(--warn); font-size:12px; font-weight:500 }
+.history-warning .wl-warning-emoji { margin-top:1px; font-size:16px }
+.history-empty { display:grid; justify-items:center; gap:8px; padding:40px 16px; border:1px dashed var(--stroke-input); border-radius:10px; color:var(--muted); text-align:center }
+.history-empty h3 { margin:0; color:var(--text); font-size:16px }
+.history-empty p { margin:0; font-size:13px }
+.workspace-history .phase2-actions { justify-content:flex-end; margin:0 }
+.workspace-history.is-archived .history-col-payment { width:135px }
+.workspace-history.is-archived .history-col-stage { width:125px }
+.workspace-history.is-archived .history-col-owner { width:140px }
+.workspace-history.is-archived .history-col-date { width:155px }
+.workspace-history.is-archived .history-col-actor { width:140px }
+.workspace-history.is-archived .history-col-reason { width:17% }
+.workspace-history.is-archived .history-col-action { width:144px }
+
+/* At narrow widths every field keeps its own label instead of losing the column context. */
+@container workspace (max-width:1200px) {
+  .history-table-wrap { border:0; border-radius:0; background:none; overflow:visible }
+  .history-table, .history-table tbody { display:block; width:100% }
+  .history-table colgroup { display:none }
+  .history-table thead { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap }
+  .history-table tbody { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+  .history-table tbody tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start; gap:16px; min-width:0; padding:18px; border:1px solid var(--stroke); border-radius:10px; background:var(--surface) }
+  .history-table :is(th,td) { display:block; min-width:0; padding:0; border:0; font-size:13px }
+  .history-table :is(th,td)::before { content:attr(data-label); display:block; margin-bottom:5px; color:var(--muted); font-size:12px; font-weight:600 }
+  .history-table :is(.history-case,.history-reason,.history-action) { grid-column:1 / -1 }
+  .history-table .history-case { padding-bottom:12px; border-bottom:1px solid var(--stroke-soft) }
+  .history-case-title { font-size:14px }
+  .history-table .history-action { padding-top:12px; border-top:1px solid var(--stroke-soft) }
+  .history-table .history-action::before { display:none }
+  .live-ui .history-action .button { min-height:40px; padding-inline:12px }
+}
+@container workspace (max-width:760px) {
+  .history-heading { flex-wrap:wrap }
+  .history-heading-copy { display:grid; gap:4px }
+  .history-heading h2 { font-size:18px }
+  .workspace-history .history-filters { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:14px }
+  .workspace-history .history-filters .history-search, .workspace-history .history-filters>button { grid-column:1 / -1 }
+  .workspace-history.is-archived .history-filters { grid-template-columns:minmax(0,1fr) }
+  .workspace-history .history-filters input, .workspace-history .history-filters>button { min-height:44px; height:44px }
+  .history-search-input>.icon { top:14px }
+  .history-table tbody { grid-template-columns:minmax(0,1fr) }
+  .history-table tbody tr { padding:16px }
+  .live-ui .history-action .button { min-height:44px }
+}

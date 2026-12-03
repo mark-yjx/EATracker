@@ -1,0 +1,2 @@
+/* Keep the refresh glyph square and centred when its parent rotates. */
+.icon-refresh { display:block; flex:none; overflow:visible; transform-box:view-box; transform-origin:center; }

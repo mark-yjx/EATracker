@@ -1,0 +1,23 @@
+.insight-breakdown-list { --breakdown-accent:#b68b25; --breakdown-tint:#fffbeb; list-style:none; display:grid; gap:5px; padding:0; margin:15px -9px 0; }
+.insight-breakdown-list.is-age { --breakdown-accent:#55758c; --breakdown-tint:#f0f5f9; }
+.insight-breakdown-list.is-stage { --breakdown-accent:#647d71; --breakdown-tint:#f2f7f4; gap:2px; margin-top:0; }
+.insight-breakdown-row { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:10px 12px; padding:12px 9px 13px; border:1px solid transparent; border-radius:7px; text-decoration:none!important; color:#263441; background:transparent; transition:background-color 160ms ease,border-color 160ms ease; }
+.breakdown-row-label { min-width:0; font-size:14px; font-weight:500; line-height:1.4; }
+.breakdown-row-numbers { display:flex; align-items:center; gap:12px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.breakdown-row-numbers strong { min-width:2ch; text-align:right; color:#17232e; font-size:15px; }
+.breakdown-row-share { font-size:12px; color:#526474; opacity:0; transition:opacity 160ms ease; }
+.breakdown-row-action { position:relative; display:flex; align-items:center; gap:5px; color:#5b6d7c; }
+.breakdown-row-action svg { transition:transform 160ms ease,color 160ms ease; }
+.breakdown-row-track { grid-column:1/-1; display:block; height:4px; border-radius:5px; background:#e9edf1; overflow:hidden; transform-origin:left center; transition:transform 160ms ease; }
+.breakdown-row-track i { display:block; height:100%; border-radius:inherit; background:var(--breakdown-accent); transition:background-color 160ms ease; }
+.insight-breakdown-row:hover,.insight-breakdown-row:focus-visible { background:var(--breakdown-tint); border-color:#dce3e8; }
+.insight-breakdown-row:focus-visible { outline:2px solid #826b00; outline-offset:2px; }
+.insight-breakdown-row:hover .breakdown-row-share,.insight-breakdown-row:focus-visible .breakdown-row-share { opacity:1; }
+.insight-breakdown-row:hover .breakdown-row-track,.insight-breakdown-row:focus-visible .breakdown-row-track { transform:scaleY(1.5); }
+.insight-breakdown-row:hover .breakdown-row-action svg,.insight-breakdown-row:focus-visible .breakdown-row-action svg { color:#1c3544; transform:translateX(2px); }
+.insight-breakdown-row:active { background:#f7efc8; }
+.is-stage .insight-breakdown-row { padding-block:9px; gap:7px 12px; }
+.is-stage .breakdown-row-track { height:2px; }
+@media (hover:none), (pointer:coarse) { .breakdown-row-share { opacity:1; } .breakdown-row-action svg { color:#263d4d; } }
+@media (max-width:400px) { .insight-breakdown-row { column-gap:8px; } .breakdown-row-label { font-size:13px; } .breakdown-row-numbers { gap:6px; } .breakdown-row-share { font-size:12px; opacity:1; } }
+@media (prefers-reduced-motion:reduce) { .insight-breakdown-row,.insight-breakdown-row * { transition:none!important; animation:none!important; } }

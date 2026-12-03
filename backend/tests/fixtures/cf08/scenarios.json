@@ -1,0 +1,55 @@
+{
+  "synthetic": true,
+  "comparison": [
+    {
+      "id": "normal",
+      "input": {
+        "amount": "2000.00"
+      },
+      "variance": "0.00"
+    },
+    {
+      "id": "one-cent-mismatch",
+      "input": {
+        "amount": "2000.01"
+      },
+      "variance": "0.01"
+    },
+    {
+      "id": "unknown-amount",
+      "input": {
+        "amount": null
+      },
+      "variance": null
+    },
+    {
+      "id": "partially-covered",
+      "input": {
+        "coverage": "partial"
+      },
+      "variance": null
+    },
+    {
+      "id": "incompatible-currency",
+      "input": {
+        "currency": "USD"
+      },
+      "variance": null
+    },
+    {
+      "id": "incompatible-basis",
+      "input": {
+        "basis": "total_pay"
+      },
+      "variance": null
+    }
+  ],
+  "reused_scenarios": {
+    "missing": "test_actual_payment_imports_api.py::test_complete_empty_above_ea_source_proves_zero_actual and test_null_amount_and_unknown_coverage_are_not_coerced_to_zero",
+    "ps-code-missing": "Explicit integration gate CF-01 AC2/3 and CF-04 AC2; requires configured-stage assessment and contextual UI from owners, not yet available",
+    "delayed": "test_late_payment_follow_up.py: synthetic sourced due dates and Sydney calendar policy",
+    "unlinked": "test_cf_acceptance_delivery.py::test_cf03_unrelated_source_cannot_supply_routine_attribution; CF-02 UI non-preselection remains a real-browser gate",
+    "stale": "test_payment_workflow_api.py: whole-group preview invalidation",
+    "shared-source": "test_payment_workflow_api.py: cross-delivery installments and group invalidation"
+  }
+}

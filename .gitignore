@@ -1,0 +1,68 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+test-results.xml
+playwright-report/
+test-results/
+
+# Frontend and build output
+node_modules/
+dist/
+build/
+coverage/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.key
+*.pem
+/.secrets/
+/.local/
+demo-access.json
+
+# Local coding-assistant instructions and configuration
+AGENTS.md
+agents.md
+AGENTS.override.md
+agents.override.md
+CLAUDE.md
+claude.md
+CLAUDE.local.md
+claude.local.md
+.codex/
+.claude/
+.agents/
+.cursor/
+.cursorrules
+.windsurf/
+.windsurfrules
+.aider.conf.yml
+.aiderignore
+.aider.chat.history.md
+.aider.input.history
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Runtime files
+*.log
+*.pid
+*.sqlite
+*.sqlite3

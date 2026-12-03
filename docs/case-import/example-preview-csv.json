@@ -1,0 +1,434 @@
+{
+  "id": "00000001-0000-4000-8000-000000000000",
+  "status": "previewed",
+  "file_name": "example-cases.csv",
+  "file_format": "csv",
+  "file_sha256": "85d64d7481f07d2cd5f981e3c23703b5777a845d23d720df972cf8be3ee08c8b",
+  "preview_version": 1,
+  "canonical_version": 2,
+  "row_count": 6,
+  "counts": {
+    "ready": 2,
+    "choice_required": 2,
+    "duplicate": 1,
+    "conflict": 0,
+    "invalid": 1
+  },
+  "conflict_groups": [
+    {
+      "group_id": "00000002-0000-4000-8000-000000000000",
+      "payment_reference": "PAY-2026-0103",
+      "row_ids": [
+        "00000003-0000-4000-8000-000000000000",
+        "00000004-0000-4000-8000-000000000000"
+      ],
+      "row_numbers": [
+        5,
+        6
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "row_id": "00000005-0000-4000-8000-000000000000",
+      "row_number": 2,
+      "location": "Row 2",
+      "cell_refs": {},
+      "payment_reference": "PAY-2026-0101",
+      "status": "ready",
+      "selectable": true,
+      "selected_by_default": true,
+      "conflict_group_id": null,
+      "original": {
+        "payment_reference": "PAY-2026-0101",
+        "subject": "Marking - term 3",
+        "description": "Assessment marking for the short course",
+        "business_reference": "SOW-2026-014",
+        "approved_hours": "20",
+        "agreed_rate": "300",
+        "work_start_date": "01/10/2026",
+        "work_end_date": "31/10/2026",
+        "expected_pay_cycle": "Fortnightly",
+        "ps_code": "PS-1001",
+        "chartfield": "CF-SYN-01"
+      },
+      "original_kinds": {
+        "payment_reference": "text",
+        "subject": "text",
+        "description": "text",
+        "business_reference": "text",
+        "approved_hours": "text",
+        "agreed_rate": "text",
+        "work_start_date": "text",
+        "work_end_date": "text",
+        "expected_pay_cycle": "text",
+        "ps_code": "text",
+        "chartfield": "text"
+      },
+      "values": {
+        "payment_reference": "PAY-2026-0101",
+        "subject": "Marking - term 3",
+        "description": "Assessment marking for the short course",
+        "business_reference": "SOW-2026-014",
+        "approved_hours": "20.00",
+        "agreed_rate": "300.00",
+        "work_start_date": "2026-10-01",
+        "work_end_date": "2026-10-31",
+        "expected_pay_cycle": "Fortnightly",
+        "ps_code": "PS-1001",
+        "chartfield": "CF-SYN-01"
+      },
+      "normalizations": [
+        {
+          "field": "approved_hours",
+          "reason": "Written with two decimal places."
+        },
+        {
+          "field": "agreed_rate",
+          "reason": "Written with two decimal places."
+        }
+      ],
+      "errors": {},
+      "matches": null,
+      "possible_duplicate": null,
+      "identity_note": null,
+      "case_id": null
+    },
+    {
+      "row_id": "00000006-0000-4000-8000-000000000000",
+      "row_number": 3,
+      "location": "Row 3",
+      "cell_refs": {},
+      "payment_reference": "pay-2026-0102",
+      "status": "ready",
+      "selectable": true,
+      "selected_by_default": true,
+      "conflict_group_id": null,
+      "original": {
+        "payment_reference": " pay-2026-0102 ",
+        "subject": "Workshop delivery - day 1",
+        "description": "Delivery of workshop day 1",
+        "business_reference": "SOW-2026-014",
+        "approved_hours": "7.5",
+        "agreed_rate": "450",
+        "work_start_date": "05/10/2026",
+        "work_end_date": "05/10/2026",
+        "expected_pay_cycle": "",
+        "ps_code": "",
+        "chartfield": ""
+      },
+      "original_kinds": {
+        "payment_reference": "text",
+        "subject": "text",
+        "description": "text",
+        "business_reference": "text",
+        "approved_hours": "text",
+        "agreed_rate": "text",
+        "work_start_date": "text",
+        "work_end_date": "text",
+        "expected_pay_cycle": "text",
+        "ps_code": "text",
+        "chartfield": "text"
+      },
+      "values": {
+        "payment_reference": "pay-2026-0102",
+        "subject": "Workshop delivery - day 1",
+        "description": "Delivery of workshop day 1",
+        "business_reference": "SOW-2026-014",
+        "approved_hours": "7.50",
+        "agreed_rate": "450.00",
+        "work_start_date": "2026-10-05",
+        "work_end_date": "2026-10-05",
+        "expected_pay_cycle": null,
+        "ps_code": null,
+        "chartfield": null
+      },
+      "normalizations": [
+        {
+          "field": "payment_reference",
+          "reason": "Removed spaces at the start or end."
+        },
+        {
+          "field": "approved_hours",
+          "reason": "Written with two decimal places."
+        },
+        {
+          "field": "agreed_rate",
+          "reason": "Written with two decimal places."
+        }
+      ],
+      "errors": {},
+      "matches": null,
+      "possible_duplicate": null,
+      "identity_note": null,
+      "case_id": null
+    },
+    {
+      "row_id": "00000007-0000-4000-8000-000000000000",
+      "row_number": 4,
+      "location": "Row 4",
+      "cell_refs": {},
+      "payment_reference": "PAY-2026-0101",
+      "status": "duplicate",
+      "selectable": false,
+      "selected_by_default": false,
+      "conflict_group_id": null,
+      "original": {
+        "payment_reference": "PAY-2026-0101",
+        "subject": "Marking - term 3",
+        "description": "Assessment marking for the short course",
+        "business_reference": "SOW-2026-014",
+        "approved_hours": "20",
+        "agreed_rate": "300",
+        "work_start_date": "01/10/2026",
+        "work_end_date": "31/10/2026",
+        "expected_pay_cycle": "Fortnightly",
+        "ps_code": "PS-1001",
+        "chartfield": "CF-SYN-01"
+      },
+      "original_kinds": {
+        "payment_reference": "text",
+        "subject": "text",
+        "description": "text",
+        "business_reference": "text",
+        "approved_hours": "text",
+        "agreed_rate": "text",
+        "work_start_date": "text",
+        "work_end_date": "text",
+        "expected_pay_cycle": "text",
+        "ps_code": "text",
+        "chartfield": "text"
+      },
+      "values": {
+        "payment_reference": "PAY-2026-0101",
+        "subject": "Marking - term 3",
+        "description": "Assessment marking for the short course",
+        "business_reference": "SOW-2026-014",
+        "approved_hours": "20.00",
+        "agreed_rate": "300.00",
+        "work_start_date": "2026-10-01",
+        "work_end_date": "2026-10-31",
+        "expected_pay_cycle": "Fortnightly",
+        "ps_code": "PS-1001",
+        "chartfield": "CF-SYN-01"
+      },
+      "normalizations": [
+        {
+          "field": "approved_hours",
+          "reason": "Written with two decimal places."
+        },
+        {
+          "field": "agreed_rate",
+          "reason": "Written with two decimal places."
+        }
+      ],
+      "errors": {},
+      "matches": {
+        "row_id": "00000005-0000-4000-8000-000000000000",
+        "row_number": 2,
+        "case_id": null,
+        "payment_id": null
+      },
+      "possible_duplicate": null,
+      "identity_note": null,
+      "case_id": null
+    },
+    {
+      "row_id": "00000003-0000-4000-8000-000000000000",
+      "row_number": 5,
+      "location": "Row 5",
+      "cell_refs": {},
+      "payment_reference": "PAY-2026-0103",
+      "status": "choice_required",
+      "selectable": true,
+      "selected_by_default": false,
+      "conflict_group_id": "00000002-0000-4000-8000-000000000000",
+      "original": {
+        "payment_reference": "PAY-2026-0103",
+        "subject": "Course design",
+        "description": "Design of module 2",
+        "business_reference": "SOW-2026-021",
+        "approved_hours": "10",
+        "agreed_rate": "250",
+        "work_start_date": "",
+        "work_end_date": "",
+        "expected_pay_cycle": "",
+        "ps_code": "",
+        "chartfield": ""
+      },
+      "original_kinds": {
+        "payment_reference": "text",
+        "subject": "text",
+        "description": "text",
+        "business_reference": "text",
+        "approved_hours": "text",
+        "agreed_rate": "text",
+        "work_start_date": "text",
+        "work_end_date": "text",
+        "expected_pay_cycle": "text",
+        "ps_code": "text",
+        "chartfield": "text"
+      },
+      "values": {
+        "payment_reference": "PAY-2026-0103",
+        "subject": "Course design",
+        "description": "Design of module 2",
+        "business_reference": "SOW-2026-021",
+        "approved_hours": "10.00",
+        "agreed_rate": "250.00",
+        "work_start_date": null,
+        "work_end_date": null,
+        "expected_pay_cycle": null,
+        "ps_code": null,
+        "chartfield": null
+      },
+      "normalizations": [
+        {
+          "field": "approved_hours",
+          "reason": "Written with two decimal places."
+        },
+        {
+          "field": "agreed_rate",
+          "reason": "Written with two decimal places."
+        }
+      ],
+      "errors": {},
+      "matches": null,
+      "possible_duplicate": null,
+      "identity_note": null,
+      "case_id": null
+    },
+    {
+      "row_id": "00000004-0000-4000-8000-000000000000",
+      "row_number": 6,
+      "location": "Row 6",
+      "cell_refs": {},
+      "payment_reference": "PAY-2026-0103",
+      "status": "choice_required",
+      "selectable": true,
+      "selected_by_default": false,
+      "conflict_group_id": "00000002-0000-4000-8000-000000000000",
+      "original": {
+        "payment_reference": "PAY-2026-0103",
+        "subject": "Course design",
+        "description": "Design of module 2",
+        "business_reference": "SOW-2026-021",
+        "approved_hours": "12",
+        "agreed_rate": "250",
+        "work_start_date": "",
+        "work_end_date": "",
+        "expected_pay_cycle": "",
+        "ps_code": "",
+        "chartfield": ""
+      },
+      "original_kinds": {
+        "payment_reference": "text",
+        "subject": "text",
+        "description": "text",
+        "business_reference": "text",
+        "approved_hours": "text",
+        "agreed_rate": "text",
+        "work_start_date": "text",
+        "work_end_date": "text",
+        "expected_pay_cycle": "text",
+        "ps_code": "text",
+        "chartfield": "text"
+      },
+      "values": {
+        "payment_reference": "PAY-2026-0103",
+        "subject": "Course design",
+        "description": "Design of module 2",
+        "business_reference": "SOW-2026-021",
+        "approved_hours": "12.00",
+        "agreed_rate": "250.00",
+        "work_start_date": null,
+        "work_end_date": null,
+        "expected_pay_cycle": null,
+        "ps_code": null,
+        "chartfield": null
+      },
+      "normalizations": [
+        {
+          "field": "approved_hours",
+          "reason": "Written with two decimal places."
+        },
+        {
+          "field": "agreed_rate",
+          "reason": "Written with two decimal places."
+        }
+      ],
+      "errors": {},
+      "matches": null,
+      "possible_duplicate": null,
+      "identity_note": null,
+      "case_id": null
+    },
+    {
+      "row_id": "00000008-0000-4000-8000-000000000000",
+      "row_number": 7,
+      "location": "Row 7",
+      "cell_refs": {},
+      "payment_reference": "PAY-2026-0104",
+      "status": "invalid",
+      "selectable": false,
+      "selected_by_default": false,
+      "conflict_group_id": null,
+      "original": {
+        "payment_reference": "PAY-2026-0104",
+        "subject": "",
+        "description": "Guest lecture",
+        "business_reference": "SOW-2026-021",
+        "approved_hours": "-4",
+        "agreed_rate": "abc",
+        "work_start_date": "01/13/2026",
+        "work_end_date": "",
+        "expected_pay_cycle": "",
+        "ps_code": "",
+        "chartfield": ""
+      },
+      "original_kinds": {
+        "payment_reference": "text",
+        "subject": "text",
+        "description": "text",
+        "business_reference": "text",
+        "approved_hours": "text",
+        "agreed_rate": "text",
+        "work_start_date": "text",
+        "work_end_date": "text",
+        "expected_pay_cycle": "text",
+        "ps_code": "text",
+        "chartfield": "text"
+      },
+      "values": {
+        "payment_reference": "PAY-2026-0104",
+        "subject": null,
+        "description": "Guest lecture",
+        "business_reference": "SOW-2026-021",
+        "approved_hours": "-4",
+        "agreed_rate": "abc",
+        "work_start_date": "01/13/2026",
+        "work_end_date": null,
+        "expected_pay_cycle": null,
+        "ps_code": null,
+        "chartfield": null
+      },
+      "normalizations": [],
+      "errors": {
+        "approved_hours": "Enter a value of 0 or more.",
+        "agreed_rate": "Enter a number such as 12 or 12.50.",
+        "work_start_date": "Enter a real calendar date as DD/MM/YYYY (day/month/year).",
+        "subject": "Enter the Title."
+      },
+      "matches": null,
+      "possible_duplicate": null,
+      "identity_note": null,
+      "case_id": null
+    }
+  ],
+  "created_by_user_id": "00000000-0000-4000-8000-000000000001",
+  "created_at": "2026-10-07T00:00:00Z",
+  "expires_at": "2026-10-08T00:00:00Z",
+  "confirmed_by_user_id": null,
+  "confirmed_at": null,
+  "result": null
+}

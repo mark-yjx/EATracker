@@ -1,0 +1,767 @@
+{
+  "specification_commit": "183d5fab0b28dd6d074c082e4c86b1b81ac539ec",
+  "scenarios": [
+    {
+      "id": "A01",
+      "required_result": "Body-only, PDF-only, spreadsheet and mixed-attachment messages reach review with provenance; unsupported scanned content remains a visible manual-review item; no unsupported input is reported as parsed successfully.",
+      "requirements": "R02–R04",
+      "implementation_owner": "01",
+      "contributors": "03, 05",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_intake.py::test_a01_request_preview_does_not_create_payment_or_case",
+        "backend/tests/test_phase3_acceptance_sources.py::test_a01_retained_formats_keep_provenance_and_never_create_business_records"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A01/A02/A03 mixed email retains body PDF spreadsheet and scan provenance under the replaceable recipient",
+        "frontend/e2e/phase3-acceptance-journey.spec.ts::A01/A03 real email extraction retains provenance before explicit request confirmation",
+        "frontend/e2e/phase3-acceptance-journey.spec.ts::A01/A11 actual payment file enters real preview, confirms and reuses renamed evidence",
+        "frontend/e2e/phase3-acceptance.spec.ts::A01/A29 partial: request upload, preview, explicit confirmation and date retention"
+      ],
+      "coverage_notes": [
+        "Run digital PDF extraction in Linux with page provenance; complete real mixed-format browser review."
+      ]
+    },
+    {
+      "id": "A02",
+      "required_result": "Test receiving address is configured and replaceable; its status is visible; there is no dependency on a the organization mailbox.",
+      "requirements": "R03",
+      "implementation_owner": "01",
+      "contributors": "05",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_sources.py::test_a02_replacement_receiver_address_is_visible_and_old_envelope_is_rejected"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A01/A02/A03 mixed email retains body PDF spreadsheet and scan provenance under the replaceable recipient"
+      ],
+      "coverage_notes": [
+        "Verify the replacement receiving-address setup/status on the real UI."
+      ]
+    },
+    {
+      "id": "A03",
+      "required_result": "External Payment Reference maps to a case without being mistaken for the generated Payment ID; an employee/ticket shared by multiple projects yields candidates, not false unique matches.",
+      "requirements": "R05–R06",
+      "implementation_owner": "03",
+      "contributors": "01, 02",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_sources.py::test_a03_external_reference_and_internal_id_are_not_interchangeable"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A01/A02/A03 mixed email retains body PDF spreadsheet and scan provenance under the replaceable recipient",
+        "frontend/e2e/phase3-acceptance-journey.spec.ts::A01/A03 real email extraction retains provenance before explicit request confirmation"
+      ],
+      "coverage_notes": [
+        "Verify recipient/ticket shared across projects and source conflicts in the real confirmation UI."
+      ]
+    },
+    {
+      "id": "A04",
+      "required_result": "Amounts agree but project is missing/conflicting: show monetary agreement and unresolved identity separately; the case cannot be completed.",
+      "requirements": "R06–R08, R21, R32",
+      "implementation_owner": "02",
+      "contributors": "04, 05",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_gates.py::test_a04_equal_money_with_missing_source_project_cannot_be_financially_complete"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A04/A12/A19/A28/A30 identity mismatch blocks equal money, approved retained source correction revalidates without overwriting originals"
+      ],
+      "coverage_notes": [
+        "Keep equal money and unresolved project identity separate in real UI; block completion."
+      ]
+    },
+    {
+      "id": "A05",
+      "required_result": "Above EA expected versus total-pay actual, foreign currency, partial coverage, unknown amounts or stale calculation produce explicit non-comparability, not a fabricated zero or authoritative variance.",
+      "requirements": "R07–R08",
+      "implementation_owner": "02",
+      "contributors": "03, 04",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_comparison.py::test_a05_noncomparable_inputs_never_become_authoritative_variance",
+        "backend/tests/test_phase3_acceptance_intake.py::test_a05_unknown_amount_is_retained_without_becoming_zero_or_paid"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A05/A19 complete empty coverage shows evidenced zero but stale calculation never becomes a current conclusion",
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A05/A19/A26/A28 different basis stays uncertain and blocks completion without fabricating zero",
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A05/A19/A26/A28 different currency stays uncertain and blocks completion without fabricating zero",
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A05/A19/A26/A28 partial coverage stays uncertain and blocks completion without fabricating zero",
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A05/A19/A26/A28 unknown amount stays uncertain and blocks completion without fabricating zero"
+      ],
+      "coverage_notes": [
+        "Verify stale saved calculation and complete-coverage zero boundaries in the integrated UI."
+      ]
+    },
+    {
+      "id": "A06",
+      "required_result": "A complete comparable payment differing by one cent is flagged; accepted difference preserves amounts and removes only the resolved issue from the actionable queue.",
+      "requirements": "R07, R19, R30, R32",
+      "implementation_owner": "02",
+      "contributors": "04",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_comparison.py::test_a06_a26_one_cent_stays_visible_across_policy_configuration",
+        "backend/tests/test_phase3_acceptance_extended.py::test_a06_accepted_cent_difference_preserves_money_and_unrelated_blocker"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A06/A07/A18/A26/A28 above-expected allocations and one-cent variance require review while unrelated blockers remain"
+      ],
+      "coverage_notes": [
+        "Verify accepted variance leaves actionable queue while unrelated findings remain in real UI."
+      ]
+    },
+    {
+      "id": "A07",
+      "required_result": "A $3,600 source is allocated $1,000/$1,200 to two cases with $1,400 remaining; partial confirmation succeeds. A case expected to receive $1,000 can receive $1,200 and show a $200 overpayment.",
+      "requirements": "R09–R10",
+      "implementation_owner": "02",
+      "contributors": "01, 04",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_allocations.py::test_a07_a10_partial_ledger_and_recovered_operation",
+        "backend/tests/test_phase3_acceptance_workflow.py::test_a07_a10_http_partial_confirmation_recovers_without_duplicate_effect"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A06/A07/A18/A26/A28 above-expected allocations and one-cent variance require review while unrelated blockers remain",
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A07/A16/A17/A20/A21/A23/A24 shared 3600 payment completes A B C independently, pauses archived correction and preserves unchanged C"
+      ],
+      "coverage_notes": [
+        "Verify full 1000/1200/1400 split plus 1200 allocation against 1000 saved expected amount in UI."
+      ]
+    },
+    {
+      "id": "A08",
+      "required_result": "Several instalments fund one case without double counting; one lump sum funds several cases using explicit allocation evidence, not amount-fitting inference.",
+      "requirements": "R09–R10",
+      "implementation_owner": "02",
+      "contributors": "01, 03, 04",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_extended.py::test_a08_instalments_sum_once_and_no_allocation_is_inferred"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A08/A18 instalments remain uncompleted until explicit final payment and sum across deliveries without inferred allocations"
+      ],
+      "coverage_notes": [
+        "Verify instalments and explicit lump-sum attribution through the real allocation UI."
+      ]
+    },
+    {
+      "id": "A09",
+      "required_result": "Two users confirm $2,200 and $1,800 from the same $3,600 balance concurrently. Only valid whole operations succeed; no final balance exceeds the source. The losing user retains a durable, reviewable draft.",
+      "requirements": "R11–R12",
+      "implementation_owner": "01",
+      "contributors": "02, 04",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": false,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_allocations.py::test_a09_shared_source_race_keeps_losing_draft",
+        "backend/tests/test_phase3_acceptance_workflow.py::test_a09_concurrent_http_confirmations_preserve_losing_private_draft"
+      ],
+      "planned_browser_tests": [],
+      "coverage_notes": []
+    },
+    {
+      "id": "A10",
+      "required_result": "Confirmation or approval succeeds but its response is lost. Retrying the same operation returns the existing result and does not create another allocation, state transition or business audit effect.",
+      "requirements": "R12, R34",
+      "implementation_owner": "01",
+      "contributors": "02, 04",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": false,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_allocations.py::test_a07_a10_partial_ledger_and_recovered_operation",
+        "backend/tests/test_phase3_acceptance_intake.py::test_a10_lost_import_response_retry_has_one_business_effect",
+        "backend/tests/test_phase3_acceptance_workflow.py::test_a07_a10_http_partial_confirmation_recovers_without_duplicate_effect",
+        "backend/tests/test_phase3_acceptance_review_groups.py::test_a10_a22_review_outcome_retry_has_one_decision_and_one_audit_effect",
+        "backend/tests/test_phase3_lifecycle_repairs.py::test_explicit_final_payment_retains_actual_day_and_operation_replay",
+        "backend/tests/test_phase3_lifecycle_repairs.py::test_concurrent_allocation_replay_runs_case_effects_once",
+        "backend/tests/test_phase3_lifecycle_repairs.py::test_financial_recovery_waits_for_inflight_receipt"
+      ],
+      "planned_browser_tests": [],
+      "coverage_notes": [
+        "Exercise lost approval response including lifecycle and audit effects against final completion services."
+      ]
+    },
+    {
+      "id": "A11",
+      "required_result": "Same content renamed/re-uploaded, same stable row in reordered material and identical request retry reuse payment evidence. Two real equal-value payments remain distinct. An ambiguous duplicate requires explicit human adjudication.",
+      "requirements": "R14",
+      "implementation_owner": "03",
+      "contributors": "01, 05",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_intake.py::test_a11_reordered_repeat_keeps_equal_value_transactions_distinct",
+        "backend/tests/test_phase3_acceptance_intake.py::test_a11_concurrent_imports_use_independent_postgres_connections",
+        "backend/tests/test_phase3_acceptance_sources.py::test_a11_actual_file_renaming_reordering_and_human_duplicate_decision"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-journey.spec.ts::A01/A11 actual payment file enters real preview, confirms and reuses renamed evidence"
+      ],
+      "coverage_notes": [
+        "Complete the real browser human keep-separate adjudication and legitimate equal-payment path."
+      ]
+    },
+    {
+      "id": "A12",
+      "required_result": "Same source identity with changed amount is a conflict; approved correction replaces the effective source version rather than adding its amount, and only genuine dependent cases are rechecked.",
+      "requirements": "R15, R23",
+      "implementation_owner": "02",
+      "contributors": "01, 03",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_extended.py::test_a12_a13_changed_source_blocks_frozen_proposal_and_preserves_original",
+        "backend/tests/test_phase3_acceptance_intake.py::test_a12_conflicting_source_retains_original_and_creates_no_case",
+        "backend/tests/test_phase3_acceptance_review_groups.py::test_a12_concurrent_source_conflict_never_publishes_a_reduced_effective_balance",
+        "backend/tests/test_phase3_acceptance_source_correction.py::test_a12_a30_approved_source_replaces_projection_not_original_and_revalidates_ledger",
+        "backend/tests/test_phase3_acceptance_source_correction.py::test_a12_source_reject_preserves_conflict_and_underfunded_approval_rolls_back",
+        "backend/tests/test_phase3_acceptance_source_correction.py::test_a12_source_changes_make_fixed_proposal_stale",
+        "backend/tests/test_phase3_acceptance_source_correction.py::test_a12_material_editor_of_rejected_delivery_cannot_approve_original_selection"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A04/A12/A19/A28/A30 identity mismatch blocks equal money, approved retained source correction revalidates without overwriting originals"
+      ],
+      "coverage_notes": [
+        "Implement and verify approved source correction and exact dependent-case invalidation."
+      ]
+    },
+    {
+      "id": "A13",
+      "required_result": "Two active proposals try to edit the same effective allocation: retain the second draft but prevent overlapping submission. A proposal whose source/balance changes cannot be silently edited or partially approved.",
+      "requirements": "R13",
+      "implementation_owner": "01",
+      "contributors": "02, 04",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_extended.py::test_a13_overlap_rejects_second_submission_without_erasing_draft",
+        "backend/tests/test_phase3_acceptance_extended.py::test_a12_a13_changed_source_blocks_frozen_proposal_and_preserves_original",
+        "backend/tests/test_phase3_acceptance_review_groups.py::test_a13_concurrent_overlapping_submissions_keep_loser_draft_and_reserve_no_money",
+        "backend/tests/test_phase3_acceptance_source_correction.py::test_a13_a15_changed_coverage_releases_stale_fixed_proposal_for_linked_revision"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A13/A15 material source change freezes the old proposal and permits an explicit linked revision",
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A13/A15/A22 protected one-cent correction retains fixed history through return, rejection and explicit original restoration"
+      ],
+      "coverage_notes": [
+        "Exercise frozen proposals and Needs update/resubmission through the real UI."
+      ]
+    },
+    {
+      "id": "A14",
+      "required_result": "An authorized teammate can confirm/correct unprotected allocations without being the original creator; cross-team access is denied and Admin-only capability does not authorize business approval.",
+      "requirements": "R16",
+      "implementation_owner": "01",
+      "contributors": "02, 03",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_intake.py::test_a14_source_access_shared_with_teammate_but_not_other_team_or_admin",
+        "backend/tests/test_phase3_acceptance_workflow.py::test_a14_financial_resource_denies_foreign_team_and_admin_only",
+        "backend/tests/test_phase3_lifecycle_repairs.py::test_completion_wrong_team_and_nonbusiness_roles_are_denied"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A14/A15 supervisor material editor cannot approve proxy resubmission and teammate revocation remains independent"
+      ],
+      "coverage_notes": [
+        "Verify teammate correction/revocation and complete browser permission boundaries."
+      ]
+    },
+    {
+      "id": "A15",
+      "required_result": "A previously approved allocation is corrected by one cent: independent Supervisor approval is still required. Having a different person submit does not let the financial editor approve.",
+      "requirements": "R17–R18",
+      "implementation_owner": "02",
+      "contributors": "01, 04",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_extended.py::test_a15_approved_difference_protects_one_cent_and_proxy_submitter_lineage",
+        "backend/tests/test_phase3_acceptance_source_correction.py::test_a13_a15_changed_coverage_releases_stale_fixed_proposal_for_linked_revision"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A13/A15 material source change freezes the old proposal and permits an explicit linked revision",
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A13/A15/A22 protected one-cent correction retains fixed history through return, rejection and explicit original restoration",
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A14/A15 supervisor material editor cannot approve proxy resubmission and teammate revocation remains independent"
+      ],
+      "coverage_notes": [
+        "Verify one-cent protected correction and proxy-editor review denial through the actual UI."
+      ]
+    },
+    {
+      "id": "A16",
+      "required_result": "Approve moving $200 from A to B while C is unchanged: A/B update atomically and receive new current comparisons; C does not reopen if its basis remains valid. New A/B variances are not implicitly accepted.",
+      "requirements": "R19, R23–R24",
+      "implementation_owner": "02",
+      "contributors": "01, 03, 04",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_allocations.py::test_a16_caller_transaction_rollback_leaves_whole_ledger_unchanged",
+        "backend/tests/test_phase3_acceptance_extended.py::test_a16_reassignment_invalidates_a_b_comparisons_but_not_unchanged_c",
+        "backend/tests/test_phase3_acceptance_review_groups.py::test_a16_http_audit_failure_rolls_back_every_line_receipt_and_audit_then_recovers",
+        "backend/tests/test_phase3_acceptance_review_groups.py::test_a16_new_group_differences_need_new_review_but_unchanged_c_keeps_approval",
+        "backend/tests/test_phase3_lifecycle_repairs.py::test_group_correction_and_ledger_roll_back_together_and_preserve_unchanged_case"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A07/A16/A17/A20/A21/A23/A24 shared 3600 payment completes A B C independently, pauses archived correction and preserves unchanged C"
+      ],
+      "coverage_notes": [
+        "Verify completed A/B reopen/recompare atomically while completed unchanged C stays valid."
+      ]
+    },
+    {
+      "id": "A17",
+      "required_result": "An affected case is archived between proposal and approval: Archive succeeds under normal permission, approval does not silently restore or partially commit, and the proposal survives for authorized Restore and revalidation.",
+      "requirements": "R24, R27–R29",
+      "implementation_owner": "03",
+      "contributors": "01, 02, 04, 05",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_workflow.py::test_a17_archive_pauses_whole_group_until_explicit_supervisor_restore"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A07/A16/A17/A20/A21/A23/A24 shared 3600 payment completes A B C independently, pauses archived correction and preserves unchanged C"
+      ],
+      "coverage_notes": [
+        "Repeat Archive-during-review on a genuinely protected correction with lifecycle effects."
+      ]
+    },
+    {
+      "id": "A18",
+      "required_result": "Actual payment completion evidence is absent or only an instalment has occurred: direct/indirect attempts to mark complete cannot set Paid/Reconciled. Confirmed final payment with a variance can be Paid while investigation continues.",
+      "requirements": "R20–R21",
+      "implementation_owner": "03",
+      "contributors": "02, 04",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_gates.py::test_a18_no_evidence_cannot_mark_obligation_paid",
+        "backend/tests/test_phase3_lifecycle_repairs.py::test_plain_patch_and_instalment_evidence_cannot_mark_paid",
+        "backend/tests/test_phase3_lifecycle_repairs.py::test_explicit_final_payment_retains_actual_day_and_operation_replay"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-financial.spec.ts::A18/A19/A20/A28 real file to allocation, comparison, evidenced completion, reopening and independent protected correction",
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A06/A07/A18/A26/A28 above-expected allocations and one-cent variance require review while unrelated blockers remain",
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A08/A18 instalments remain uncompleted until explicit final payment and sum across deliveries without inferred allocations"
+      ],
+      "coverage_notes": [
+        "Reject evidence-free Paid updates; verify final-payment versus instalment completion."
+      ]
+    },
+    {
+      "id": "A19",
+      "required_result": "Complete a current Paid case with all issues and approvals satisfied; record Reconciled explicitly. Missing source/identity/approval or stale basis prevents completion even if displayed amounts agree.",
+      "requirements": "R21",
+      "implementation_owner": "03",
+      "contributors": "02, 04",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_gates.py::test_a19_a20_evidenced_completion_and_reopen_contract_is_delivered",
+        "backend/tests/test_phase3_lifecycle_repairs.py::test_reconciliation_is_explicit_protects_ledger_and_requires_supervisor_to_invalidate_paid"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A05/A19 complete empty coverage shows evidenced zero but stale calculation never becomes a current conclusion",
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A05/A19/A26/A28 different basis stays uncertain and blocks completion without fabricating zero",
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A05/A19/A26/A28 different currency stays uncertain and blocks completion without fabricating zero",
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A05/A19/A26/A28 partial coverage stays uncertain and blocks completion without fabricating zero",
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A05/A19/A26/A28 unknown amount stays uncertain and blocks completion without fabricating zero",
+        "frontend/e2e/phase3-acceptance-financial.spec.ts::A18/A19/A20/A28 real file to allocation, comparison, evidenced completion, reopening and independent protected correction",
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A04/A12/A19/A28/A30 identity mismatch blocks equal money, approved retained source correction revalidates without overwriting originals"
+      ],
+      "coverage_notes": [
+        "Publish explicit evidenced completion; verify every stale/identity/coverage/approval blocker."
+      ]
+    },
+    {
+      "id": "A20",
+      "required_result": "Material correction to a completed case returns it to Paid when payment completion remains valid; an independently verified invalid/partial payment conclusion returns it to Payroll Processing. Preserve all prior events.",
+      "requirements": "R22",
+      "implementation_owner": "03",
+      "contributors": "02, 04",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_gates.py::test_a19_a20_evidenced_completion_and_reopen_contract_is_delivered",
+        "backend/tests/test_phase3_lifecycle_repairs.py::test_changed_source_reopens_reconciled_case_without_erasing_payment_history",
+        "backend/tests/test_phase3_lifecycle_repairs.py::test_reconciliation_is_explicit_protects_ledger_and_requires_supervisor_to_invalidate_paid"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-financial.spec.ts::A18/A19/A20/A28 real file to allocation, comparison, evidenced completion, reopening and independent protected correction",
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A07/A16/A17/A20/A21/A23/A24 shared 3600 payment completes A B C independently, pauses archived correction and preserves unchanged C"
+      ],
+      "coverage_notes": [
+        "Implement dependency-driven reopen/rollback and retain Paid/Reconciled event history."
+      ]
+    },
+    {
+      "id": "A21",
+      "required_result": "A/B/C share one source: A can complete independently while B has a difference and C waits for evidence; source progress accurately shows all outcomes and any unallocated amount.",
+      "requirements": "R25",
+      "implementation_owner": "05",
+      "contributors": "02, 03, 04",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_gates.py::test_a21_a24_retained_payment_source_work_queue_is_delivered"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A07/A16/A17/A20/A21/A23/A24 shared 3600 payment completes A B C independently, pauses archived correction and preserves unchanged C"
+      ],
+      "coverage_notes": [
+        "Provide real source work queue and independent completion outcomes for shared A/B/C."
+      ]
+    },
+    {
+      "id": "A22",
+      "required_result": "Return for changes, reject-but-issue-remains and reject-and-explicitly-preserve-original produce different visible tasks/statuses. Original restoration succeeds only for previously completed, still-valid cases without other blockers.",
+      "requirements": "R26",
+      "implementation_owner": "02",
+      "contributors": "03, 04",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_extended.py::test_a22_nonapproval_outcomes_keep_money_and_case_stage_unchanged",
+        "backend/tests/test_phase3_acceptance_review_groups.py::test_a22_all_review_outcomes_preserve_money_and_never_complete_unresolved_case",
+        "backend/tests/test_phase3_acceptance_review_groups.py::test_a10_a22_review_outcome_retry_has_one_decision_and_one_audit_effect",
+        "backend/tests/test_phase3_lifecycle_repairs.py::test_formal_correction_reopens_and_preserve_revalidates_original",
+        "backend/tests/test_phase3_lifecycle_repairs.py::test_return_or_reject_does_not_restore_completed_conclusion"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A13/A15/A22 protected one-cent correction retains fixed history through return, rejection and explicit original restoration"
+      ],
+      "coverage_notes": [
+        "Verify reject-and-preserve-original against previously completed, currently valid cases."
+      ]
+    },
+    {
+      "id": "A23",
+      "required_result": "Any existing-scope business user archives a Paid/Reconciled case without Supervisor approval; source amounts and allocations remain occupied and evidence/history remain available within access scope. Only a Supervisor can restore.",
+      "requirements": "R27",
+      "implementation_owner": "03",
+      "contributors": "01, 04, 05",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_extended.py::test_a23_historical_paid_cases_archive_without_releasing_money"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A07/A16/A17/A20/A21/A23/A24 shared 3600 payment completes A B C independently, pauses archived correction and preserves unchanged C",
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A23/A24/A25/A27 Archive and Restore retain overdue work, inactive owner and evidenced payment lateness"
+      ],
+      "coverage_notes": [
+        "Verify normal Archive and Supervisor-only Restore in the real browser at retained Paid/Reconciled stages."
+      ]
+    },
+    {
+      "id": "A24",
+      "required_result": "Archive a case with overdue/payment-review work: it leaves the normal active case list but remains represented in source/reconciliation tasks as awaiting Restore, without marking tasks complete.",
+      "requirements": "R28",
+      "implementation_owner": "05",
+      "contributors": "02, 03",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_gates.py::test_a21_a24_retained_payment_source_work_queue_is_delivered"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A07/A16/A17/A20/A21/A23/A24 shared 3600 payment completes A B C independently, pauses archived correction and preserves unchanged C",
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A23/A24/A25/A27 Archive and Restore retain overdue work, inactive owner and evidenced payment lateness"
+      ],
+      "coverage_notes": [
+        "Provide real archived financial work queue; keep original unfinished tasks visible as requiring Restore."
+      ]
+    },
+    {
+      "id": "A25",
+      "required_result": "Restore after the original deadline: overdue remains based on the original deadline. An inactive, out-of-team or no-longer-Operations owner yields Needs assignment; restoring Supervisor is not silently assigned. No duplicated tasks or automatic approvals appear.",
+      "requirements": "R29",
+      "implementation_owner": "03",
+      "contributors": "05",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_extended.py::test_a25_restore_retains_task_deadline_and_ineligible_owner_history"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A23/A24/A25/A27 Archive and Restore retain overdue work, inactive owner and evidenced payment lateness"
+      ],
+      "coverage_notes": [
+        "Verify restored overdue work/Needs assignment/no silent reassignment through real UI."
+      ]
+    },
+    {
+      "id": "A26",
+      "required_result": "Configured threshold comparators exercise both greater-than and greater-than-or-equal boundaries. Unconfirmed policy/incomparable data retain required review; changing a threshold does not rewrite prior payment evidence or clear findings.",
+      "requirements": "R30",
+      "implementation_owner": "02",
+      "contributors": "04",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_comparison.py::test_a06_a26_one_cent_stays_visible_across_policy_configuration"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A05/A19/A26/A28 different basis stays uncertain and blocks completion without fabricating zero",
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A05/A19/A26/A28 different currency stays uncertain and blocks completion without fabricating zero",
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A05/A19/A26/A28 partial coverage stays uncertain and blocks completion without fabricating zero",
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A05/A19/A26/A28 unknown amount stays uncertain and blocks completion without fabricating zero",
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A06/A07/A18/A26/A28 above-expected allocations and one-cent variance require review while unrelated blockers remain"
+      ],
+      "coverage_notes": [
+        "Verify pending policy and incomparable values in UI and protected corrections independent of threshold."
+      ]
+    },
+    {
+      "id": "A27",
+      "required_result": "A Payroll Processing case becomes late against its evidenced expected payment date and triggers the configured follow-up even though pre-cutoff submission reminders have stopped. Missing date evidence remains explicit.",
+      "requirements": "R31",
+      "implementation_owner": "03",
+      "contributors": "02, 04, 05",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_extended.py::test_a27_late_processing_and_missing_date_reach_followup_queue",
+        "backend/tests/test_phase3_lifecycle_repairs.py::test_legacy_paid_recording_timestamp_never_infers_actual_lateness"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A23/A24/A25/A27 Archive and Restore retain overdue work, inactive owner and evidenced payment lateness"
+      ],
+      "coverage_notes": [
+        "Verify paid-late history plus due-date gap and next-action ownership in real UI."
+      ]
+    },
+    {
+      "id": "A28",
+      "required_result": "Red/green/uncertain state distinctions survive without color; viewers can inspect amount, identity, time and evidence independently, and accepted differences remain visible in All records/history.",
+      "requirements": "R32",
+      "implementation_owner": "04",
+      "contributors": "02, 05",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_gates.py::test_a28_real_detail_advertises_connected_financial_workflow"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A05/A19/A26/A28 different basis stays uncertain and blocks completion without fabricating zero",
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A05/A19/A26/A28 different currency stays uncertain and blocks completion without fabricating zero",
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A05/A19/A26/A28 partial coverage stays uncertain and blocks completion without fabricating zero",
+        "frontend/e2e/phase3-acceptance-evidence.spec.ts::A05/A19/A26/A28 unknown amount stays uncertain and blocks completion without fabricating zero",
+        "frontend/e2e/phase3-acceptance-financial.spec.ts::A18/A19/A20/A28 real file to allocation, comparison, evidenced completion, reopening and independent protected correction",
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A04/A12/A19/A28/A30 identity mismatch blocks equal money, approved retained source correction revalidates without overwriting originals",
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A06/A07/A18/A26/A28 above-expected allocations and one-cent variance require review while unrelated blockers remain"
+      ],
+      "coverage_notes": [
+        "Connect backend workflow adapter, source queue and real field-level non-color status rendering."
+      ]
+    },
+    {
+      "id": "A29",
+      "required_result": "Display/input/import date cases are checked at actual browser viewport and locale settings. Pure dates stay on the same calendar date; timestamp zone labels and Sydney due/overdue calculations are correct across day boundaries.",
+      "requirements": "R33",
+      "implementation_owner": "04",
+      "contributors": "01, 03, 05",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_extended.py::test_a29_sydney_midnight_changes_elapsed_day_not_calendar_due_date",
+        "backend/tests/test_phase3_acceptance_sources.py::test_a29_ambiguous_email_date_keeps_alternatives_until_explicit_review"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance.spec.ts::A01/A29 partial: request upload, preview, explicit confirmation and date retention"
+      ],
+      "coverage_notes": []
+    },
+    {
+      "id": "A30",
+      "required_result": "Add an ordinary note, change a filename, retry an unchanged import or update an unrelated task: valid acceptance/completion is not invalidated. Material input changes produce a specific dependency-based recheck reason.",
+      "requirements": "R23, R34",
+      "implementation_owner": "01",
+      "contributors": "02, 03, 04, 05",
+      "status": "Required CI evidence; no pass inferred from this checklist",
+      "verification_owner": "06",
+      "evidence": "Exact pipeline manifest and JUnit for the bound PostgreSQL and browser checks",
+      "action": "Execute the required observable result against the integrated delivered services/UI; record fixture, request/response or trace and independent database assertions.",
+      "blocked_by": null,
+      "remaining_conditions": [],
+      "requires_browser": true,
+      "planned_backend_tests": [
+        "backend/tests/test_phase3_acceptance_extended.py::test_a30_note_and_task_changes_do_not_invalidate_current_comparison",
+        "backend/tests/test_phase3_acceptance_extended.py::test_a30_unchanged_repeat_import_does_not_make_saved_comparison_stale",
+        "backend/tests/test_phase3_lifecycle_repairs.py::test_repeat_only_reopens_when_coverage_semantics_change",
+        "backend/tests/test_phase3_lifecycle_repairs.py::test_conflict_on_removed_source_does_not_reopen_new_completed_conclusion",
+        "backend/tests/test_phase3_lifecycle_repairs.py::test_new_unallocated_nested_reference_blocks_recompletion",
+        "backend/tests/test_phase3_acceptance_source_correction.py::test_a12_a30_approved_source_replaces_projection_not_original_and_revalidates_ledger",
+        "backend/tests/test_phase3_acceptance_source_correction.py::test_a30_unchanged_source_selection_cannot_reopen_completed_case"
+      ],
+      "planned_browser_tests": [
+        "frontend/e2e/phase3-acceptance-release.spec.ts::A04/A12/A19/A28/A30 identity mismatch blocks equal money, approved retained source correction revalidates without overwriting originals"
+      ],
+      "coverage_notes": [
+        "Verify unchanged repeat/filename changes preserve a completed conclusion; material changes recheck genuine dependants."
+      ]
+    }
+  ],
+  "latest_integration_commit": "ff860d404a91fbd0ef4a655b76ef85bcbd66975f"
+}

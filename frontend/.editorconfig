@@ -1,0 +1,3 @@
+# The frontend keeps the 2-space indentation of the prototype (the repository default is 4 spaces).
+[*.{ts,tsx,mjs,css,html,md}]
+indent_size = 2

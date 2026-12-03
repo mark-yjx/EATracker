@@ -1,0 +1,91 @@
+/* App shell (8 Nov 2026 redesign). Container queries follow the app's own width, not the window. */
+.rd-app { container: app / inline-size; }
+.rd-shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "side main" "side foot"; min-height: 100vh; }
+.rd-shell > .live-main { grid-area: main; min-width: 0; }
+.rd-shell > .live-footer { grid-area: foot; }
+.rd-side { grid-area: side; position: sticky; top: 0; z-index: var(--z-menu); height: 100vh; display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; background: var(--surface); border-right: 1px solid var(--stroke); min-height: 0; }
+/* Scrolling is limited to brand + navigation; the account area below must not clip its menu. */
+.rd-side-scroll { display: flex; flex: 1; flex-direction: column; gap: 4px; min-height: 0; overflow-y: auto; }
+.rd-brand { display: grid; gap: 8px; padding: 0 4px 14px; color: var(--text); text-decoration: none; border-radius: var(--radius-md); }
+.rd-brand:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.rd-logo { width: 2rem; height: 2rem; }
+.rd-brand strong { display: block; font: 700 18px/1.2 var(--font-ui); letter-spacing: -.01em; }
+.rd-brand small { color: var(--muted); font-size: 13px; }
+.rd-links { display: flex; flex: 1; flex-direction: column; gap: 4px; min-height: 0; }
+.rd-grow { flex: 1; }
+.rd-nav { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 9px 12px; border-radius: var(--radius-md); color: var(--muted); font-weight: 500; text-decoration: none; }
+.rd-nav:hover { background: var(--surface-2); color: var(--text); }
+.rd-nav[aria-current=page] { background: var(--surface-2); color: var(--text); font-weight: 600; }
+.rd-nav:focus-visible, .rd-tabs a:focus-visible, .rd-tabs button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.rd-me { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 12px 8px 0; border-top: 1px solid var(--stroke-soft); position: relative; }
+.rd-who strong { display: block; font-weight: 600; font-size: 14px; }
+.rd-who small { color: var(--muted); font-size: 13px; }
+.rd-signout { width: 100%; margin-top: 6px; border: 0; background: none; font: inherit; font-weight: 500; cursor: pointer; text-align: left; }
+.rd-signout:disabled { opacity: .6; cursor: default; }
+.rd-side .user-menu { top: auto; bottom: calc(100% + 8px); left: 0; right: auto; }
+.rd-mtop, .rd-tabs, .rd-scrim, .rd-sheet { display: none; }
+.rd-shell .live-main { padding: 0; }
+.rd-shell .page { max-width: 1320px; padding: 28px 32px 48px; }
+
+.rd-compact-label { display: none; }
+@container app (min-width: 700px) and (max-width: 1099px) {
+  .rd-shell { grid-template-columns: 94px minmax(0, 1fr); }
+  .rd-side, .rd-side-scroll { align-items: center; }
+  .rd-side { padding: 16px 10px; }
+  .rd-brand { padding: 0 0 12px; }
+  .rd-brand > span:not(.rd-logo), .rd-nav .rd-lbl, .rd-who { display: none; }
+  .rd-logo { width: 1.75rem; height: 1.75rem; }
+  .rd-side .rd-nav { width: 78px; min-height: 48px; padding: 4px; flex-direction: column; justify-content: center; gap: 3px; text-align: center; }
+  .rd-side .rd-compact-label, .rd-side .rd-signout .rd-lbl { display: block; font-size: 13px; line-height: 1.25; overflow-wrap: anywhere; }
+  .rd-links { align-items: center; }
+  .rd-me { border: 0; justify-content: center; padding: 8px 0 0; }
+  .rd-shell .page { padding: 22px 24px 40px; }
+}
+
+@media (max-width: 699px) { html:has(.rd-app) { scroll-padding-block: 64px 76px; } }
+
+@container app (max-width: 699px) {
+  .rd-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: 56px minmax(0, 1fr) auto auto; grid-template-areas: "top" "main" "foot" "tabs"; }
+  /* Long management lists scroll between the fixed controls, so the tab bar cannot cover a row action. */
+  .rd-shell:has(.payroll-redesign, .accounts-redesign, .file-comparison-page) {
+    height: 100dvh; min-height: 0;
+    grid-template-rows: 56px minmax(0, 1fr) auto 64px;
+  }
+  .rd-shell:has(.payroll-redesign, .accounts-redesign, .file-comparison-page) > .live-main { min-height: 0; overflow: auto; scroll-padding-block: 12px; }
+  .rd-side { display: none; }
+  .rd-mtop { grid-area: top; display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: var(--z-header); padding: 0 12px; background: var(--surface); border-bottom: 1px solid var(--stroke); }
+  .rd-mtop .rd-brand { padding: 0; }
+  .rd-mtop .rd-logo { width: 1.75rem; height: 1.75rem; }
+  .rd-here { font-weight: 600; }
+  .rd-tabs { grid-area: tabs; display: grid; grid-template-columns: repeat(4, 1fr); position: sticky; bottom: 0; z-index: var(--z-header); height: 64px; background: var(--surface); border-top: 1px solid var(--stroke); }
+  .rd-tabs a, .rd-tabs button { display: grid; place-items: center; align-content: center; gap: 2px; min-height: 44px; border: 0; background: none; font: 500 13px var(--font-ui); color: var(--text-2); text-decoration: none; cursor: pointer; }
+  .rd-tabs [aria-current=page] { background: var(--surface-2); color: var(--text); font-weight: 600; }
+  .rd-shell .page { padding: 16px 16px 28px; }
+  .rd-scrim { display: block; position: fixed; inset: 0; z-index: var(--z-overlay); background: rgb(23 33 43 / .4); }
+  .rd-sheet { display: grid; gap: 4px; position: fixed; left: 0; right: 0; bottom: 0; z-index: calc(var(--z-overlay) + 1); max-height: 88%; overflow: auto; padding: 8px 16px 20px; background: var(--surface); border-radius: 16px 16px 0 0; box-shadow: var(--shadow-lg); }
+  .rd-sheet .rd-nav { width: auto; height: auto; min-height: 44px; padding: 0 12px; justify-content: flex-start; }
+  .rd-sheet .rd-nav .rd-lbl { display: inline; }
+  .rd-handle { width: 36px; height: 4px; margin: 4px auto 8px; border-radius: 999px; background: var(--stroke-strong); }
+}
+@media (prefers-reduced-motion: reduce) { .rd-shell * { transition: none !important; animation: none !important; } }
+
+/* Task descriptions explain destinations without changing existing routes or access. */
+.rd-nav { color: var(--text-2); }
+.rd-nav > svg { flex-shrink: 0; }
+.rd-nav .rd-lbl { min-width: 0; }
+.rd-nav .rd-lbl strong { display: block; font-size: 14px; font-weight: 600; line-height: 1.35; }
+.rd-nav .rd-lbl small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.4; font-weight: 400; color: var(--text-2); }
+.rd-more-links { display: grid; gap: 8px; }
+.rd-more-links .rd-nav { width: 100%; height: auto; min-height: 48px; padding: 10px 12px; justify-content: flex-start; }
+.rd-more-links .rd-nav .rd-lbl { display: block; }
+
+
+/* Place the account menu beside the desktop rail so navigation remains reachable. */
+@container app (min-width: 700px) {
+  .rd-side .user-menu-wrap { position: static; }
+  .rd-side .rd-me .user-menu {
+    inset: auto auto 0 calc(100% + 4px);
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+  }
+}
