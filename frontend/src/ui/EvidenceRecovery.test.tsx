@@ -188,11 +188,13 @@ test.each([
         ? cause.message
         : "The file could not be uploaded.",
   )
-  expect(
-    (screen.getByLabelText("Upload evidence files") as HTMLInputElement)
-      .disabled,
-  ).toBe(uncertain)
-  expect(busy).toHaveBeenLastCalledWith(uncertain)
+  await waitFor(() => {
+    expect(
+      (screen.getByLabelText("Upload evidence files") as HTMLInputElement)
+        .disabled,
+    ).toBe(uncertain)
+    expect(busy).toHaveBeenLastCalledWith(uncertain)
+  })
 })
 
 test.each(["resolve", "reject"] as const)(
