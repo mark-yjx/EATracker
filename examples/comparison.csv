@@ -1,0 +1,4 @@
+payment_id,status,expected_row,recorded_row,expected_amount,recorded_amount,difference,currency
+PAY-202,difference,3,2,95.00,90.00,-5.00,USD
+PAY-203,missing_actual,4,,72.00,,,USD
+PAY-201,matched,2,3,48.00,48.00,0.00,USD
